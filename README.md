@@ -12,8 +12,8 @@
 - GitHub:
 - Legajo:
 ### GUALTIERI, Agustin Manuel
-- GitHub:
-- Legajo:
+- GitHub: GualtieriAgustin
+- Legajo: 207.581-7
 ### LADRERO, Maria Laura
 - GitHub:
 - Legajo:
