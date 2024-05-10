@@ -7,7 +7,7 @@ int main(void){
     const int STEP = 20; // step size
 
     for(int cels = LOWER; cels <= UPPER; cels = cels + STEP)
-    printf("%6.1f %3d\n", Celsius(cels), cels );
+    printf("%6.1f %3d\n", Farenheit(cels), cels );
 
     for(int fahr = LOWER; fahr <= UPPER; fahr = fahr + STEP)
     printf("%3d %6.1f\n", fahr, Celsius(fahr) );
