@@ -9,21 +9,24 @@ int main(void){
     //Version original--------
     //for(int cels = LOWER; cels <= UPPER; cels = cels + STEP)
     //    printf("%6.1f %3d\n", Farenheit(cels), cels );
+    //for(int cels = LOWER; cels <= UPPER; cels = cels + STEP)
+    //    printf("%6.1f %3d\n", Farenheit(cels), cels );
 
     //Version credito extra--------
-    printTablaCelcius(LOWER, UPPER, STEP);
-
-    for(int cels = LOWER; cels <= UPPER; cels = cels + STEP)
-    printf("%6.1f %3d\n", Farenheit(cels), cels );
-
-    
+    printTablaCelsius(LOWER, UPPER, STEP);
+    printTablaFarenheit(LOWER, UPPER, STEP);    
 }
 
 // Credito extra 1
 
-void printTablaCelcius(int LOWER,int UPPER,int STEP)
+void printTablaCelsius(int LOWER,int UPPER,int STEP)
 {
     printTablas(LOWER, UPPER, STEP, Farenheit);
+}
+
+void printTablaFarenheit(int LOWER, int UPPER, int STEP)
+{
+    printTablas(LOWER, UPPER, STEP, Celsius);
 }
 
 void printTablas(int LOWER,int UPPER,int STEP, double (*conversion)(double))
