@@ -9,8 +9,8 @@
 - GitHub:
 - Legajo:
 ### GIMENEZ BURGOS, Santiago Martin
-- GitHub:
-- Legajo:
+- GitHub: SantiagoGimenez01
+- Legajo: 213.745-8
 ### GUALTIERI, Agustin Manuel
 - GitHub: GualtieriAgustin
 - Legajo: 207.581-7
