@@ -6,8 +6,8 @@
 ## Integrantes:
 
 ### BRUSTTI, Martin Gabriel
-- GitHub:
-- Legajo:
+- GitHub: martinbrustti
+- Legajo: 176.077-4
 ### GIMENEZ BURGOS, Santiago Martin
 - GitHub: SantiagoGimenez01
 - Legajo: 213.745-8
