@@ -1,10 +1,25 @@
-# Grupo 05
+# Sintexis y Semantica de los Lenguajes
+## Curso K2052 - 2024 Anual
+
+## Grupo 5
 
 ## Integrantes:
 
-- Brustti, Martin Gabriel
-- Gimenez Burgos, Santiago Martin
-- Gualtieri Agustin Manuel
-- Ladrero, Maria Laura
-- Miño, Matias Ezequiel
-- Musante, Maria
+### BRUSTTI, Martin Gabriel
+- GitHub:
+- Legajo:
+### GIMENEZ BURGOS, Santiago Martin
+- GitHub:
+- Legajo:
+### GUALTIERI, Agustin Manuel
+- GitHub:
+- Legajo:
+### LADRERO, Maria Laura
+- GitHub:
+- Legajo:
+### MIÑO, Matias Ezequiel
+- GitHub:
+- Legajo:
+### MUSANTE, Maria
+- GitHub: mamusante
+- Legajo: 211.795-2
