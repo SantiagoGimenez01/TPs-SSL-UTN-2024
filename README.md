@@ -3,3 +3,4 @@
 ## Integrantes:
 
 - Ladrero, Maria Laura
+- Gualtieri Agustin Manuel
