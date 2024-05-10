@@ -6,7 +6,7 @@
 3. STEP : Incremento de valor entre filas
     
 #### Posee las funciones 
-1. printTablaCelcius(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion celcius como parametro
-2. printTablaFahrenheit(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion fahrenheit como parametro
+1. printTablaCelsius(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion celsius como parametro
+2. printTablaFarenheit(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion farenheit como parametro
 3. printTablas(LOWER, UPPER, STEP, conversion); : funcion generica de imprimir tablas a partir de la conversion de un valor segun una funcion
 ---
