@@ -1,11 +1,11 @@
 ### TablasDeConversion.c ->
 
 #### Su funcion es imprimir en formato de tabla la conversion de una temperatura de farenheit a celsius y viceversa. Los valores de la tabla estan dados por los siguientes parametros:
-1- LOWER : Valor minimo de las tablas
-2- UPPER : Valor maximo de las tablas
-3- STEP : Incremento de valor entre filas
+1. LOWER : Valor minimo de las tablas
+2. UPPER : Valor maximo de las tablas
+3. STEP : Incremento de valor entre filas
     
 ### Posee las funciones 
-1- printTablaCelcius(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion celcius como parametro
-2- printTablaFahrenheit(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion fahrenheit como parametro
-3- printTablas(LOWER, UPPER, STEP, conversion); : funcion generica de imprimir tablas a partir de la conversion de un valor segun una funcion
+1. printTablaCelcius(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion celcius como parametro
+2. printTablaFahrenheit(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion fahrenheit como parametro
+3. printTablas(LOWER, UPPER, STEP, conversion); : funcion generica de imprimir tablas a partir de la conversion de un valor segun una funcion
