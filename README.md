@@ -2,8 +2,9 @@
 
 ## Integrantes:
 
-- Ladrero, Maria Laura
+- Brustti, Martin Gabriel
 - Gimenez Burgos, Santiago Martin
 - Gualtieri Agustin Manuel
-- Miño, Matias Ezequiel 
-- Brustti, Martin Gabriel
+- Ladrero, Maria Laura
+- Miño, Matias Ezequiel
+- Musante, Maria
