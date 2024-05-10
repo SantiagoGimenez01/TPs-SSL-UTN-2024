@@ -15,8 +15,8 @@
 - GitHub: GualtieriAgustin
 - Legajo: 207.581-7
 ### LADRERO, Maria Laura
-- GitHub:
-- Legajo:
+- GitHub: marilain
+- Legajo: 156.190-0
 ### MIÑO, Matias Ezequiel
 - GitHub:
 - Legajo:
