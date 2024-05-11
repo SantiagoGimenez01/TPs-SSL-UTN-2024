@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include "Conversion.h"
 
+void printTablaCelsius(int LOWER,int UPPER,int STEP);
+void printTablaFarenheit(int LOWER, int UPPER, int STEP);
+void printTablas(int LOWER,int UPPER,int STEP, double (*conversion)(double));
+
 int main(void){
     const int LOWER = 0; // lower limit of table
     const int UPPER = 300; // upper limit

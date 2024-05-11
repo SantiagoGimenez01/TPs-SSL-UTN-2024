@@ -15,6 +15,7 @@
 ### Conversion.c
  Se encarga de definir el funcionamiento de la conversion de Celsius a Farenheit y la conversion de Farenheit 
 
+---
 #### Contiene las funciones
 1. Celsius esta funcion recibira un valor real equivalente a una temperatura Farenheit y retornara el valor convertido a Celsius.
 2. Farenheit recibe un valor equivalente a una temperatura celsius y retornara la convercion a Farenheit.
@@ -23,6 +24,7 @@
 ### Conversion.h 
 
 Su funcion es de contrato, para que TablasDeConversion.c conozca la declaraciones de Conversion.c 
+
 ---
 ### ConversionTest.c 
 
