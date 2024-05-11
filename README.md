@@ -26,3 +26,6 @@
 ### TOBARES OTERO, Camila
 - GitHub: camilatobares
 - Legajo: 177.263-6
+### Andino, Franco Arian
+- GitHub: AndinoFranco21
+- Legajo: 209.604-3
