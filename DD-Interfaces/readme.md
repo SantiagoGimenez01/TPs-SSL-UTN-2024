@@ -9,6 +9,7 @@
 1. printTablaCelsius(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion celsius como parametro
 2. printTablaFarenheit(LOWER, UPPER, STEP); : invoca a la funcion print tablas pasando la funcion farenheit como parametro
 3. printTablas(LOWER, UPPER, STEP, conversion); : funcion generica de imprimir tablas a partir de la conversion de un valor segun una funcion
+   
 ---
 
 ### Conversion.c
