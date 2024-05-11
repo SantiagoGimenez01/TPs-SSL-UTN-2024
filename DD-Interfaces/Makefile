@@ -1,10 +1,10 @@
 # Makefile de TablesDeConversion
-# Programa utilizado para compilar todos los archivos que hacen el ejecutable TablasDeConversion.exe
+# Programa utilizado para compilar todos los archivos que hacen el ejecutable TablasDeConversion
 # Gimenez, Santiago 
 # 10/05/2024
 
-TablasDeConversion.exe: TablasDeConversion.o Conversion.o
-	gcc TablasDeConversion.o Conversion.o -o TablasDeConversion.exe
+TablasDeConversion: TablasDeConversion.o Conversion.o
+	gcc TablasDeConversion.o Conversion.o -o TablasDeConversion
 
 TablasDeConversion.o: TablasDeConversion.c Conversion.h
 	gcc TablasDeConversion.c -o TablasDeConversion.o
@@ -14,4 +14,4 @@ Conversion.o: Conversion.c Conversion.h
 
 .PHONY: clean
 clean:
-	rm -f TablasDeConversion.o Conversion.o TablasDeConversion.exe
+	rm -f TablasDeConversion.o Conversion.o TablasDeConversion
