@@ -25,11 +25,13 @@ int main(void){
 
 void printTablaCelsius(int LOWER,int UPPER,int STEP)
 {
+    printf("Tabla de Celcius a Fahrenheit \n");
     printTablas(LOWER, UPPER, STEP, Farenheit);
 }
 
 void printTablaFarenheit(int LOWER, int UPPER, int STEP)
 {
+    printf("Tabla de Fahrenheit a Celcius \n");
     printTablas(LOWER, UPPER, STEP, Celsius);
 }
 
