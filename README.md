@@ -1,4 +1,4 @@
-# Sintexis y Semantica de los Lenguajes
+# Sintáxis y Semantica de los Lenguajes
 ## Curso K2052 - 2024 Anual
 
 ## Grupo 5
