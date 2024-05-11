@@ -23,3 +23,6 @@
 ### MUSANTE, Maria
 - GitHub: mamusante
 - Legajo: 211.795-2
+### TOBARES OTERO, Camila
+- GitHub: camilatobares
+- Legajo: 177.263-6

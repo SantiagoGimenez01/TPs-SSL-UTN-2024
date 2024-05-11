@@ -3,6 +3,6 @@
 
 double Celsius(double);
  
-double Farenheit(double);
+double Fahrenheit(double);
 
 #endif

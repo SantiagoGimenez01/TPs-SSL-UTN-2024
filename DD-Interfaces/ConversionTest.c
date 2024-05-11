@@ -18,13 +18,13 @@ int main() {
     assert(areNear(Celsius(100),37.77,0.01));
 
     //Prueba 5: 0 Celsius deberian ser  32 Fahrenheit
-    assert(areNear(Farenheit(0),32,0.01));
+    assert(areNear(Fahrenheit(0),32,0.01));
 
    //Prueba 6: 100 Celsius deberian ser  212 Fahrenheit
-    assert(areNear(Farenheit(100),212,0.01));
+    assert(areNear(Fahrenheit(100),212,0.01));
 
    //Prueba 7: -10 Celsius deberian ser  14 Fahrenheit
-    assert(areNear(Farenheit(-10),14,0.01));
+    assert(areNear(Fahrenheit(-10),14,0.01));
 
 
     return 0;
