@@ -1,3 +1,9 @@
+# Makefile para ConversionTest
+# Programa utilizado para compilar todos los archivos que hacen el ejecutable ConversionTest
+# Andino, Franco 
+# 11/05/2024
+
+## Para usar este makefile debe escribirse make -f Makefile_test en el terminal debido a que ya existe un archivo makefile
 ConversionTest: ConversionTest.o Conversion.o
 	gcc ConversionTest.o Conversion.o -o ConversionTest
 
