@@ -7,10 +7,10 @@ TablasDeConversion: TablasDeConversion.o Conversion.o
 	gcc TablasDeConversion.o Conversion.o -o TablasDeConversion
 
 TablasDeConversion.o: TablasDeConversion.c Conversion.h
-	gcc TablasDeConversion.c -o TablasDeConversion.o
+	gcc -c TablasDeConversion.c -o TablasDeConversion.o
 
 Conversion.o: Conversion.c Conversion.h
-	gcc Conversion.c -o Conversion.o
+	gcc -c Conversion.c -o Conversion.o
 
 .PHONY: clean
 clean:
