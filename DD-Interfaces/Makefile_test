@@ -1,0 +1,12 @@
+ConversionTest: ConversionTest.o Conversion.o
+	gcc ConversionTest.o Conversion.o -o ConversionTest
+
+ConversionTest.o: ConversionTest.c Conversion.h 
+	gcc -c ConversionTest.c -o ConversionTest.o
+
+Conversion.o: Conversion.c Conversion.h 
+	gcc -c Conversion.c -o Conversion.o
+
+.PHONY: clean
+clean: 
+	rm -f ConversionTest ConversionTest.o Conversion.o
