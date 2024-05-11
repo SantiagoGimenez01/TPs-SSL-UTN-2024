@@ -2,7 +2,7 @@
 #include <stdbool.h>
 #include "Conversion.h"
 
-AreNear(double ,double, double);
+bool areNear(double ,double, double);
 
 int main() {
     // Prueba 1: -10 Fahrenheit deberían ser -23.33 Celsius
