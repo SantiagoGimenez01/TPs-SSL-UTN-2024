@@ -29,3 +29,8 @@ Su funcion es de contrato, para que TablasDeConversion.c conozca la declaracione
 
 Su funcion es verificar el funcionamiento de las funciones que estan en "Conversion.c"
 Posee varios test que verifican esto.
+
+---
+### Makefile
+
+Su funcion es compilar los archivos fuentes, obtener los archivos objetos y luego vincularlos para formar los ejecutables. Va a crear 2 archivos ejecutables, "TablasDeConversion" y "ConversionTest".
