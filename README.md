@@ -18,8 +18,8 @@
 - GitHub: marilain
 - Legajo: 156.190-0
 ### MIÑO, Matias Ezequiel
-- GitHub:
-- Legajo:
+- GitHub: mamino-utn 
+- Legajo: 175.966-8
 ### MUSANTE, Maria
 - GitHub: mamusante
 - Legajo: 211.795-2
