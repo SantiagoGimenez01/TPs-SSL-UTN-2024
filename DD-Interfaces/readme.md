@@ -33,4 +33,4 @@ Posee varios test que verifican esto.
 ---
 ### Makefile
 
-Su funcion es compilar todos los archivos fuentes, obtener los archivos objetos y luego vincularlos para formar los ejecutables. Va a crear 2 archuivos ejecutables, "TablasDeConversion" y "ConversionTest"
+Su funcion es compilar los archivos fuentes, obtener los archivos objetos y luego vincularlos para formar los ejecutables. Va a crear 2 archivos ejecutables, "TablasDeConversion" y "ConversionTest".
