@@ -1,3 +1,9 @@
+/* TablasdeConversion.c 
+* Archivo que muestra por pantalla las tablas de conversion
+* Editado por: Maria Musante, Camila Tobares , Martin Brustti
+* Ultima modificacion: 10/05/2024*/
+
+
 #include <stdio.h>
 #include "Conversion.h"
 
