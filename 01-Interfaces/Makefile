@@ -1,7 +1,7 @@
-# Makefile de TablesDeConversion y ConversionTest
-# Programa utilizado para compilar todos los archivos que hacen el ejecutable TablasDeConversion y ConversionTest
-# Grupo 5 
-# 11/05/2024
+# Makefile
+# Programa utilizado para compilar todos los archivos que hacen los ejecutables TablasDeConversion y ConversionTest
+# Hecho por Franco Andino y Santiago Gimenez
+# Ultima modificacion: 11/05/2024
 
 all: TablasDeConversion ConversionTest
 
