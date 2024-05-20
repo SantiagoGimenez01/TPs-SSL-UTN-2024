@@ -1,3 +1,9 @@
+/* ConversionTest.c 
+* Archivo que muestra por pantalla las tablas de conversion
+* Editado por: Maria Ladrero, Matias Miño
+* Ultima modificacion: 10/05/2024*/
+
+
 #include <assert.h>
 #include <stdbool.h>
 #include "Conversion.h"
