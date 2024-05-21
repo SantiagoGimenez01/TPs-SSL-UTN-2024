@@ -1,6 +1,6 @@
 /* TablasdeConversion.c 
 * Archivo que muestra por pantalla las tablas de conversion
-* Editado por: Maria Musante, Camila Tobares , Martin Brustti
+* Editado por: Maria Musante, Camila Tobares , Martin Brustti , Gualtieri Agustin
 * Ultima modificacion: 10/05/2024*/
 
 
