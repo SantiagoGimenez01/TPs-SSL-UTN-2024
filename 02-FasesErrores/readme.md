@@ -1,15 +1,18 @@
-### 1: Preprocesador
-1.b : 
+### 1. Preprocesador
+1.b  
 Comando utilizado gcc -E hello2.c -o hello2.i. Este comando preprocesa hello2.c y genera hello2.i
 
 hello2.i contiene nuestro codigo fuente sin comentarios y todas las definicion traidas desde la biblioteca stdio.h. En conclusion es nuestro codigo puro (sin comentarios) con los headers de stdio.h 
 
-1.d La primera linea es la definicion de la funcion printf en donde devuelve un int y recibe un puntero a una constante de caracteres con la agregacion de la palabra restrict lo que le indica al compilador que ningun otro puntero puede acceder a la misma memoria, ademas los puntos suspensivos que indican que puede recibir un numero arbitrario de parametros.
+1.d 
+La primera linea es la definicion de la funcion printf en donde devuelve un int y recibe un puntero a una constante de caracteres con la agregacion de la palabra restrict lo que le indica al compilador que ningun otro puntero puede acceder a la misma memoria, ademas los puntos suspensivos que indican que puede recibir un numero arbitrario de parametros.
 
-1.e La diferencia se encuentra en las primeras lineas que son agregadas al preprocesar el archivo hello3.c. Estas lineas indican directivas del preprocesador y rutas de inclusion. Muestran como el preprocesador maneja los encabezados incluidos y las directivas
+1.e 
+La diferencia se encuentra en las primeras lineas que son agregadas al preprocesar el archivo hello3.c. Estas lineas indican directivas del preprocesador y rutas de inclusion. Muestran como el preprocesador maneja los encabezados incluidos y las directivas
 
-### 2: Compilación
-2.a - Compilo el resultado y genero hello3.s, sin ensamblar, con el siguiente comando: `gcc -S hello3.c -o hello3.s`. 
+### 2. Compilación
+2.a 
+- Compilo el resultado y genero hello3.s, sin ensamblar, con el siguiente comando: `gcc -S hello3.c -o hello3.s`. 
 
  Resultado:
         .\hello3.c: In function 'main':
@@ -19,21 +22,28 @@ hello2.i contiene nuestro codigo fuente sin comentarios y todas las definicion t
         |  printf
         .\hello3.c:4:2: error: expected declaration or statement at end of input
 
-2.b - Para corregir los errores se agrega "}" al final del programa.
+2.b 
+- Para corregir los errores se agrega "}" al final del programa.
 
-2.c - El objetivo de este código imprimir "La respuesta es 42\n". El valor 42 es almacenado en una variable local "i" y se utiliza junto con una cadena de formato para imprimir el mensaje a través de la función printf que se la llama por medop del comando "CALL".
+2.c 
+- El objetivo de este código imprimir "La respuesta es 42\n". El valor 42 es almacenado en una variable local "i" y se utiliza junto con una cadena de formato para imprimir el mensaje a través de la función printf que se la llama por medop del comando "CALL".
 
-2.d - Para ensamblar hello4.s en hello4.o, sin vincular, se uso el siguiente comando: `as hello4.s -o hello4.o`
+2.d 
+- Para ensamblar hello4.s en hello4.o, sin vincular, se uso el siguiente comando: `as hello4.s -o hello4.o`
 
-### 3: Vinculacion
-- (3.a) gcc hello4.o -o hello4
+### 3. Vinculacion
+3.a
+- gcc hello4.o -o hello4
 Al ejecutar este comando me tira un error (undefined reference to 'prontf').
-- (3.b) Corrijo el archivo hello4.c en hello5.c cambiando la invocacion de la funcion de 'prontf' a 'printf, luego ejecuto el comando gcc hello5.c -o hello5 y me genera el ejecutable
-- (3.c) Al ejecutar el codigo me muestra lo siguiente en consola: 'La respuesta es 4200880'. Yo creo que es un bug que surge ya que si bien declaramos la variable i y le asignamos el valor entero 42, cuando usamos el formato %d para imprimir i, nunca la llamamos luego de las comillas para que se asocie el %d con i. Por lo que estuve investigando el resultado que me tira por consola es un resultado impredescible ya que al no pasarle el argumento (i), toma un valor no definido de la pila de argumentos.
+3.b
+- Corrijo el archivo hello4.c en hello5.c cambiando la invocacion de la funcion de 'prontf' a 'printf, luego ejecuto el comando gcc hello5.c -o hello5 y me genera el ejecutable
+3.c
+- Al ejecutar el codigo me muestra lo siguiente en consola: 'La respuesta es 4200880'. Yo creo que es un bug que surge ya que si bien declaramos la variable i y le asignamos el valor entero 42, cuando usamos el formato %d para imprimir i, nunca la llamamos luego de las comillas para que se asocie el %d con i. Por lo que estuve investigando el resultado que me tira por consola es un resultado impredescible ya que al no pasarle el argumento (i), toma un valor no definido de la pila de argumentos.
 
 
 ### 4: Correccion del bug
-- (4.a) Corrijo hello5.c en hello6.c y compilo usando el comando gcc hello6.c -o hello6
+4.a
+- Corrijo hello5.c en hello6.c y compilo usando el comando gcc hello6.c -o hello6
 El codigo funciona como deberia hacerlo, compila correctamente e imprime por pantalla: 'La respuesta es 42'
 
 ### 5. Remocion de prototipo
@@ -56,11 +66,12 @@ El codigo funciona como deberia hacerlo, compila correctamente e imprime por pan
 En resumen, como observamos, el código compilará emitiendo un warning sobre la declaracion implicita de printf, cumpliendo así con las normativas de las especifiaciones de C. Lo correcto sería incluir el archivo de cabecera "<stdio.h>" para proporcionar el prototipo de printf evitando los warnings.
 
 ### 6. Compilación separada: contratos y módulos
-- b. Para generar un ejecutable en base a dos unidades de traduccion debemos ejecutar los siguientes comandos para la compilacion:
+6.b
+- Para generar un ejecutable en base a dos unidades de traduccion debemos ejecutar los siguientes comandos para la compilacion:
   - Generar el archivo objeto a partir de cada archivo fuente 
-      gcc -c hello8.c -o hello8.o
-      gcc -c studio1.c -o studio1.o
+      - gcc -c hello8.c -o hello8.o
+      - gcc -c studio1.c -o studio1.o
   - Enlazar los archivos para generar el ejecutable
-     gcc hello8.o studio1.o -o hello8
+     - gcc hello8.o studio1.o -o hello8
 - c.  ¿qué ocurre si eliminamos o agregamos argumentos a la invocación de prontf? Justifique.
   - Compilara igual y hara el linkeo, aunque arrojara warnings, esto se debe a que el compilador gcc conoce la funcion printf, entonces permite al programador utilizarla aunque no este la libreria stdout incluida para agregar simplicidad.
