@@ -8,6 +8,23 @@ hello2.i contiene nuestro codigo fuente sin comentarios y todas las definicion t
 
 1.e La diferencia se encuentra en las primeras lineas que son agregadas al preprocesar el archivo hello3.c. Estas lineas indican directivas del preprocesador y rutas de inclusion. Muestran como el preprocesador maneja los encabezados incluidos y las directivas
 
+### 2: Compilación
+2.a - Compilo el resultado y genero hello3.s, sin ensamblar, con el siguiente comando: `gcc -S hello3.c -o hello3.s`. 
+
+ Resultado:
+        .\hello3.c: In function 'main':
+        .\hello3.c:4:2: warning: implicit declaration of function 'prontf'; did you mean 'printf'? [-Wimplicit-function-declaration]
+        4 |  prontf("La respuesta es %d\n");
+        |  ^~~~~~
+        |  printf
+        .\hello3.c:4:2: error: expected declaration or statement at end of input
+
+2.b - Para corregir los errores se agrega "}" al final del programa.
+
+2.c - El objetivo de este código imprimir "La respuesta es 42\n". El valor 42 es almacenado en una variable local "i" y se utiliza junto con una cadena de formato para imprimir el mensaje a través de la función printf que se la llama por medop del comando "CALL".
+
+2.d - Para ensamblar hello4.s en hello4.o, sin vincular, se uso el siguiente comando: `as hello4.s -o hello4.o`
+
 ### 3: Vinculacion
 - (3.a) gcc hello4.o -o hello4
 Al ejecutar este comando me tira un error (undefined reference to 'prontf').
