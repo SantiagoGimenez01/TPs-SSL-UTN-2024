@@ -75,3 +75,14 @@ En resumen, como observamos, el código compilará emitiendo un warning sobre la
      - gcc hello8.o studio1.o -o hello8
 - c.  ¿qué ocurre si eliminamos o agregamos argumentos a la invocación de prontf? Justifique.
   - Compilara igual y hara el linkeo, aunque arrojara warnings, esto se debe a que el compilador gcc conoce la funcion printf, entonces permite al programador utilizarla aunque no este la libreria stdout incluida para agregar simplicidad.
+
+6.d iv
+- Ventajas de incluir el contrato en los clientes
+  - **Claridad y Mantenibilidad**: mejora la comprensión del código y facilita el mantenimiento en caso de cambios.
+  - **Reducción de Errores**
+  - **Independencia de la Implementación**: El cliente no necesita conocer los detalles de cómo se implementa la función prontf, solo necesita saber cómo utilizarla según el contrato definido en el header.
+
+- Ventajas de incluir el contrato en el proveedor
+  - **Consistencia con el Contrato**: ayuda a evitar errores en la implementación y garantiza que la función se utilice de acuerdo con las especificaciones.
+  - **Facilidad de Mantenimiento**
+  - **Facilita la Reutilización**: Al proporcionar un contrato claro, otras partes del código pueden reutilizar fácilmente la función prontf sin necesidad de conocer los detalles de su implementación. 
