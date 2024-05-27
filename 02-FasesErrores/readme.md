@@ -8,6 +8,16 @@ hello2.i contiene nuestro codigo fuente sin comentarios y todas las definicion t
 
 1.e La diferencia se encuentra en las primeras lineas que son agregadas al preprocesar el archivo hello3.c. Estas lineas indican directivas del preprocesador y rutas de inclusion. Muestran como el preprocesador maneja los encabezados incluidos y las directivas
 
+### 3: Vinculacion
+- (3.a) gcc hello4.o -o hello4
+Al ejecutar este comando me tira un error (undefined reference to 'prontf').
+- (3.b) Corrijo el archivo hello4.c en hello5.c cambiando la invocacion de la funcion de 'prontf' a 'printf, luego ejecuto el comando gcc hello5.c -o hello5 y me genera el ejecutable
+- (3.c) Al ejecutar el codigo me muestra lo siguiente en consola: 'La respuesta es 4200880'. Yo creo que es un bug que surge ya que si bien declaramos la variable i y le asignamos el valor entero 42, cuando usamos el formato %d para imprimir i, nunca la llamamos luego de las comillas para que se asocie el %d con i. Por lo que estuve investigando el resultado que me tira por consola es un resultado impredescible ya que al no pasarle el argumento (i), toma un valor no definido de la pila de argumentos.
+
+
+### 4: Correccion del bug
+- (4.a) Corrijo hello5.c en hello6.c y compilo usando el comando gcc hello6.c -o hello6
+El codigo funciona como deberia hacerlo, compila correctamente e imprime por pantalla: 'La respuesta es 42'
 
 ### 5. Remocion de prototipo
 #### hello7.c
