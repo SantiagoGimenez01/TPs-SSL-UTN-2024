@@ -54,3 +54,14 @@ El codigo funciona como deberia hacerlo, compila correctamente e imprime por pan
   - El gcc nos emite un warning ya que es peligroso el uso de una función sin declaracion previa, el compilador no puede verificar los argumentos ni el tipo de retorno de la función. Además, gcc no va en contra de la especificación por cumplir con las normativas emitiendo el warning, esto indica que se está realizando algo incorrecto.
 
 En resumen, como observamos, el código compilará emitiendo un warning sobre la declaracion implicita de printf, cumpliendo así con las normativas de las especifiaciones de C. Lo correcto sería incluir el archivo de cabecera "<stdio.h>" para proporcionar el prototipo de printf evitando los warnings.
+
+### 6. Compilación separada: contratos y módulos
+- b. Para generar un ejecutable en base a dos unidades de traduccion debemos ejecutar los siguientes comandos para la compilacion:
+ - Generar el archivo objeto a partir de cada archivo fuente 
+  - gcc -c hello8.c -o hello8.o
+  - gcc -c studio1.c -o studio1.o
+ - Enlazar los archivos para generar el ejecutable
+  - gcc hello8.o studio1.o -o hello8
+- c.  ¿qué ocurre si eliminamos o agregamos argumentos a la
+invocación de prontf? Justifique.
+   ACA FALTA SEGUIR DESPUES LO COMPLETO
