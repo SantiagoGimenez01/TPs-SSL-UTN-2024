@@ -19,3 +19,11 @@ hello2.i contiene nuestro codigo fuente sin comentarios y todas las definicion t
   - Una declaración implícita de una función es cuando la función se utiliza antes de que se declare explícitamente o se incluya su prototipo.
 - ¿Qué indica la especificación?
   - La especificación de C indica que es obligatorio declarar explícitamente todas las funciones antes de su uso.
+- ¿Cómo se comportan las principales implementaciones?
+  - El gcc sigue las especificaciones del estándar del lenguaje C, compilando pero emitiendo warnings cuando se utilizan funciones sin antes haberlas declarado, como en este caso. En algunos casos, se tratan estos warnings como erroes.
+- ¿Qué es una función built-in?
+  - Es una función que está directamente soportada por el compilador. Sin embargo, printf no es una función built-in ya que pertenece a la biblioteca estándar de C.
+- ¿Conjeture la razón por la cual gcc se comporta como se comporta? ¿Va realmente contra la especificación?
+  - El gcc nos emite un warning ya que es peligroso el uso de una función sin declaracion previa, el compilador no puede verificar los argumentos ni el tipo de retorno de la función. Además, gcc no va en contra de la especificación por cumplir con las normativas emitiendo el warning, esto indica que se está realizando algo incorrecto.
+
+En resumen, como observamos, el código compilará emitiendo un warning sobre la declaracion implicita de printf, cumpliendo así con las normativas de las especifiaciones de C. Lo correcto sería incluir el archivo de cabecera "<stdio.h>" para proporcionar el prototipo de printf evitando los warnings.
