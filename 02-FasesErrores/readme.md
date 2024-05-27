@@ -57,11 +57,10 @@ En resumen, como observamos, el código compilará emitiendo un warning sobre la
 
 ### 6. Compilación separada: contratos y módulos
 - b. Para generar un ejecutable en base a dos unidades de traduccion debemos ejecutar los siguientes comandos para la compilacion:
- - Generar el archivo objeto a partir de cada archivo fuente 
-  - gcc -c hello8.c -o hello8.o
-  - gcc -c studio1.c -o studio1.o
- - Enlazar los archivos para generar el ejecutable
-  - gcc hello8.o studio1.o -o hello8
-- c.  ¿qué ocurre si eliminamos o agregamos argumentos a la
-invocación de prontf? Justifique.
-   ACA FALTA SEGUIR DESPUES LO COMPLETO
+  - Generar el archivo objeto a partir de cada archivo fuente 
+      gcc -c hello8.c -o hello8.o
+      gcc -c studio1.c -o studio1.o
+  - Enlazar los archivos para generar el ejecutable
+     gcc hello8.o studio1.o -o hello8
+- c.  ¿qué ocurre si eliminamos o agregamos argumentos a la invocación de prontf? Justifique.
+  - Compilara igual y hara el linkeo, aunque arrojara warnings, esto se debe a que el compilador gcc conoce la funcion printf, entonces permite al programador utilizarla aunque no este la libreria stdout incluida para agregar simplicidad.
