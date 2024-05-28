@@ -86,3 +86,24 @@ En resumen, como observamos, el código compilará emitiendo un warning sobre la
   - **Consistencia con el Contrato**: ayuda a evitar errores en la implementación y garantiza que la función se utilice de acuerdo con las especificaciones.
   - **Facilidad de Mantenimiento**
   - **Facilita la Reutilización**: Al proporcionar un contrato claro, otras partes del código pueden reutilizar fácilmente la función prontf sin necesidad de conocer los detalles de su implementación. 
+
+### 7. Crédito extra
+- Una biblioteca es un grupo de funciones que pueden ser reutilizadas cuando sean necesarias.
+- Las bibliotecas pueden ser distribuidas junto con el software que las utiliza o de manera independiente y pueden ser diseñadas para ser portables.
+- Las ventajas son la reutilización de codigo, la abstracción que facilita el desarrollo y la mantenibilidad ya que los cambios en una biblioteca se aplican a todos los programas que la utilizan sin necesidad de cambiarlos individualmente.
+- Las desventajas son la dependencia, que pueden aumentar el tamaño del ejecutable y que pueden generar conflictos si dos bibliotecas tienen nombres de función o variables similares.
+
+**Desarrollar y utlizar la biblioteca studio**
+    - Genero el archivo objeto de studio.c
+      - gcc -c -o studio.o .\studio2.c 
+
+    - Genero la biblioteca studio.lib
+      - ar rcs studio.lib studio.o 
+
+    - Compilo y enlazo el programa con la biblioteca
+      - gcc -o hello hello9.c -L. -lstudio
+
+    - Corro el ejecutable creado 
+      - .\hello
+    
+    - Se imprime por pantalla "La respuesta es 42"
