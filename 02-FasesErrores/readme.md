@@ -94,6 +94,7 @@ En resumen, como observamos, el código compilará emitiendo un warning sobre la
 - Las desventajas son la dependencia, que pueden aumentar el tamaño del ejecutable y que pueden generar conflictos si dos bibliotecas tienen nombres de función o variables similares.
 
 **Desarrollar y utlizar la biblioteca studio**
+
     - Genero el archivo objeto de studio.c
       - gcc -c -o studio.o .\studio2.c 
 
