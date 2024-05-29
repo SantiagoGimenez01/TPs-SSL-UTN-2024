@@ -75,7 +75,7 @@ En resumen, como observamos, el código compilará emitiendo un warning sobre la
      - gcc hello8.o studio1.o -o hello8
 6. c
 - ¿qué ocurre si eliminamos o agregamos argumentos a la invocación de prontf? Justifique.
-  - Compilara igual y hara el linkeo, aunque arrojara warnings, esto se debe a que el compilador gcc  la funcion printf, entonces permite las declaraciones implicitas de funciones, por lo cual no arrojara error en la llamada a prontf, luego al hacer el linkeo el linker solo hace un "copy paste" para generar el ejecutable, por lo cual no hace ningun control. Aunque el ejecutable se genere, la funcion prontf tendra un comportamiento indefinido. 
+  - Compilara igual y hara el linkeo, aunque arrojara warnings, esto se debe a que el compilador gcc permite las declaraciones implicitas de funciones, por lo cual no arrojara error en la llamada a prontf, luego al hacer el linkeo el linker solo hace un "copy paste" para generar el ejecutable, por lo cual no hace ningun control. Aunque el ejecutable se genere, la funcion prontf tendra un comportamiento indefinido. 
 
 6.d iv
 - Ventajas de incluir el contrato en los clientes
