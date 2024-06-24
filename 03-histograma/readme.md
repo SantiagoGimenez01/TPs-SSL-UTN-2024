@@ -10,7 +10,7 @@
 (Q,Σ,T,q0,F) 5-upla
 
 Q = {In,Out,End};<br>
-Σ = ASCII, otro={' ','\n','\t'};<br>
+Σ = ASCII, otro={ ' ' , '\n' , '\t' };<br>
 q0 = In;<br>
 F ={End};<br>
 T = Q x Σ<br>
