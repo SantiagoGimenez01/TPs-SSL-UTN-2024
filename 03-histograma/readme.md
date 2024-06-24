@@ -7,10 +7,10 @@
 
 ## 2 - Máquina de estado 
  b.
-(Q,Σ,T,q0,F)
+(Q,Σ,T,q0,F) 5-upla
 
-Q = {In,Out};<br>
-Σ = ASCII;<br>
+Q = {In,Out,End};<br>
+Σ = ASCII, otro={ ' ' , '\n' , '\t' };<br>
 q0 = In;<br>
-F ={Out};<br>
-T = Q x Σ
+F ={End};<br>
+T = Q x Σ<br>
