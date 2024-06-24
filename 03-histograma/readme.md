@@ -15,7 +15,7 @@ b.
 (Q,Σ,T,q0,F) 5-upla
 
 Q = {In,Out,End}; (Conjunto posible de estados)<br>
-Σ = ASCII, otro={ ' ' , '\n' , '\t' } (Alfabeto reconocido por el automata);<br>
+Σ = ASCII, cb={ ' ' , '\n' , '\t' } (Alfabeto reconocido por el automata);<br>
 T = Q x Σ; (Funcion de transiciones)<br>
 q0 = In; (Estado inicial)<br>
 F ={End}; (Estado final)<br>
