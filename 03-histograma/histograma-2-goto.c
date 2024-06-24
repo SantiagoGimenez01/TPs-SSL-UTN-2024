@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "histograma.h"
 
-#define MAX_CARACTERES 100
+#define MAX_CARACTERES 23
 
 void histograma_2_goto(int histograma[]) {
     
@@ -12,16 +12,11 @@ void histograma_2_goto(int histograma[]) {
 
     OUT:
     if ((c = getchar()) != EOF) {
-        if (c == ' ' || c == '\n' || c == '\t') {
-            if (longitud_palabra > 0 && longitud_palabra < MAX_CARACTERES) {
-                histograma[longitud_palabra]++;
-            }
-            longitud_palabra = 0;
-            goto OUT;
-        } else {
-            longitud_palabra++;
+        if (c != " " && c != "\n" && c!= "\t" )
+        {
+            longitud_palabra ++;
             goto IN;
-        }
+        }else goto OUT;
     } else {
         goto END;
     }
