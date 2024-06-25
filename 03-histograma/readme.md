@@ -20,3 +20,13 @@ T = Q x Σ; (Funcion de transiciones)<br>
 q0 = In; (Estado inicial)<br>
 F ={End}; (Estado final)<br>
 
+
+## 3 - Implementaciones de Máquinas de Estado
+### a. Implementación #1: Una variable para el estado actual
+**ventajas y desventajas de la implementacion**
+La version de [KR1988] ofrece una solución simple y eficiente para contar las palabras de un texto, mientras que la variante con enum y switch ofrece un análisis más detallado y una estructura de código más organizada, a costa de una mayor complejidad y poca prestacion a una lectura mas clara como la antes mencionada.
+
+### b. Implementación #2: Sentencias goto
+¿Tiene alguna aplicación go to hoy en día? ¿Algún lenguaje moderno lo utiliza?
+En algunos lenguajes como C el goto se utiliza para simplificar el manejo de errores y la limpieza de recursos en funciones complejas. Esto es común en código de sistemas operativos y controladores donde se requiere un control fino sobre la memoria y los recursos.
+Un lenguaje moderno que incluye goto es Go, aunque el uso del mismo es raro y no es necesario, por lo que no se lo utiliza
