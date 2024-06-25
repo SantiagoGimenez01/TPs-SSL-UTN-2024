@@ -18,21 +18,25 @@ b.
 
 (Q,Σ,T,q0,F) 5-upla
 
-Q = {In,Out,End}; (Conjunto posible de estados)<br>
-Σ = ASCII = cb U cnb U EOF <br>
-  - cb={ ' ' , '\n' , '\t' } ;<br>
-  - cnb= ASCII -{cb, EOF};<br>
-T = Q x Σ -> Q; (Funcion de transiciones)<br>
-T {
-OUT -> cb | ε -> OUT, <br>
-OUT -> cnb | lp++ -> IN, <br>
-OUT -> EOF | ε -> END, <br>
-IN -> cnb | lp++ -> IN, <br>
-IN -> cb | histograma(lp)++, lp=0 -> OUT, <br>
-IN -> EOF | histograma(lp)++ -> END <br>
+Q = {In,Out,End}; (Conjunto posible de estados)
+
+Σ = ASCII = cb U cnb U EOF 
+  - cb={ ' ' , '\n' , '\t' } ;
+  - cnb= ASCII -{cb, EOF};
+  
+T = Q x Σ -> Q; (Funcion de transiciones)
+  - T : {
+OUT -> cb | ε -> OUT, 
+OUT -> cnb | lp++ -> IN, 
+OUT -> EOF | ε -> END, 
+IN -> cnb | lp++ -> IN, 
+IN -> cb | histograma(lp)++, lp=0 -> OUT, 
+IN -> EOF | histograma(lp)++ -> END 
 }
-q0 = Out; (Estado inicial)<br>
-F ={End}; (Estado final)<br>
+
+q0 = Out; (Estado inicial)
+
+F ={End}; (Estado final)
 
 
 ## 3 - Implementaciones de Máquinas de Estado
