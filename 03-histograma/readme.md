@@ -17,7 +17,7 @@ b.
 Q = {In,Out,End}; (Conjunto posible de estados)<br>
 Σ = ASCII, cb={ ' ' , '\n' , '\t' } (Alfabeto reconocido por el automata);<br>
 T = Q x Σ; (Funcion de transiciones)<br>
-q0 = In; (Estado inicial)<br>
+q0 = Out; (Estado inicial)<br>
 F ={End}; (Estado final)<br>
 
 
