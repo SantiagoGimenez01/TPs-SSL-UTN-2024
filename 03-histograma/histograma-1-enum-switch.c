@@ -43,7 +43,7 @@ void histograma_enum_switch(int histograma[]){
                         if(caracter <= MAX_CARACTERES)
                             histograma[caracter - 1]++; //Palabra con largo igual o menor a 23
                         else
-                            histograma[MAX_CARACTERES]++; //Palabra de mas de 23
+                            histograma[MAX_CARACTERES - 1]++; //Palabra de mas de 23
                             caracter = 0; //Reseteamos contador de caracteres
                             estado = OUT; //Cambio de estado
                     break;
@@ -56,8 +56,10 @@ void histograma_enum_switch(int histograma[]){
             break;
         //Caso EOF
             case END:
-                if(caracter > 0)
+                if(caracter <= MAX_CARACTERES)
                     histograma[caracter - 1]++;
+                else
+                    histograma[MAX_CARACTERES - 1]++;
             break;
 
         }
