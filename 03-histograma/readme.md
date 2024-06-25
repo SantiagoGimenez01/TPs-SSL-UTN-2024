@@ -1,6 +1,10 @@
 ## 1 - Arboles de expresion
  b.<br>
+ opcion 1
 <img src="https://i.imgur.com/FphyJ6G.png"/>
+
+opcion 2
+<img src="https://i.postimg.cc/LsK54nfD/arbol-drawio.png"/>
 
  c.<br>
  <img src="https://imgur.com/1asLuSI.png"/>
