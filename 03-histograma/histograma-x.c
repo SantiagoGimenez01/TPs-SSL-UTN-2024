@@ -30,7 +30,7 @@ typedef enum {
 } Entrada;
 
 // Función para determinar el tipo de entrada basado en el carácter leído
-Entrada obtenerTipoEntrada(char c, const int MAX_CARACTERES) {
+Entrada obtenerTipoEntrada(char c) {
 
     if (c == ' ' || c == '\n' || c == '\t') {
         return BLANCO;
@@ -48,7 +48,7 @@ Estado tablaTransiciones[CANT_ESTADOS][CANT_ENTRADAS] = {
 };
 
 // Función para procesar la entrada y generar el histograma
-void histograma_x(int histograma[], const int MAX_CARACTERES) 
+void histograma_x(int histograma[], const int max_caracteres) 
 {
     Estado estadoActual = OUT;   // Estado inicial
     int longitud_palabra = 0;
@@ -56,7 +56,7 @@ void histograma_x(int histograma[], const int MAX_CARACTERES)
 
     while ((c = getchar()) != EOF) {
 
-        Entrada entrada = obtenerTipoEntrada(c, MAX_CARACTERES);   // Determinar el tipo de entrada
+        Entrada entrada = obtenerTipoEntrada(c);   // Determinar el tipo de entrada
         estadoActual = tablaTransiciones[estadoActual][entrada];  // Obtener el siguiente estado desde la tabla
 
         // Manejo de estados
@@ -68,7 +68,7 @@ void histograma_x(int histograma[], const int MAX_CARACTERES)
                 }
                 break;
             case IN:
-                if (longitud_palabra <= MAX_CARACTERES) { //Si se llego al maximo de caracteres dejo de sumar a la longitud
+                if (longitud_palabra <= max_caracteres) { //Si se llego al maximo de caracteres dejo de sumar a la longitud
                     longitud_palabra++;
                 }
                 break;

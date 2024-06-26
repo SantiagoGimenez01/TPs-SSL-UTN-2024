@@ -6,7 +6,7 @@
 
 //#define MAX_CARACTERES 23
 
-void histograma_2_goto(int histograma[], const int MAX_CARACTERES) {
+void histograma_2_goto(int histograma[], const int max_caracteres) {
     
     int c;
     int longitud_palabra = 0;
@@ -27,7 +27,7 @@ void histograma_2_goto(int histograma[], const int MAX_CARACTERES) {
     IN:
     if ((c = getchar()) != EOF) {
         if (c == ' ' || c == '\n' || c == '\t') {
-            if (longitud_palabra > 0 && longitud_palabra < MAX_CARACTERES) {
+            if (longitud_palabra > 0 && longitud_palabra < max_caracteres) {
                 histograma[longitud_palabra]++;
             }
             longitud_palabra = 0;

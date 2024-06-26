@@ -12,7 +12,7 @@ typedef enum{
     END //Fin
 } State;
 
-void histograma_enum_switch(int histograma[], const int MAX_CARACTERES){
+void histograma_enum_switch(int histograma[], const int max_caracteres){
     //Inicializacion de las variables:
     State estado = OUT; //Comenzamos con el estado dentro de la palabra
     int caracter = 0; // Variable para contar caracteres
@@ -43,10 +43,10 @@ void histograma_enum_switch(int histograma[], const int MAX_CARACTERES){
                     case '\n':
                     case '\t':
                     case ' ': 
-                        if(caracter <= MAX_CARACTERES)
+                        if(caracter <= max_caracteres)
                             histograma[caracter - 1]++; //Palabra con largo igual o menor a 23
                         else
-                            histograma[MAX_CARACTERES - 1]++; //Palabra de mas de 23
+                            histograma[max_caracteres - 1]++; //Palabra de mas de 23
                             caracter = 0; //Reseteamos contador de caracteres
                             estado = OUT; //Cambio de estado
                     break;
@@ -59,10 +59,10 @@ void histograma_enum_switch(int histograma[], const int MAX_CARACTERES){
             break;
         //Caso EOF
             case END:
-                if(caracter <= MAX_CARACTERES)
+                if(caracter <= max_caracteres)
                     histograma[caracter - 1]++;
                 else
-                    histograma[MAX_CARACTERES - 1]++;
+                    histograma[max_caracteres - 1]++;
             break;
 
         }
