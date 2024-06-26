@@ -1,4 +1,7 @@
+//Importa
 #include <stdio.h>
+
+//Exporta
 #include "histograma.h"
 
 
@@ -9,7 +12,6 @@
 // IN  |OUT    | IN        |END
 // END |END    | END       |END
 
-#define MAX_CARACTERES 23
 #define CANT_ESTADOS 3
 #define CANT_ENTRADAS 3
 
@@ -28,7 +30,7 @@ typedef enum {
 } Entrada;
 
 // Función para determinar el tipo de entrada basado en el carácter leído
-Entrada obtenerTipoEntrada(char c) {
+Entrada obtenerTipoEntrada(char c, const int MAX_CARACTERES) {
 
     if (c == ' ' || c == '\n' || c == '\t') {
         return BLANCO;
@@ -46,7 +48,7 @@ Estado tablaTransiciones[CANT_ESTADOS][CANT_ENTRADAS] = {
 };
 
 // Función para procesar la entrada y generar el histograma
-void histograma_x(int histograma[]) 
+void histograma_x(int histograma[], const int MAX_CARACTERES) 
 {
     Estado estadoActual = OUT;   // Estado inicial
     int longitud_palabra = 0;
@@ -54,7 +56,7 @@ void histograma_x(int histograma[])
 
     while ((c = getchar()) != EOF) {
 
-        Entrada entrada = obtenerTipoEntrada(c);   // Determinar el tipo de entrada
+        Entrada entrada = obtenerTipoEntrada(c, MAX_CARACTERES);   // Determinar el tipo de entrada
         estadoActual = tablaTransiciones[estadoActual][entrada];  // Obtener el siguiente estado desde la tabla
 
         // Manejo de estados

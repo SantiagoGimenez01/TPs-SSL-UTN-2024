@@ -1,8 +1,9 @@
 #ifndef HISTOGRAMA_H
 #define HISTOGRAMA_H
 
-void histograma_enum_switch(int histograma[]);
-void histograma_2_goto(int histograma[]);
-void histograma_x(int histograma[]);
+//Importa
+void histograma_enum_switch(int*, const int);
+void histograma_2_goto(int*, const int);
+void histograma_x(int*, const int);
 
 #endif

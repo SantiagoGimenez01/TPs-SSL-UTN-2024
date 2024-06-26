@@ -1,9 +1,12 @@
+//Importa
 #include <stdio.h>
+
+//Exporta
 #include "histograma.h"
 
-#define MAX_CARACTERES 23
+//#define MAX_CARACTERES 23
 
-void histograma_2_goto(int histograma[]) {
+void histograma_2_goto(int histograma[], const int MAX_CARACTERES) {
     
     int c;
     int longitud_palabra = 0;

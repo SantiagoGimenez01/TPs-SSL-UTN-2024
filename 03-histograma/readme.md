@@ -26,13 +26,13 @@ Q = {In,Out,End}; (Conjunto posible de estados)
   
 T = Q x Σ -> Q; (Funcion de transiciones)
   - T : {
-OUT -> cb | ε -> OUT, 
-OUT -> cnb | lp++ -> IN, 
-OUT -> EOF | ε -> END, 
-IN -> cnb | lp++ -> IN, 
-IN -> cb | histograma(lp)++, lp=0 -> OUT, 
-IN -> EOF | histograma(lp)++ -> END 
-}
+    OUT -> cb | ε -> OUT, 
+    OUT -> cnb | lp++ -> IN, 
+    OUT -> EOF | ε -> END, 
+    IN -> cnb | lp++ -> IN, 
+    IN -> cb | histograma(lp)++, lp=0 -> OUT, 
+    IN -> EOF | histograma(lp)++ -> END 
+    }
 
 q0 = Out; (Estado inicial)
 

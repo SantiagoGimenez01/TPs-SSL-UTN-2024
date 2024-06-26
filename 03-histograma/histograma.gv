@@ -9,5 +9,6 @@ digraph Histograma {
     Out->In [label= "otro / lp ++", fontsize="7", arrowsize="0.3"];
     In->In [label= "otro / lp ++", fontsize="7", arrowsize="0.3"];
     In->Out [label= "cb / lp = 0, array(lp)++", fontsize="7", arrowsize="0.3"];
+    In->End [label = "EOF / array(lp)++ ", fontsize="7", arrowsize="0.3"];
   
 }

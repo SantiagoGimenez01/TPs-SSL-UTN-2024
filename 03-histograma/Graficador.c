@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include "Graficador.h"
 
-const int dim = 23;
+//const int dim = 23;
 
-void graficador(int longitudes[]){
+void graficador(int longitudes[], const int dim){
 
     for(int i = 0; i < dim; i++){
         if(i < dim - 1)

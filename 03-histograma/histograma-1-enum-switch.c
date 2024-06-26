@@ -1,7 +1,10 @@
+//Exporta
 #include "histograma.h"
+
+//Importa
 #include <stdio.h>
 
-#define MAX_CARACTERES 23
+//#define MAX_CARACTERES 23
 
 typedef enum{
     IN, //Dentro de la palabra
@@ -9,7 +12,7 @@ typedef enum{
     END //Fin
 } State;
 
-void histograma_enum_switch(int histograma[]){
+void histograma_enum_switch(int histograma[], const int MAX_CARACTERES){
     //Inicializacion de las variables:
     State estado = OUT; //Comenzamos con el estado dentro de la palabra
     int caracter = 0; // Variable para contar caracteres
