@@ -48,3 +48,7 @@ La version de [KR1988] ofrece una solución simple y eficiente para contar las p
 ¿Tiene alguna aplicación go to hoy en día? ¿Algún lenguaje moderno lo utiliza?
 En algunos lenguajes como C el goto se utiliza para simplificar el manejo de errores y la limpieza de recursos en funciones complejas. Esto es común en código de sistemas operativos y controladores donde se requiere un control fino sobre la memoria y los recursos.
 Un lenguaje moderno que incluye goto es Go, aunque el uso del mismo es raro y no es necesario, por lo que no se lo utiliza
+
+### c. Implementación #3: Funciones Recursivas
+¿Es necesario que las funciones accedan a contadores? Si es así, ¿cómo hacerlo?
+Es necesario que las funciones accedan a los contadores (nl, nw, nc) para poder contar el número de líneas, palabras y caracteres respectivamente. Para hacerlo utilizamos variables globales , para que sean accesibles desde todas las funciones recursivas.
