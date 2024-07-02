@@ -7,7 +7,7 @@
 
 void main()
 {
-    int histograma[MAX_CARACTERES] = {0};  // Inicializar el histograma con ceros
-    histograma_x(histograma, MAX_CARACTERES);  // Generar el histograma
-    graficador(histograma, MAX_CARACTERES);   // Graficar el histograma
+    int histogramaVec[MAX_CARACTERES] = {0};  // Inicializar el histograma con ceros
+    histograma(histogramaVec, MAX_CARACTERES);  // Generar el histograma
+    graficador(histogramaVec, MAX_CARACTERES);   // Graficar el histograma
 }

@@ -33,7 +33,7 @@ void state_in(int c, int histograma[], const int max_caracteres) {
     }
 }
 
-void histograma_3_rec(int histograma[], const int max_caracteres) {
+void histograma(int histograma[], const int max_caracteres) {
     for (int i = 0; i < max_caracteres; i++) {
         histograma[i] = 0;
     }

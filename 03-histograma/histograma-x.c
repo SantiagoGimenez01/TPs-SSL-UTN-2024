@@ -48,7 +48,7 @@ Estado tablaTransiciones[CANT_ESTADOS][CANT_ENTRADAS] = {
 };
 
 // Función para procesar la entrada y generar el histograma
-void histograma_x(int histograma[], const int max_caracteres) 
+void histograma(int histograma[], const int max_caracteres) 
 {
     Estado estadoActual = OUT;   // Estado inicial
     int longitud_palabra = 0;
