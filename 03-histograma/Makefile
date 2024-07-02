@@ -8,8 +8,10 @@ switch: switch
 
 goto:
 	gcc main.o histograma-2-goto.c Graficador.c
+
 rec:
 	gcc main.o histograma-3-rec.c Graficador.c
+	
 x:
 	gcc main.o histograma-x.c Graficador.c
 
