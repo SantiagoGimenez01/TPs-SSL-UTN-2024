@@ -1,0 +1,30 @@
+digraph G {
+  rankdir=LR;
+  node [shape=circle];
+
+  //ALFABETO = ASCII = c U '\n' U '*' U '/' U EOF
+  
+  // Estados
+  INICIAL;
+  PC; // Posible comentario
+  CS; // Comentario simple
+  CM; // comentario multilinea
+  PFCM; // posible fin comentario multilinea
+  END; // Fin del archivo
+
+  // Transiciones
+  INICIAL -> INICIAL [label="c | c"];
+  INICIAL -> PC [label=" '/' | Ɛ"];
+  INICIAL -> END [label=" EOF | Ɛ"];
+  PC -> INICIAL [label=" c | '/' c "];
+  PC -> CS [label=" '/' | Ɛ"];
+  PC -> CM [label=" '*' | Ɛ"];
+  CS -> CS [label=" '/',c, '*' | Ɛ"];
+  CS -> INICIAL [label=" '\n' | ' '"];
+  CM -> CM [label="c,'/','\n' | Ɛ"];
+  CM -> PFCM [label="'*' | Ɛ"];
+  PFCM -> CM [label="c, '\n' | Ɛ"];
+  PFCM -> PFCM [label="'*' | Ɛ"];
+  PFCM -> INICIAL [label="'/' | ' '"];
+  
+}
