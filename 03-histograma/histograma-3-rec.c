@@ -8,15 +8,12 @@ void state_in(int c, int histograma[], const int max_caracteres);
 
 void state_out(int c, int histograma[], const int max_caracteres) {
     if (c != EOF) {
-        ++nc;
+        nc=0;
         if (c == ' ' || c == '\n' || c == '\t') {
             if (c == '\n') ++nl;
             state_out(getchar(), histograma, max_caracteres); // Llamadas recursivas
         } else {
             ++nw;
-            if (c < max_caracteres) {
-                histograma[c]++;
-            }
             state_in(getchar(), histograma, max_caracteres);
         }
     }
@@ -24,13 +21,13 @@ void state_out(int c, int histograma[], const int max_caracteres) {
 
 void state_in(int c, int histograma[], const int max_caracteres) {
     if (c != EOF) {
-        ++nc;
         if (c == ' ' || c == '\n' || c == '\t') {
+            if (nc < max_caracteres) {
+                histograma[nc]++;
+            }
             state_out(c, histograma, max_caracteres);
         } else {
-            if (c < max_caracteres) {
-                histograma[c]++;
-            }
+            ++nc;
             state_in(getchar(), histograma, max_caracteres); // Llamadas recursivas
         }
     }
