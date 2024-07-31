@@ -6,8 +6,10 @@
 
 //#define MAX_CARACTERES 23
 
-void histograma(int histograma[], const int max_caracteres) {
+void histograma(dataset mi_dataset) {
     
+    int max_caracteres = mi_dataset.cant_max_caracteres;;
+    int* histograma = mi_dataset.valores;
     int c;
     int longitud_palabra = 0;
 

@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include "Graficador.h"
 
-//const int dim = 23;
 
-void graficador(int longitudes[], const int dim){
+void graficador(dataset mi_dataset){
+
+    int dim = mi_dataset.cant_max_caracteres;
+    int* longitudes = mi_dataset.valores; 
 
     for(int i = 0; i < dim; i++){
         if(i < dim - 1)

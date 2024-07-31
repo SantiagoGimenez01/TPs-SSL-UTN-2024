@@ -12,7 +12,11 @@ typedef enum{
     END //Fin
 } State;
 
-void histograma(int histograma[], const int max_caracteres){
+void histograma(dataset mi_dataset){
+
+    int max_caracteres = mi_dataset.cant_max_caracteres;;
+    int* histograma = mi_dataset.valores;
+    
     //Inicializacion de las variables:
     State estado = OUT; //Comenzamos con el estado dentro de la palabra
     int caracter = 0; // Variable para contar caracteres
