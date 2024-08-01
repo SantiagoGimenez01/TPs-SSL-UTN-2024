@@ -6,8 +6,7 @@
 
 //#define MAX_CARACTERES 23
 
-void histograma(int histograma[], const int max_caracteres) {
-    
+void histograma(dataset mi_dataset) {
     int c;
     int longitud_palabra = 0;
 
@@ -27,8 +26,8 @@ void histograma(int histograma[], const int max_caracteres) {
     IN:
     if ((c = getchar()) != EOF) {
         if (c == ' ' || c == '\n' || c == '\t') {
-            if (longitud_palabra > 0 && longitud_palabra < max_caracteres) {
-                histograma[longitud_palabra]++;
+            if (longitud_palabra > 0 && longitud_palabra < mi_dataset.cant_max_caracteres) {
+                mi_dataset.valores[longitud_palabra]++;
             }
             longitud_palabra = 0;
             goto OUT;

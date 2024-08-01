@@ -1,16 +1,15 @@
 #include <stdio.h>
 #include "Graficador.h"
 
-//const int dim = 23;
-/*
-void graficador(int longitudes[], const int dim){
 
-    for(int i = 0; i < dim; i++){
-        if(i < dim - 1)
+void graficador(dataset mi_dataset){
+
+    for(int i = 0; i < mi_dataset.cant_max_caracteres; i++){
+        if(i < mi_dataset.cant_max_caracteres - 1)
             printf("Longitud (%d):", i+1);
         else
-            printf("Longitud (%d o mas):", dim);
-        for(int j = 0; j <= longitudes[i]; j++){
+            printf("Longitud (%d o mas):", mi_dataset.cant_max_caracteres);
+        for(int j = 0; j <= mi_dataset.valores[i]; j++){
             if(j>0)
                 printf("|");
         }
@@ -18,8 +17,8 @@ void graficador(int longitudes[], const int dim){
     }
 
 }
-*/
 
+/*
 void generarSVG(int histograma[], const int dim) {
     int ancho_barra = 40;
     int espacio = 10;
@@ -55,5 +54,5 @@ void generarSVG(int histograma[], const int dim) {
     fprintf(grafico, "</svg>\n");
     fclose(grafico);
 }
-
+*/
 

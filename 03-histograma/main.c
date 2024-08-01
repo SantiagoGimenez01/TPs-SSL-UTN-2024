@@ -2,12 +2,19 @@
 #include "histograma.h"
 #include "Graficador.h"
 
-#define MAX_CARACTERES 23
-
+const int max_caracteres = 23;
 
 void main()
 {
-    int histogramaVec[MAX_CARACTERES] = {0};  // Inicializar el histograma con ceros
-    histograma(histogramaVec, MAX_CARACTERES);  // Generar el histograma
-    generarSVG(histogramaVec, MAX_CARACTERES);   // Graficar el histograma
+    dataset mi_dataset;
+
+    //Inicializo el dataset
+    mi_dataset.cant_max_caracteres = max_caracteres;
+    for (int i = 0; i < max_caracteres; i++)
+    {
+        mi_dataset.valores[i] = 0;
+    }
+
+    histograma(mi_dataset);  // Generar el histograma
+    graficador(mi_dataset);   // Graficar el histograma
 }

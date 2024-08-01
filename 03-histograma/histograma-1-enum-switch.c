@@ -12,7 +12,8 @@ typedef enum{
     END //Fin
 } State;
 
-void histograma(int histograma[], const int max_caracteres){
+void histograma(dataset mi_dataset){
+    
     //Inicializacion de las variables:
     State estado = OUT; //Comenzamos con el estado dentro de la palabra
     int caracter = 0; // Variable para contar caracteres
@@ -43,10 +44,10 @@ void histograma(int histograma[], const int max_caracteres){
                     case '\n':
                     case '\t':
                     case ' ': 
-                        if(caracter <= max_caracteres)
-                            histograma[caracter - 1]++; //Palabra con largo igual o menor a 23
+                        if(caracter <= mi_dataset.cant_max_caracteres)
+                            mi_dataset.valores[caracter - 1]++; //Palabra con largo igual o menor a 23
                         else
-                            histograma[max_caracteres - 1]++; //Palabra de mas de 23
+                            mi_dataset.valores[mi_dataset.cant_max_caracteres - 1]++; //Palabra de mas de 23
                             caracter = 0; //Reseteamos contador de caracteres
                             estado = OUT; //Cambio de estado
                     break;
@@ -59,10 +60,10 @@ void histograma(int histograma[], const int max_caracteres){
             break;
         //Caso EOF
             case END:
-                if(caracter <= max_caracteres)
-                    histograma[caracter - 1]++;
+                if(caracter <= mi_dataset.cant_max_caracteres)
+                    mi_dataset.valores[caracter - 1]++;
                 else
-                    histograma[max_caracteres - 1]++;
+                    mi_dataset.valores[mi_dataset.cant_max_caracteres - 1]++;
             break;
 
         }

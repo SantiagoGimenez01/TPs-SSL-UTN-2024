@@ -48,8 +48,8 @@ Estado tablaTransiciones[CANT_ESTADOS][CANT_ENTRADAS] = {
 };
 
 // Función para procesar la entrada y generar el histograma
-void histograma(int histograma[], const int max_caracteres) 
-{
+void histograma(dataset mi_dataset) 
+{   
     Estado estadoActual = OUT;   // Estado inicial
     int longitud_palabra = 0;
     char c;
@@ -63,12 +63,13 @@ void histograma(int histograma[], const int max_caracteres)
         switch (estadoActual) {
             case OUT:
                 if (longitud_palabra > 0) {
-                    histograma[longitud_palabra]++;
+                    mi_dataset.valores[longitud_palabra]++;
                     longitud_palabra = 0;
                 }
                 break;
             case IN:
-                if (longitud_palabra <= max_caracteres) { //Si se llego al maximo de caracteres dejo de sumar a la longitud
+                //Si se llego al maximo de caracteres dejo de sumar a la longitud
+                if (longitud_palabra <= mi_dataset.cant_max_caracteres) {
                     longitud_palabra++;
                 }
                 break;
@@ -78,7 +79,7 @@ void histograma(int histograma[], const int max_caracteres)
 
     // Guardo la ultima palabra que se estaba contando
     if (longitud_palabra > 0) {
-        histograma[longitud_palabra]++;
+        mi_dataset.valores[longitud_palabra]++;
     }
 }
 
