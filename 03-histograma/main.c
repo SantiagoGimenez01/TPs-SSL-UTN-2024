@@ -16,5 +16,5 @@ void main()
     }
 
     histograma(mi_dataset);  // Generar el histograma
-    graficador(mi_dataset);   // Graficar el histograma
+    generarSVG(mi_dataset);   // Grafico SVG
 }

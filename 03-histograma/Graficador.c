@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "Graficador.h"
 
-
+/*
 void graficador(dataset mi_dataset){
 
     for(int i = 0; i < mi_dataset.cant_max_caracteres; i++){
@@ -16,10 +16,9 @@ void graficador(dataset mi_dataset){
         printf("\n");
     }
 
-}
+}*/
 
-/*
-void generarSVG(int histograma[], const int dim) {
+void generarSVG(dataset mi_dataset) {
     int ancho_barra = 40;
     int espacio = 10;
     int max_altura = 250;
@@ -36,8 +35,8 @@ void generarSVG(int histograma[], const int dim) {
     fprintf(grafico, "<svg width=\"1500\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\">\n");
     
     // Creación del gráfico
-    for (int i = 0; i < dim; i++) {
-        int altura = histograma[i] * max_altura / 100; // Normalización de altura
+    for (int i = 0; i < mi_dataset.cant_max_caracteres; i++) {
+        int altura = mi_dataset.valores[i] * max_altura / 100; // Normalización de altura
         int x = i * (ancho_barra + espacio);
         int y = max_altura - altura;
 
@@ -47,12 +46,12 @@ void generarSVG(int histograma[], const int dim) {
 
         // Agregar la etiqueta debajo de la barra
         fprintf(grafico, "  <text x=\"%d\" y=\"%d\" font-family=\"Verdana\" font-size=\"12\" text-anchor=\"middle\" fill=\"black\">%d (%d)</text>\n",
-                x + ancho_barra / 2, max_altura + 15, i+1, histograma[i]); // Ajusta la posición según sea necesario
+                x + ancho_barra / 2, max_altura + 15, i+1, mi_dataset.valores[i]); // Ajusta la posición según sea necesario
     }
 
     // Cerrar la etiqueta SVG y archivo
     fprintf(grafico, "</svg>\n");
     fclose(grafico);
 }
-*/
+
 
