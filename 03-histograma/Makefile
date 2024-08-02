@@ -1,9 +1,9 @@
 clean_files = graficador.o Switch.o mainSwitch.o Goto.o mainGoto.o Recursivo.o mainRecursivo.o Tabla.o mainTabla.o
 
-1:Switch 
-2:Goto 
-3:Recursivo 
-4:Tabla 
+1:Switch clean
+2:Goto clean
+3:Recursivo clean
+4:Tabla clean
 
 
 graficador.o: Graficador.c Graficador.h
@@ -26,26 +26,26 @@ mainSwitch.o : main.c Switch.o graficador.o
 	@gcc -c main.c -o mainSwitch.o
 
 Switch: mainSwitch.o Switch.o graficador.o 
-	@gcc $^ -o mainSwitch
+	@gcc $^ -o Switch
 
 
 mainGoto.o : main.c Goto.o graficador.o 
 	@gcc -c main.c -o mainGoto.o
 
 Goto: mainGoto.o Goto.o graficador.o 
-	@gcc $^ -o mainGoto
+	@gcc $^ -o Goto
 
 
 mainRecursivo.o : main.c Recursivo.o graficador.o 
 	@gcc -c main.c -o mainRecursivo.o
 
 Recursivo: mainRecursivo.o Recursivo.o graficador.o 
-	@gcc $^ -o mainRecursivo
+	@gcc $^ -o Recursivo
 
 mainTabla.o : main.c Tabla.o graficador.o 
 	@gcc -c main.c -o mainTabla.o
 Tabla: mainTabla.o Tabla.o graficador.o 
-	@gcc $^ -o mainTabla
+	@gcc $^ -o Tabla
 
 .PHONY: clean 1 2 3 4 
 clean:

@@ -12,7 +12,7 @@ typedef enum{
     END //Fin
 } State;
 
-void histograma(dataset mi_dataset){
+void histograma(DataSet* mi_dataset){
     
     //Inicializacion de las variables:
     State estado = OUT; //Comenzamos con el estado dentro de la palabra
@@ -44,10 +44,10 @@ void histograma(dataset mi_dataset){
                     case '\n':
                     case '\t':
                     case ' ': 
-                        if(caracter <= mi_dataset.cant_max_caracteres)
-                            mi_dataset.valores[caracter - 1]++; //Palabra con largo igual o menor a 23
+                        if(caracter <= mi_dataset->cant_max_caracteres)
+                            mi_dataset->valores[caracter - 1]++; //Palabra con largo igual o menor a 23
                         else
-                            mi_dataset.valores[mi_dataset.cant_max_caracteres - 1]++; //Palabra de mas de 23
+                            mi_dataset->valores[mi_dataset->cant_max_caracteres - 1]++; //Palabra de mas de 23
                             caracter = 0; //Reseteamos contador de caracteres
                             estado = OUT; //Cambio de estado
                     break;
@@ -60,10 +60,10 @@ void histograma(dataset mi_dataset){
             break;
         //Caso EOF
             case END:
-                if(caracter <= mi_dataset.cant_max_caracteres)
-                    mi_dataset.valores[caracter - 1]++;
+                if(caracter <= mi_dataset->cant_max_caracteres)
+                    mi_dataset->valores[caracter - 1]++;
                 else
-                    mi_dataset.valores[mi_dataset.cant_max_caracteres - 1]++;
+                    mi_dataset->valores[mi_dataset->cant_max_caracteres - 1]++;
             break;
 
         }

@@ -2,12 +2,15 @@
 #define HISTOGRAMA_H
 
 //Importa
-void histograma(dataset);
+#define max_caracteres 23
 
-typedef struct
+typedef struct DataSets
 {
     int cant_max_caracteres;
     int valores[max_caracteres];
-}dataset;
+} DataSet;
+
+void histograma(DataSet*);
+
 
 #endif

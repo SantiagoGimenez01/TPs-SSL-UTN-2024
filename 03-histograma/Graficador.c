@@ -1,6 +1,14 @@
 #include <stdio.h>
 #include "Graficador.h"
 
+#define max_caracteres 23
+
+typedef struct DataSets
+{
+    int cant_max_caracteres;
+    int valores[max_caracteres];
+} DataSet;
+
 /*
 void graficador(dataset mi_dataset){
 
@@ -18,7 +26,7 @@ void graficador(dataset mi_dataset){
 
 }*/
 
-void generarSVG(dataset mi_dataset) {
+void generarSVG(DataSet mi_dataset) {
     int ancho_barra = 40;
     int espacio = 10;
     int max_altura = 250;
