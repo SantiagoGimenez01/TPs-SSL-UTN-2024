@@ -5,6 +5,7 @@ int nl = 0, nw = 0, nc = 0;  // Variables globales
 
 void state_out(int c, dataset mi_dataset);
 void state_in(int c, dataset mi_dataset);
+void state_end(int c, dataset mi_dataset);
 
 void state_out(int c, dataset mi_dataset) {
 
@@ -17,7 +18,7 @@ void state_out(int c, dataset mi_dataset) {
             ++nw;
             state_in(getchar(), mi_dataset);
         }
-    }
+    }else state_end(getchar(), mi_dataset);
 }
 
 void state_in(int c, dataset mi_dataset) {
@@ -32,7 +33,13 @@ void state_in(int c, dataset mi_dataset) {
             ++nc;
             state_in(getchar(), mi_dataset); // Llamadas recursivas
         }
-    }
+    }else state_end(getchar(), mi_dataset);
+}
+
+void state_end(int c, dataset mi_dataset) {
+    if(c <= mi_dataset.cant_max_caracteres){
+        mi_dataset.valores[c- 1]++;
+    }else mi_dataset.valores[mi_dataset.cant_max_caracteres - 1]++;
 }
 
 void histograma(dataset mi_dataset) {
