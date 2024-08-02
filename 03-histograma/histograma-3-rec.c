@@ -47,5 +47,5 @@ void histograma(DataSet *mi_DataSet) {
     for (int i = 0; i < mi_DataSet->cant_max_caracteres; i++) {
         mi_DataSet->valores[i] = 0;
     }
-    state_out(getchar(), mi_DataSet);
+    state_out(getchar(), &mi_DataSet);
 }
