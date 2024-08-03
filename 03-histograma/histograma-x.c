@@ -63,7 +63,7 @@ void histograma(DataSet* mi_dataset)
         switch (estadoActual) {
             case OUT:
                 if (longitud_palabra > 0) {
-                    mi_dataset->valores[longitud_palabra]++;
+                    mi_dataset->valores[longitud_palabra-1]++;
                     longitud_palabra = 0;
                 }
                 break;
@@ -79,7 +79,7 @@ void histograma(DataSet* mi_dataset)
 
     // Guardo la ultima palabra que se estaba contando
     if (longitud_palabra > 0) {
-        mi_dataset->valores[longitud_palabra]++;
+        mi_dataset->valores[longitud_palabra-1]++;
     }
 }
 
