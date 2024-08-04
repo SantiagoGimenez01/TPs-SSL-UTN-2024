@@ -106,5 +106,8 @@ int main() {
     }
 
     printf("Todas las pruebas se pasaron con exito\n");
+
+    remove("test_input.txt");
+    
     return 0;
 }

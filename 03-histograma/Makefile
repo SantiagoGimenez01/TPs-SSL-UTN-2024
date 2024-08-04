@@ -28,6 +28,10 @@ mainSwitch.o : main.c Switch.o graficador.o
 
 Switch: mainSwitch.o Switch.o graficador.o 
 	@gcc $^ -o Switch
+	@./Switch
+	@rm -f Switch
+	@rm -f Switch.o
+	@rm -f graficador.o
 
 
 mainGoto.o : main.c Goto.o graficador.o 
@@ -35,18 +39,29 @@ mainGoto.o : main.c Goto.o graficador.o
 
 Goto: mainGoto.o Goto.o graficador.o 
 	@gcc $^ -o Goto
-
+	@./Goto
+	@rm -f Goto
+	@rm -f Goto.o
+	@rm -f graficador.o
 
 mainRecursivo.o : main.c Recursivo.o graficador.o 
 	@gcc -c main.c -o mainRecursivo.o
 
 Recursivo: mainRecursivo.o Recursivo.o graficador.o 
 	@gcc $^ -o Recursivo
+	@./Recursivo
+	@rm -f Recursivo
+	@rm -f Recursivo.o
+	@rm -f graficador.o
 
 mainTabla.o : main.c Tabla.o graficador.o 
 	@gcc -c main.c -o mainTabla.o
 Tabla: mainTabla.o Tabla.o graficador.o 
 	@gcc $^ -o Tabla
+	@./Tabla
+	@rm -f Tabla
+	@rm -f Tabla.o
+	@rm -f graficador.o
 
 
 # Regla para ejecutar todos los tests
@@ -74,24 +89,29 @@ testSwitch: testSwitch.o Switch.o graficador.o
 	@./testSwitch
 	@rm -f testSwitch
 	@rm -f testSwitch.o
+	@rm -f Switch.o
 
 testGoto: testGoto.o Goto.o graficador.o
 	@gcc $^ -o testGoto
 	@./testGoto
 	@rm -f testGoto
 	@rm -f testGoto.o
+	@rm -f Goto.o
 
 testRecursivo: testRecursivo.o Recursivo.o graficador.o
 	@gcc $^ -o testRecursivo
 	@./testRecursivo
 	@rm -f testRecursivo
 	@rm -f testRecursivo.o
+	@rm -f Recursivo.o
 
 testTabla: testTabla.o Tabla.o graficador.o
 	@gcc $^ -o testTabla
 	@./testTabla
 	@rm -f testTabla
 	@rm -f testTabla.o
+	@rm -f Tabla.o
+	@rm -f graficador.o
 
 .PHONY: clean tests
 clean:
