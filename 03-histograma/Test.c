@@ -80,7 +80,7 @@ int main() {
         perror("Error al abrir el archivo de prueba");
         return 1;
     }
-    fprintf(file, "rinoceronte\n");
+    fprintf(file, "rinoceronte");
     fclose(file);
 
     if (freopen("test_input.txt", "r", stdin) == NULL) {

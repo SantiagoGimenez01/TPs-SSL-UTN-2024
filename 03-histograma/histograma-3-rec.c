@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "histograma.h"
 
-int nl = 0, nw = 0, nc = 0;  // Variables globales
+int nc = 0;  // Variable global, numero de caracteres
 
 void state_out(int c, DataSet* mi_DataSet);
 void state_in(int c, DataSet* mi_DataSet);
@@ -12,10 +12,9 @@ void state_out(int c, DataSet* mi_DataSet) {
     if (c != EOF) {
         nc=0;
         if (c == ' ' || c == '\n' || c == '\t') {
-            if (c == '\n') ++nl;
             state_out(getchar(), mi_DataSet); // Llamadas recursivas
         } else {
-            ++nw;
+            nc++;
             state_in(getchar(), mi_DataSet);
         }
     }else state_end(getchar(), mi_DataSet);
@@ -26,7 +25,7 @@ void state_in(int c, DataSet* mi_DataSet) {
     if (c != EOF) {
         if (c == ' ' || c == '\n' || c == '\t') {
             if (nc < mi_DataSet->cant_max_caracteres) {
-                mi_DataSet->valores[nc]++;
+                mi_DataSet->valores[nc-1]++;
             }
             state_out(c, mi_DataSet);
         } else {
@@ -37,6 +36,10 @@ void state_in(int c, DataSet* mi_DataSet) {
 }
 
 void state_end(int c, DataSet* mi_DataSet) {
+    if (nc < mi_DataSet->cant_max_caracteres) 
+    {
+        mi_DataSet->valores[nc-1]++;
+    }
     return;
 }
 

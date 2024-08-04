@@ -17,9 +17,11 @@ void histograma(DataSet* mi_dataset){
     State estado = OUT; //Comenzamos con el estado dentro de la palabra
     int caracter = 0; // Variable para contar caracteres
     char c; //Variable para leer caracteres del texto
+    int control = 1; //variable para frenar el while
 
     //Algoritmo:
-    while((c = getchar()) != EOF){
+    while(control == 1){
+        c = getchar();
         switch(estado){ //Verificamos nuestro estado
         //Fuera de la palabra
             case OUT:
@@ -36,7 +38,7 @@ void histograma(DataSet* mi_dataset){
                         ++caracter; //Sumo el primer caracter encontrado
                         estado = IN; //Cambio de estado
                 }
-            break;
+                break;
         //Dentro de la palabra
             case IN:
                 switch(c){
@@ -63,6 +65,7 @@ void histograma(DataSet* mi_dataset){
                     mi_dataset->valores[caracter - 1]++;
                 else
                     mi_dataset->valores[mi_dataset->cant_max_caracteres - 1]++;
+                control = 0;
             break;
 
         }

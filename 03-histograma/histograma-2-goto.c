@@ -42,12 +42,13 @@ void histograma(DataSet* mi_dataset) {
                 goto IN;
             }
         } else {
-            if (longitud_palabra > 0 && longitud_palabra < mi_dataset->cant_max_caracteres) {
-                mi_dataset->valores[longitud_palabra-1]++;
-            }
             goto END;
         }
 
     END:
+        if (longitud_palabra > 0 && longitud_palabra < mi_dataset->cant_max_caracteres) 
+        {
+            mi_dataset->valores[longitud_palabra-1]++;
+        }
         return;
 }
