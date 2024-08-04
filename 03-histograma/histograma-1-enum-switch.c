@@ -4,7 +4,6 @@
 //Importa
 #include <stdio.h>
 
-//#define MAX_CARACTERES 23
 
 typedef enum{
     IN, //Dentro de la palabra

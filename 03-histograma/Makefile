@@ -6,6 +6,7 @@ clean_files = graficador.o Switch.o mainSwitch.o Goto.o mainGoto.o Recursivo.o m
 4:Tabla clean
 
 
+
 graficador.o: Graficador.c Graficador.h
 	@gcc -c Graficador.c -o graficador.o
 
@@ -47,6 +48,51 @@ mainTabla.o : main.c Tabla.o graficador.o
 Tabla: mainTabla.o Tabla.o graficador.o 
 	@gcc $^ -o Tabla
 
-.PHONY: clean 1 2 3 4 
+
+# Regla para ejecutar todos los tests
+
+testSwitch.o: Test.c histograma.h
+	@gcc -c Test.c -o testSwitch.o
+
+# Regla para compilar testGoto.o
+testGoto.o: Test.c histograma.h
+	@gcc -c Test.c -o testGoto.o
+
+# Regla para compilar testRecursivo.o
+testRecursivo.o: Test.c histograma.h
+	@gcc -c Test.c -o testRecursivo.o
+
+# Regla para compilar testTabla.o
+testTabla.o: Test.c histograma.h
+	@gcc -c Test.c -o testTabla.o
+
+# Regla para ejecutar todos los tests
+tests: testSwitch testGoto testRecursivo testTabla
+
+testSwitch: testSwitch.o Switch.o graficador.o
+	@gcc $^ -o testSwitch
+	@./testSwitch
+	@rm -f testSwitch
+	@rm -f testSwitch.o
+
+testGoto: testGoto.o Goto.o graficador.o
+	@gcc $^ -o testGoto
+	@./testGoto
+	@rm -f testGoto
+	@rm -f testGoto.o
+
+testRecursivo: testRecursivo.o Recursivo.o graficador.o
+	@gcc $^ -o testRecursivo
+	@./testRecursivo
+	@rm -f testRecursivo
+	@rm -f testRecursivo.o
+
+testTabla: testTabla.o Tabla.o graficador.o
+	@gcc $^ -o testTabla
+	@./testTabla
+	@rm -f testTabla
+	@rm -f testTabla.o
+
+.PHONY: clean tests
 clean:
 	rm -f $(clean_files)

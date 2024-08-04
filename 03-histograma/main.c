@@ -2,6 +2,8 @@
 #include "histograma.h"
 #include "Graficador.h"
 
+#include <stdio.h>
+
 
 void main()
 {
@@ -15,5 +17,10 @@ void main()
     }
 
     histograma(&mi_dataset);  // Generar el histograma
+
+    for(int i = 0; i < mi_dataset.cant_max_caracteres; i++)
+    {
+        printf("Esto es mi valores[%d]: %d \n", i , mi_dataset.valores[i]);
+    }
     generarSVG(mi_dataset);   // Grafico SVG
 }

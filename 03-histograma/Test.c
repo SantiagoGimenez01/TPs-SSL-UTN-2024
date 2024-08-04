@@ -1,0 +1,110 @@
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "histograma.h"
+
+int main() {
+
+    DataSet dataset;
+    dataset.cant_max_caracteres = max_caracteres;
+
+    // Inicializar el array
+    for (int i = 0; i < max_caracteres; i++) {
+        dataset.valores[i] = 0;
+    }
+
+    // Crear archivo de prueba
+    FILE *file = fopen("test_input.txt", "w");
+    
+    fprintf(file, "esta es la prueba numero uno\n");
+    fclose(file);
+
+    // Redirigir entrada estándar
+    if (freopen("test_input.txt", "r", stdin) == NULL) {
+        perror("Error al redirigir stdin");
+        return 1;
+    }
+    // Contar palabras
+    histograma(&dataset);
+
+    // Pruebas con assert
+    assert(dataset.valores[1] == 2); // "es" y "la"
+    assert(dataset.valores[2] == 1); // "uno"
+    assert(dataset.valores[3] == 1); // "esta"
+    assert(dataset.valores[5] == 2); // "prueba" y "numero"
+
+    // Restaurar entrada estándar
+    if (freopen("/dev/tty", "r", stdin) == NULL) {
+        perror("Error al restaurar stdin");
+        return 1;
+    }
+
+    // Vaciar el array
+    for (int i = 0; i < max_caracteres; i++) {
+        dataset.valores[i] = 0;
+    }
+
+    // Prueba de entrada vacía
+    file = fopen("test_input.txt", "w");
+    if (file == NULL) {
+        perror("Error al abrir el archivo de prueba");
+        return 1;
+    }
+    fclose(file); // Archivo vacío
+
+    if (freopen("test_input.txt", "r", stdin) == NULL) {
+        perror("Error al redirigir stdin");
+        return 1;
+    }
+    histograma(&dataset);
+
+    for (int i = 0; i < max_caracteres; i++) {
+        assert(dataset.valores[i] == 0); // No debería haber palabras
+    }
+
+    // Restaurar entrada estándar
+    if (freopen("/dev/tty", "r", stdin) == NULL) {
+        perror("Error al restaurar stdin");
+        return 1;
+    }
+
+    //restauro el array
+
+    for (int i = 0; i < max_caracteres; i++) {
+        dataset.valores[i] = 0;
+    }
+
+    // Prueba de entrada con una sola palabra
+    file = fopen("test_input.txt", "w");
+    if (file == NULL) {
+        perror("Error al abrir el archivo de prueba");
+        return 1;
+    }
+    fprintf(file, "rinoceronte\n");
+    fclose(file);
+
+    if (freopen("test_input.txt", "r", stdin) == NULL) {
+        perror("Error al redirigir stdin");
+        return 1;
+    }
+
+    histograma(&dataset);
+
+
+    for (int i = 0; i < max_caracteres; i++) {
+        if (i != 10) {
+            assert(dataset.valores[i] == 0);
+        } else {
+            assert(dataset.valores[10] == 1); // "rinoceronte" con 11 letras
+        }
+    }
+
+    // Restaurar entrada estándar
+    if (freopen("/dev/tty", "r", stdin) == NULL) {
+        perror("Error al restaurar stdin");
+        return 1;
+    }
+
+    printf("Todas las pruebas se pasaron con exito\n");
+    return 0;
+}

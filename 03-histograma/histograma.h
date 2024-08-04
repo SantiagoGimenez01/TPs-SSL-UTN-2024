@@ -1,7 +1,6 @@
 #ifndef HISTOGRAMA_H
 #define HISTOGRAMA_H
 
-//Importa
 #define max_caracteres 23
 
 typedef struct DataSets

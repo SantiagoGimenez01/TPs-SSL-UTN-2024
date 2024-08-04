@@ -2,7 +2,6 @@
 #include "Graficador.h"
 
 #define max_caracteres 23
-
 typedef struct DataSets
 {
     int cant_max_caracteres;
@@ -26,40 +25,48 @@ void graficador(dataset mi_dataset){
 
 }*/
 
+
 void generarSVG(DataSet mi_dataset) {
-    int ancho_barra = 40;
-    int espacio = 10;
-    int max_altura = 250;
-    FILE* grafico = fopen("histograma.svg", "w");
-    
-    // Verificamos que se creó el archivo
-    if (grafico == NULL) {
-        printf("Error al abrir el archivo");
+    FILE *file = fopen("histograma.svg", "w");
+    if (file == NULL) {
+        fprintf(stderr, "Error abriendo el histograma.svg");
         return;
     }
 
-    // Comienzo con el principio del archivo SVG
-    fprintf(grafico, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-    fprintf(grafico, "<svg width=\"1500\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\">\n");
-    
-    // Creación del gráfico
-    for (int i = 0; i < mi_dataset.cant_max_caracteres; i++) {
-        int altura = mi_dataset.valores[i] * max_altura / 100; // Normalización de altura
-        int x = i * (ancho_barra + espacio);
-        int y = max_altura - altura;
+    int width = 1000;
+    int height = 600;
+    int bar_width = width / mi_dataset.cant_max_caracteres;
+    int max_height = 0;
 
-        // Dibujar la barra
-        fprintf(grafico, "  <rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" style=\"fill:blue;\"/>\n",
-                x, y, ancho_barra, altura);
-
-        // Agregar la etiqueta debajo de la barra
-        fprintf(grafico, "  <text x=\"%d\" y=\"%d\" font-family=\"Verdana\" font-size=\"12\" text-anchor=\"middle\" fill=\"black\">%d (%d)</text>\n",
-                x + ancho_barra / 2, max_altura + 15, i+1, mi_dataset.valores[i]); // Ajusta la posición según sea necesario
+    // Busco la altura maxima
+    for (int i = 0; i < mi_dataset.cant_max_caracteres; ++i) {
+        if (mi_dataset.valores[i] > max_height) {
+            max_height = mi_dataset.valores[i];
+        }
     }
 
-    // Cerrar la etiqueta SVG y archivo
-    fprintf(grafico, "</svg>\n");
-    fclose(grafico);
+    max_height++;
+
+
+    fprintf(file, "<svg width=\"%d\" height=\"%d\" xmlns=\"http://www.w3.org/2000/svg\">\n", width, height);
+    fprintf(file, "<rect width=\"100%%\" height=\"100%%\" fill=\"white\"/>\n");
+
+    // Dibujo las lineas
+    for (int i = 0; i < mi_dataset.cant_max_caracteres; ++i) {
+        double bar_height = ((double)mi_dataset.valores[i] / max_height) * (height - 50);
+        fprintf(file, "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" fill=\"blue\"/>\n",
+                i * bar_width, height - (int)bar_height - 50, bar_width - 10, (int)bar_height);
+
+        fprintf(file, "<text x=\"%d\" y=\"%d\" font-family=\"Verdana\" font-size=\"10\" fill=\"black\">%d (%d)</text>\n",
+                i * bar_width + bar_width / 4, height - 15, i + 1, mi_dataset.valores[i]);
+    }
+
+    fprintf(file, "</svg>\n");
+
+    fclose(file);
 }
+
+
+
 
 
