@@ -86,28 +86,28 @@ tests: testSwitch testGoto testRecursivo testTabla
 
 testSwitch: testSwitch.o Switch.o graficador.o
 	@gcc $^ -o testSwitch
-	@./testSwitch
+	@./testSwitch Switch
 	@rm -f testSwitch
 	@rm -f testSwitch.o
 	@rm -f Switch.o
 
 testGoto: testGoto.o Goto.o graficador.o
 	@gcc $^ -o testGoto
-	@./testGoto
+	@./testGoto Goto
 	@rm -f testGoto
 	@rm -f testGoto.o
 	@rm -f Goto.o
 
 testRecursivo: testRecursivo.o Recursivo.o graficador.o
 	@gcc $^ -o testRecursivo
-	@./testRecursivo
+	@./testRecursivo Recursivo
 	@rm -f testRecursivo
 	@rm -f testRecursivo.o
 	@rm -f Recursivo.o
 
 testTabla: testTabla.o Tabla.o graficador.o
 	@gcc $^ -o testTabla
-	@./testTabla
+	@./testTabla X
 	@rm -f testTabla
 	@rm -f testTabla.o
 	@rm -f Tabla.o

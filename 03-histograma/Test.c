@@ -3,7 +3,9 @@
 #include <stdlib.h>
 #include "histograma.h"
 
-int main() {
+int main(int argc,char* argv[]) {
+
+    printf("Corriendo tests para implementacion %s\n", argv[1]);
 
     DataSet dataset;
     dataset.cant_max_caracteres = max_caracteres;
@@ -105,7 +107,7 @@ int main() {
         return 1;
     }
 
-    printf("Todas las pruebas se pasaron con exito\n");
+    printf("Todas las pruebas para la implementacion %s se pasaron con exito\n", argv[1]);
 
     remove("test_input.txt");
     
