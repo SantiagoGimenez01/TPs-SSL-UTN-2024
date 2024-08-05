@@ -26,9 +26,10 @@ void state_in(int c, DataSet* mi_DataSet) {
         if (c == ' ' || c == '\n' || c == '\t') {
             if (nc <= mi_DataSet->cant_max_caracteres) {
                 mi_DataSet->valores[nc - 1]++;
-            } else {
-                mi_DataSet->valores[mi_DataSet->cant_max_caracteres - 1]++;
-            }
+            } 
+            //else {
+            //    mi_DataSet->valores[mi_DataSet->cant_max_caracteres - 1]++;
+            //}
             nc = 0; // Reset count when transitioning to OUT
             state_out(getchar(), mi_DataSet);
         } else {
@@ -44,9 +45,10 @@ void state_end(DataSet* mi_DataSet) {
     if (nc > 0) {
         if (nc <= mi_DataSet->cant_max_caracteres) {
             mi_DataSet->valores[nc - 1]++;
-        } else {
-            mi_DataSet->valores[mi_DataSet->cant_max_caracteres - 1]++;
-        }
+        } 
+        //else {
+        //    mi_DataSet->valores[mi_DataSet->cant_max_caracteres - 1]++;
+        //}
     }
 }
 

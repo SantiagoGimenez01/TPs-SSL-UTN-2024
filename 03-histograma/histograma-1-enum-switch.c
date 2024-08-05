@@ -46,9 +46,10 @@ void histograma(DataSet* mi_dataset){
                     case ' ': 
                         if(caracter <= mi_dataset->cant_max_caracteres){
                             mi_dataset->valores[caracter - 1]++; // Palabra con largo igual o menor a cant_max_caracteres
-                        } else {
-                            mi_dataset->valores[mi_dataset->cant_max_caracteres - 1]++; // Palabra de más de cant_max_caracteres
-                        }
+                        } 
+                        //else {
+                         //   mi_dataset->valores[mi_dataset->cant_max_caracteres - 1]++; // Palabra de más de cant_max_caracteres
+                        //}
         
                         caracter = 0; // Reseteamos contador de caracteres
                         estado = OUT; // Cambio de estado
@@ -65,9 +66,10 @@ void histograma(DataSet* mi_dataset){
                 if(caracter > 0){
                     if(caracter <= mi_dataset->cant_max_caracteres){
                         mi_dataset->valores[caracter - 1]++;
-                    } else {
-                        mi_dataset->valores[mi_dataset->cant_max_caracteres - 1]++;
-                    }
+                    } 
+                    //else {
+                    //    mi_dataset->valores[mi_dataset->cant_max_caracteres - 1]++;
+                    //}
                 }
                 control = 0;
             break;
