@@ -2,21 +2,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "histograma.h"
+#include "dataset.h"
 
 int main(int argc,char* argv[]) {
 
     printf("Corriendo tests para implementacion %s\n", argv[1]);
 
-    DataSet dataset;
-    int cant_max_caracteres=23; //definimos 23 como el nro maximo de caracteres que contamos
-    int array_valores[cant_max_caracteres];
-    dataset.cant_max_caracteres = cant_max_caracteres;
-    dataset.valores = array_valores;
-
-    // Inicializar el array
-    for (int i = 0; i < dataset.cant_max_caracteres; i++) {
-        dataset.valores[i] = 0;
-    }
+    DataSet dataset = {23, {0}};
+    
 
     // Crear archivo de prueba
     FILE *file = fopen("test_input.txt", "w");

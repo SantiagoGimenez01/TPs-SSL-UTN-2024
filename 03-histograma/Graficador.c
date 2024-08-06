@@ -1,12 +1,6 @@
 #include <stdio.h>
 #include "Graficador.h"
 
-//#define max_caracteres 23
-typedef struct DataSets
-{
-    int cant_max_caracteres;
-    int* valores;
-} DataSet;
 
 /*
 void graficador(dataset mi_dataset){
@@ -26,8 +20,9 @@ void graficador(dataset mi_dataset){
 }*/
 
 
-void generarSVG(DataSet mi_dataset) {
+void generarSVG(DataSet mi_dataset ) {
     FILE *file = fopen("histograma.svg", "w");
+    
     if (file == NULL) {
         fprintf(stderr, "Error abriendo el histograma.svg");
         return;
