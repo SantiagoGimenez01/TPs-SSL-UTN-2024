@@ -8,10 +8,13 @@ int main(int argc,char* argv[]) {
     printf("Corriendo tests para implementacion %s\n", argv[1]);
 
     DataSet dataset;
-    dataset.cant_max_caracteres = max_caracteres;
+    int cant_max_caracteres=23; //definimos 23 como el nro maximo de caracteres que contamos
+    int array_valores[cant_max_caracteres];
+    dataset.cant_max_caracteres = cant_max_caracteres;
+    dataset.valores = array_valores;
 
     // Inicializar el array
-    for (int i = 0; i < max_caracteres; i++) {
+    for (int i = 0; i < dataset.cant_max_caracteres; i++) {
         dataset.valores[i] = 0;
     }
 
@@ -42,7 +45,7 @@ int main(int argc,char* argv[]) {
     }
 
     // Vaciar el array
-    for (int i = 0; i < max_caracteres; i++) {
+    for (int i = 0; i < dataset.cant_max_caracteres; i++) {
         dataset.valores[i] = 0;
     }
 
@@ -60,7 +63,7 @@ int main(int argc,char* argv[]) {
     }
     histograma(&dataset);
 
-    for (int i = 0; i < max_caracteres; i++) {
+    for (int i = 0; i < dataset.cant_max_caracteres; i++) {
         assert(dataset.valores[i] == 0); // No debería haber palabras
     }
 
@@ -72,7 +75,7 @@ int main(int argc,char* argv[]) {
 
     //restauro el array
 
-    for (int i = 0; i < max_caracteres; i++) {
+    for (int i = 0; i < dataset.cant_max_caracteres; i++) {
         dataset.valores[i] = 0;
     }
 
@@ -93,7 +96,7 @@ int main(int argc,char* argv[]) {
     histograma(&dataset);
 
 
-    for (int i = 0; i < max_caracteres; i++) {
+    for (int i = 0; i < dataset.cant_max_caracteres; i++) {
         if (i != 10) {
             assert(dataset.valores[i] == 0);
         } else {

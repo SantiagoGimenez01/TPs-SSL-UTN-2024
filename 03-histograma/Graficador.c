@@ -1,11 +1,11 @@
 #include <stdio.h>
 #include "Graficador.h"
 
-#define max_caracteres 23
+//#define max_caracteres 23
 typedef struct DataSets
 {
     int cant_max_caracteres;
-    int valores[max_caracteres];
+    int* valores;
 } DataSet;
 
 /*
