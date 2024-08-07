@@ -8,7 +8,7 @@
 
 void main()
 {
-    DataSet mi_dataset = {23 , {0}};
+    DataSet mi_dataset = {sizeof mi_dataset.valores / sizeof mi_dataset.valores[0],{0}}; //inicializo el dataset
     
     histograma(&mi_dataset);  // Generar el histograma
 

@@ -8,7 +8,7 @@ int main(int argc,char* argv[]) {
 
     printf("Corriendo tests para implementacion %s\n", argv[1]);
 
-    DataSet dataset = {23, {0}};
+    DataSet dataset = {sizeof dataset.valores / sizeof dataset.valores[0], {0}};
     
 
     // Crear archivo de prueba
