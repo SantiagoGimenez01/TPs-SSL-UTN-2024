@@ -7,33 +7,49 @@ Nuestro lenguaje de programación está diseñado para facilitar la creación ef
 ### Definición de tokens
 
 #### Tokens de palabras clave
+
+```
 KEYWORD_RECTANGULO   ::= "rec"  
 KEYWORD_CIRCULO      ::= "circ"  
-KEYWORD_TRIANGULO    ::= "tri"  
+KEYWORD_TRIANGULO    ::= "tri"
+```
 
 #### Tokens para números
-NUMBER                ::= [0-9]+  
+
+```
+NUMBER                ::= [0-9]+
+```
 
 #### Tokens para colores
-COLOR                 ::= "blue" | "yellow" | "red" | "green"   
+```
+COLOR                 ::= "blue" | "yellow" | "red" | "green"
+```
 
 #### Tokens para atributos
+```
 ATTRIBUTE_FILL       ::= "fill" "=" COLOR  
 ATTRIBUTE_BORDER     ::= "border" "=" COLOR  
-ATTRIBUTE_TEXT       ::= "text" "="  ALLOWED_CHARACTERS  
+ATTRIBUTE_TEXT       ::= "text" "="  ALLOWED_CHARACTERS
+```
 
-# Tokens para caracteres permitidos en el texto
-ALLOWED_CHARACTERS   ::= [a-zA-Z0-9\s.,!?'"']*  
+#### Tokens para caracteres permitidos en el texto
+```
+ALLOWED_CHARACTERS   ::= [a-zA-Z0-9\s.,!?'"']*
+```
 
 #### Token para punto y coma
-SEMICOLON            ::= ";"  
+```
+SEMICOLON            ::= ";"
+```
 
 #### Token para espacios (blancos)
-WHITESPACE           ::= [ \t\n\r]+  
-
+```
+WHITESPACE           ::= [ \t\n\r]+
+```
 
 ## Especificacion Sintactica
 
+```
 <programa> ::= <figura> <punto-y-coma>  
 
 <figura> ::= <tipo-figura> <coordenadas> <dimensiones> <atributos>  
@@ -52,7 +68,8 @@ WHITESPACE           ::= [ \t\n\r]+
 
 <atributos> ::= <atributo> | <atributo> <atributos> | ε  
 
-<atributo> ::= ATTRIBUTE_FILL | ATTRIBUTE_BORDER | ATTRIBUTE_TEXT  
+<atributo> ::= ATTRIBUTE_FILL | ATTRIBUTE_BORDER | ATTRIBUTE_TEXT
+```
 
 
 ## Restricciones Semanticas
