@@ -50,25 +50,34 @@ WHITESPACE           ::= [ \t\n\r]+
 ## Especificacion Sintactica
 
 ```
-<programa> ::= <figura> <punto-y-coma>  
+<programa> ::= <figura> <punto-y-coma>
 
-<figura> ::= <tipo-figura> <coordenadas> <dimensiones> <atributos>  
+<figura> ::= <figura-rectangulo> | <figura-circulo> | <figura-triangulo>
 
-<tipo-figura> ::= KEYWORD_RECTANGULO | KEYWORD_CIRCULO | KEYWORD_TRIANGULO  
+<figura-rectangulo> ::= KEYWORD_RECTANGULO <coordenadas> <dimensiones-rectangulo> <atributos>
 
-<coordenadas> ::= NUMBER NUMBER  
+<figura-circulo> ::= KEYWORD_CIRCULO <coordenadas> <dimensiones-circulo> <atributos>
 
-<dimensiones> ::= <diametro> | <base> <altura>  
+<figura-triangulo> ::= KEYWORD_TRIANGULO <coordenadas> <dimensiones-triangulo> <atributos>
 
-<diametro> ::= NUMBER  
+<coordenadas> ::= NUMBER NUMBER
 
-<base> ::= NUMBER  
+<dimensiones-rectangulo> ::= <base> <altura>
 
-<altura> ::= NUMBER  
+<dimensiones-circulo> ::= <diametro>
 
-<atributos> ::= <atributo> | <atributo> <atributos> | ε  
+<dimensiones-triangulo> ::= <base> <altura>
+
+<base> ::= NUMBER
+
+<altura> ::= NUMBER
+
+<diametro> ::= NUMBER
+
+<atributos> ::= <atributo> | <atributo> <atributos> | ε
 
 <atributo> ::= ATTRIBUTE_FILL | ATTRIBUTE_BORDER | ATTRIBUTE_TEXT
+
 ```
 
 
