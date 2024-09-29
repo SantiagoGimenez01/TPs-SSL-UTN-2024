@@ -29,7 +29,7 @@ COLOR                 ::= "blue" | "yellow" | "red" | "green"
 ```
 ATTRIBUTE_FILL       ::= "fill" "=" COLOR  
 ATTRIBUTE_BORDER     ::= "border" "=" COLOR  
-ATTRIBUTE_TEXT       ::= "text" "="  ALLOWED_CHARACTERS
+ATTRIBUTE_TEXT       ::= "text" "="  '\'' ALLOWED_CHARACTERS '\''
 ```
 
 #### Tokens para caracteres permitidos en el texto
