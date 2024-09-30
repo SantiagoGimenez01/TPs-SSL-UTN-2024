@@ -109,7 +109,58 @@ Debemos tener en cuenta ciertas restricciones semanticas cuando definimos una fi
 
 ## Especificacion Semantica
 
-[FALTA COMPLETAR]
+### Semantica de las figuras 
+
+Cada figura define las coordenas (X,Y) en pixeles especificando el lugar del lienzo en donde se graficara dicha figura 
+
+#### Cuadrado (cuad)
+
+El cuadrado ademas de dichas coordenadas posee una dimension `Lado`, al evaluarlo se traducira como un rectangulo de igual base y altura 
+
+Salida: 
+    Un elemento <rect> en SVG con x, y, base y altura correspondientes a las coordenadas y dimensiones dadas donde base y altura seran igual al Lado definido. 
+
+Semántica formal:
+    Si el programa contiene cuad X Y L, la semántica generará: 
+
+    <rect x="X" y="Y" base="L" altura="L" /> 
+
+#### Rectángulo (rec): 
+
+Un rectángulo se define por sus coordenadas (X, Y), su base y altura. Se traduce a una instrucción SVG que dibuja un rectángulo con esas dimensiones.
+
+Salida: 
+    Un elemento <rect> en SVG con x, y, base y altura correspondientes a las coordenadas y dimensiones dadas.
+
+Semántica formal:
+    Si el programa contiene rec X Y B A, la semántica generará: 
+
+    <rect x="X" y="Y" base="B" altura="A" /> 
+
+#### Círculo (circ):
+
+Un círculo se define por sus coordenadas (X, Y) y su diámetro. Se traduce a un elemento SVG que dibuja un círculo con un radio igual a la mitad del diámetro.
+
+Salida: 
+    Un elemento <circle> en SVG con el atributo cx, cy y r (radio).
+
+Semántica formal:
+    Si el programa contiene circ X Y D, la semántica generará:
+    
+    <circle cx="X" cy="Y" r="D/2" />
+
+#### Triángulo (tri):
+
+Un triángulo se define por sus coordenadas (X, Y), su base y altura. En SVG, se puede representar mediante un elemento <polygon>, calculando las tres coordenadas necesarias.
+
+Salida: 
+    Un elemento <polygon> en SVG con las coordenadas calculadas.
+
+Semántica formal:
+    Si el programa contiene tri X Y B A, la semántica generará un triángulo equilátero con las siguientes coordenadas:
+
+    <polygon points="X,Y X+(B/2),Y-A X-B/2,Y" />
+
 
 ## Programa Ejemplo
 
