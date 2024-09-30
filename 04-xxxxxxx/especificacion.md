@@ -161,7 +161,7 @@ Semántica formal:
 
     <polygon points="X,Y X+(B/2),Y-A X-B/2,Y" />
 
-### 3. Semántica de los Atributos
+### Semántica de los Atributos
 
 #### Atributo fill:
 
@@ -210,13 +210,13 @@ Semántica formal:
     - ancho=100 
     - alto=100
     
-### 4. Semántica de la Ejecución
+### Semántica de la Ejecución
 Durante la ejecución del programa:
 
 El orden de las figuras es importante: cada figura se dibuja en el lienzo en el orden en que aparece en el código fuente.
 La interacción de los atributos ocurre de manera secuencial: si dos atributos afectan el mismo aspecto de la figura (como fill y border), ambos se aplican en el orden que aparecen.
 
-### 5. Comportamiento de Errores Semánticos
+### Comportamiento de Errores Semánticos
 - Si una figura tiene una dimensión inválida (como un número negativo), se lanzará un error durante la ejecución del programa.
 - Si se intenta aplicar un atributo no permitido o con un valor no válido, se lanzará un error semántico.
 - Si una figura o un atributo es redundante o no puede interpretarse, el programa devolverá un error.
