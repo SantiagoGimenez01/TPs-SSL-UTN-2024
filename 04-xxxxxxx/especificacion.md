@@ -109,6 +109,7 @@ Debemos tener en cuenta ciertas restricciones semanticas cuando definimos una fi
 
 ## Especificacion Semantica
 
+
 ### Semantica de las figuras 
 
 Cada figura define las coordenas (X,Y) en pixeles especificando el lugar del lienzo en donde se graficara dicha figura 
@@ -161,6 +162,54 @@ Semántica formal:
 
     <polygon points="X,Y X+(B/2),Y-A X-B/2,Y" />
 
+### 3. Semántica de los Atributos
+
+#### Atributo fill:
+
+El atributo fill define el color de relleno de una figura. Si está presente, el color se aplica a la figura, de lo contrario, se usa un color por defecto o ningún color.
+
+Salida: 
+    Se añade el atributo fill al elemento SVG generado.
+
+Semántica formal:
+    Si se especifica fill = COLOR, la semántica agregará:
+
+    fill="COLOR"
+
+#### Atributo border:
+
+El atributo border define el color del borde de una figura. Si está presente, el borde se aplica, de lo contrario, no se dibuja borde.
+
+Salida:
+    Se añade el atributo stroke al elemento SVG generado.
+
+Semántica formal:
+    Si se especifica border = COLOR, la semántica agregará:
+
+    stroke="COLOR"
+
+#### Atributo text:
+
+El atributo text permite agregar texto asociado a una figura. El texto se coloca en las coordenadas de la figura.
+
+Salida:
+     Se añade un elemento <text> en las coordenadas especificadas, con el contenido del texto.
+
+Semántica formal:
+    Si se especifica text = 'TEXTO', la semántica generará:
+
+    <text x="X" y="Y">TEXTO</text>
+
+### 4. Semántica de la Ejecución
+Durante la ejecución del programa:
+
+El orden de las figuras es importante: cada figura se dibuja en el lienzo en el orden en que aparece en el código fuente.
+La interacción de los atributos ocurre de manera secuencial: si dos atributos afectan el mismo aspecto de la figura (como fill y border), ambos se aplican en el orden que aparecen.
+
+### 5. Comportamiento de Errores Semánticos
+- Si una figura tiene una dimensión inválida (como un número negativo), se lanzará un error durante la ejecución del programa.
+- Si se intenta aplicar un atributo no permitido o con un valor no válido, se lanzará un error semántico.
+- Si una figura o un atributo es redundante o no puede interpretarse, el programa debe devolver un error.
 
 ## Programa Ejemplo
 
