@@ -111,100 +111,50 @@ Debemos tener en cuenta ciertas restricciones semanticas cuando definimos una fi
 
 ### Semantica de las figuras 
 
-Cada figura define las coordenas (X,Y) en pixeles especificando el lugar del lienzo en donde se graficara dicha figura 
+Cada figura define las coordenas (X,Y) con valor numerico que indica en pixeles la posicion que tomara dentro del lienzo.  
+Ademas cada figura tiene su propia especificacion para la definicion de sus dimenciones la cual esta medida en pixeles
 
 #### Cuadrado (cuad)
 
-El cuadrado ademas de dichas coordenadas posee una dimension `Lado`, al evaluarlo se traducira como un rectangulo de igual base y altura 
-
-Salida: 
-    Un elemento <rect> en SVG con x, y, base y altura correspondientes a las coordenadas y dimensiones dadas donde base y altura seran igual al Lado definido. 
-
-Semántica formal:
-    Si el programa contiene cuad X Y L, la semántica generará: 
-
-    <rect x="X" y="Y" base="L" altura="L" /> 
+El cuadrado se define por sus coordenadas (X, Y), y un `lado`  
+`cuad X Y lado`
 
 #### Rectángulo (rec): 
 
-Un rectángulo se define por sus coordenadas (X, Y), su base y altura. Se traduce a una instrucción SVG que dibuja un rectángulo con esas dimensiones.
-
-Salida: 
-    Un elemento <rect> en SVG con x, y, base y altura correspondientes a las coordenadas y dimensiones dadas.
-
-Semántica formal:
-    Si el programa contiene rec X Y B A, la semántica generará: 
-
-    <rect x="X" y="Y" base="B" altura="A" /> 
+Un rectángulo se define por sus coordenadas (X, Y), su `base`y `altura`.  
+`rect X Y base altura`
 
 #### Círculo (circ):
 
-Un círculo se define por sus coordenadas (X, Y) y su diámetro. Se traduce a un elemento SVG que dibuja un círculo con un radio igual a la mitad del diámetro.
-
-Salida: 
-    Un elemento <circle> en SVG con el atributo cx, cy y r (radio).
-
-Semántica formal:
-    Si el programa contiene circ X Y D, la semántica generará:
-    
-    <circle cx="X" cy="Y" r="D/2" />
+Un círculo se define por sus coordenadas (X, Y) y su `diámetro`.  
+`circ X Y diametro`
 
 #### Triángulo (tri):
 
-Un triángulo se define por sus coordenadas (X, Y), su base y altura. En SVG, se puede representar mediante un elemento <polygon>, calculando las tres coordenadas necesarias.
-
-Salida: 
-    Un elemento <polygon> en SVG con las coordenadas calculadas.
-
-Semántica formal:
-    Si el programa contiene tri X Y B A, la semántica generará un triángulo equilátero con las siguientes coordenadas:
-
-    <polygon points="X,Y X+(B/2),Y-A X-B/2,Y" />
+Un triángulo se define por sus coordenadas (X, Y), su `base` y `altura`.  
+`tri X Y base altura`
 
 ### Semántica de los Atributos
 
 #### Atributo fill:
 
-El atributo fill define el color de relleno de una figura. Si está presente, el color se aplica a la figura, de lo contrario, se usa un color por defecto o ningún color.
-
-Salida: 
-    Se añade el atributo fill al elemento SVG generado.
-
-Semántica formal:
-    Si se especifica fill = COLOR, la semántica agregará:
-
-    fill="COLOR"
+El atributo fill define el color de relleno de una figura. Si está presente, el color se aplica a la figura, de lo contrario, se usa un color por defecto
 
 #### Atributo border:
 
-El atributo border define el color del borde de una figura. Si está presente, el borde se aplica, de lo contrario, no se dibuja borde.
-
-Salida:
-    Se añade el atributo stroke al elemento SVG generado.
-
-Semántica formal:
-    Si se especifica border = COLOR, la semántica agregará:
-
-    stroke="COLOR"
+El atributo border define el color del borde de una figura. Si está presente, el borde se aplica, de lo contrario, se aplica un borde con un color por defecto
 
 #### Atributo text:
 
 El atributo text permite agregar texto asociado a una figura. El texto se coloca en las coordenadas de la figura.
 
-Salida:
-     Se añade un elemento <text> en las coordenadas especificadas, con el contenido del texto.
-
-Semántica formal:
-    Si se especifica text = 'TEXTO', la semántica generará:
-
-    <text x="X" y="Y">TEXTO</text>
-
 ### Semantica de comportamiento predefinido
  - Las figuras tienen como valor default los siguientes atributos:
     - fill='green'
     - stroke='blue'
-    - text = "Ingrese Texto"
-<img src="https://i.imgur.com/zbj28q1.png" alt="Imagen de Ejemplo"/>
+    - text = "Ingrese Texto"  
+Ejemplo: Si definimos un cuadrado sin atributos `cuad X Y L` se graficara el cuadrado por defecto 
+<img src="https://i.imgur.com/zbj28q1.png"/>
 
  - El tamaño del "lienzo" tendra como valor predefindo los siguientes parametros (definidos en pixeles):
     - ancho=100 
@@ -213,8 +163,8 @@ Semántica formal:
 ### Semántica de la Ejecución
 Durante la ejecución del programa:
 
-El orden de las figuras es importante: cada figura se dibuja en el lienzo en el orden en que aparece en el código fuente.
-La interacción de los atributos ocurre de manera secuencial: si dos atributos afectan el mismo aspecto de la figura (como fill y border), ambos se aplican en el orden que aparecen.
+- El orden de las figuras es importante: cada figura se dibuja en el lienzo en el orden en que aparece en el código fuente.
+- La interacción de los atributos ocurre de manera secuencial: si dos atributos afectan el mismo aspecto de la figura (como fill y border), ambos se aplican en el orden que aparecen.
 
 ### Comportamiento de Errores Semánticos
 - Si una figura tiene una dimensión inválida (como un número negativo), se lanzará un error durante la ejecución del programa.
