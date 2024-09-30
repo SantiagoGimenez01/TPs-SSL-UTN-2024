@@ -83,7 +83,21 @@ WHITESPACE           ::= [ \t\n\r]+
 
 ## Restricciones Semanticas
 
-[FALTA COMPLETAR]
+Debemos tener en cuenta ciertas restricciones semanticas cuando definimos una figura.
+
+    TIPO    COORDENADAS   DIMENSION    COLOR   TEXTO
+
+- El TIPO debe ser algunos de los definidos previamente en el lenguaje (cuad, rec, circ, tri).     
+- Las COORDENADAS asignadas a la figuras se dan como dos numeros separados por un espacio en donde siempre el primero es X y el segundo es Y.
+- La DIMENSION de una figura se representa con numeros positivos.
+- La DIMENSION varia su estructura segun el tipo de dato, no es lo mismo el orden y la forma en la que se representa un cuadrado que un rectangulo.
+- Cuando definimos el COLOR este debe ir acompañado de fill (fill = COLOR).
+- El COLOR se da en forma de caracteres y debe estar ya predefinido en el lenguaje.
+- Cuando definimos un TEXTO en la figura, este debe estar acompañado de text (text = 'TEXTO').
+- El TEXTO no tiene un maximo de caracteres definido.
+- Los caracteres del TEXTO deben pertenecer todos a los permitidos por el lenguaje.
+- El COLOR y el TEXTO pueden ser opcionales cuando definimos una figura.
+- Los campos obligatorios son TIPO, COORDENADAS y DIMENSION.
 
 ## Especificacion Semantica
 
