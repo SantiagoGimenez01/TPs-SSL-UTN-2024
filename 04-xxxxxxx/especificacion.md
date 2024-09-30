@@ -9,6 +9,7 @@ Nuestro lenguaje de programación está diseñado para facilitar la creación ef
 #### Tokens de palabras clave
 
 ```
+KEYWORD_CUADRADO     ::= "cuad"
 KEYWORD_RECTANGULO   ::= "rec"  
 KEYWORD_CIRCULO      ::= "circ"  
 KEYWORD_TRIANGULO    ::= "tri"
@@ -52,7 +53,9 @@ WHITESPACE           ::= [ \t\n\r]+
 ```
 <programa> ::= <figura> <punto-y-coma>
 
-<figura> ::= <figura-rectangulo> | <figura-circulo> | <figura-triangulo>
+<figura> ::= <figura-cuadrado> | <figura-rectangulo> | <figura-circulo> | <figura-triangulo>
+
+<figura-cuadrado> ::= KEYWORD_RECTANGULO <coordenadas> <dimensiones-cuadrado> <atributos>
 
 <figura-rectangulo> ::= KEYWORD_RECTANGULO <coordenadas> <dimensiones-rectangulo> <atributos>
 
@@ -62,11 +65,15 @@ WHITESPACE           ::= [ \t\n\r]+
 
 <coordenadas> ::= NUMBER NUMBER
 
+<dimensiones-cuadrado> ::= <lado>
+
 <dimensiones-rectangulo> ::= <base> <altura>
 
 <dimensiones-circulo> ::= <diametro>
 
 <dimensiones-triangulo> ::= <base> <altura>
+
+<lado> ::= NUMBER
 
 <base> ::= NUMBER
 
