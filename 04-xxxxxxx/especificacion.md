@@ -109,7 +109,6 @@ Debemos tener en cuenta ciertas restricciones semanticas cuando definimos una fi
 
 ## Especificacion Semantica
 
-
 ### Semantica de las figuras 
 
 Cada figura define las coordenas (X,Y) en pixeles especificando el lugar del lienzo en donde se graficara dicha figura 
@@ -200,6 +199,17 @@ Semántica formal:
 
     <text x="X" y="Y">TEXTO</text>
 
+### Semantica de comportamiento predefinido
+ - Las figuras tienen como valor default los siguientes atributos:
+    - fill='green'
+    - stroke='blue'
+    - text = "Ingrese Texto"
+<img src="https://i.imgur.com/zbj28q1.png" alt="Imagen de Ejemplo"/>
+
+ - El tamaño del "lienzo" tendra como valor predefindo los siguientes parametros (definidos en pixeles):
+    - ancho=100 
+    - alto=100
+    
 ### 4. Semántica de la Ejecución
 Durante la ejecución del programa:
 
@@ -209,7 +219,8 @@ La interacción de los atributos ocurre de manera secuencial: si dos atributos a
 ### 5. Comportamiento de Errores Semánticos
 - Si una figura tiene una dimensión inválida (como un número negativo), se lanzará un error durante la ejecución del programa.
 - Si se intenta aplicar un atributo no permitido o con un valor no válido, se lanzará un error semántico.
-- Si una figura o un atributo es redundante o no puede interpretarse, el programa debe devolver un error.
+- Si una figura o un atributo es redundante o no puede interpretarse, el programa devolverá un error.
+- Cuando una figura es definida fuera de las coordenadas predefinidas del lienzo el interprete devolverá un error
 
 ## Programa Ejemplo
 
