@@ -112,7 +112,7 @@ Debemos tener en cuenta ciertas restricciones semanticas cuando definimos una fi
 ### Semantica de las figuras 
 
 Cada figura define las coordenas (X,Y) con valor numerico que indica en pixeles la posicion que tomara dentro del lienzo.  
-Ademas cada figura tiene su propia especificacion para la definicion de sus dimenciones la cual esta medida en pixeles
+Ademas cada figura tiene su propia especificacion para la definicion de sus dimensiones la cual esta medida en pixeles
 
 #### Cuadrado (cuad)
 
