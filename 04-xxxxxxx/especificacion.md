@@ -153,7 +153,7 @@ El atributo text permite agregar texto asociado a una figura. El texto se coloca
     - fill= green
     - border = blue
     - text = 'Ingrese Texto'
-Ejemplo: Si definimos un cuadrado sin atributos `cuad X Y L` se graficara el cuadrado por defecto 
+    Ejemplo: Si definimos un cuadrado sin atributos `cuad X Y L` se graficara el cuadrado por defecto 
 <img src="https://i.imgur.com/zbj28q1.png"/>
 
  - El tamaño del "lienzo" tendra como valor predefindo los siguientes parametros (definidos en pixeles):
