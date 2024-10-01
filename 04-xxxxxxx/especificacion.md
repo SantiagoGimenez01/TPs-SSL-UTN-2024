@@ -150,9 +150,9 @@ El atributo text permite agregar texto asociado a una figura. El texto se coloca
 
 ### Semantica de comportamiento predefinido
  - Las figuras tienen como valor default los siguientes atributos:
-    - fill='green'
-    - stroke='blue'
-    - text = "Ingrese Texto"  
+    - fill= green
+    - border = blue
+    - text = 'Ingrese Texto'
 Ejemplo: Si definimos un cuadrado sin atributos `cuad X Y L` se graficara el cuadrado por defecto 
 <img src="https://i.imgur.com/zbj28q1.png"/>
 
