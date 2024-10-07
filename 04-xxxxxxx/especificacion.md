@@ -52,7 +52,7 @@ WHITESPACE           ::= [ \t\n\r]+
 ## Especificacion Sintactica
 
 ```
-<programa> ::= <figura> <punto-y-coma>
+<unidad-de-trabajo ::= {<figura> <punto-y-coma>}+
 
 <figura> ::= <figura-cuadrado> | <figura-rectangulo> | <figura-circulo> | <figura-triangulo>
 
