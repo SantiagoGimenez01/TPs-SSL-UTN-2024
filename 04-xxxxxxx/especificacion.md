@@ -1,3 +1,5 @@
+# Nombre del lenguaje: SVGlite
+
 ## Vision del Lenguaje
 
 Nuestro lenguaje de programación está diseñado para facilitar la creación eficiente de gráficos y visualizaciones a través de una sintaxis sencilla y estructurada. Su propósito es proporcionar una herramienta robusta que permita la representación de figuras geométricas básicas y la personalización de sus atributos visuales. Nos enfocamos en que el programador no pierda demasiado tiempo dando especificaciones para crear una figura, indicando el tipo, las coordenadas y las dimensiones ya es posible crear una y en caso de necesitar mas especificaciones tambien estan pero de manera opcional, no son obligatorias para la generacion de una figura. El diseño del lenguaje tiene como objetivo ademas de la rapidez y eficiencia, la facilidad de aprendizaje
@@ -178,5 +180,11 @@ La siguiente linea de codigo dibujara un rectangulo de coordenadas (45 , 23) de 
 
  ``` rec 45 23 10 20 fill = blue text = 'Esto es un rectangulo'; ```
 
+### Ejemplo que abarca todos los aspectos del lenguaje
 
-
+```
+cuad 10 10 20 fill = red border = yellow text = 'Cuadrado rojo';
+circ 30 30 15 fill = blue;
+tri 50 50 20 30 text = 'Triángulo';
+rec 70 20 25 15;
+```
