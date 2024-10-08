@@ -117,43 +117,43 @@ Debemos tener en cuenta ciertas restricciones semanticas cuando definimos una fi
 Cada figura define las coordenas (X,Y) con valor numerico que indica en pixeles la posicion que tomara dentro del lienzo.  
 Ademas cada figura tiene su propia especificacion para la definicion de sus dimensiones la cual esta medida en pixeles
 
-#### Cuadrado (cuad)
+### Cuadrado (cuad)
 
 El cuadrado se define por sus coordenadas (X, Y), y un `lado`  
 `cuad X Y lado`
 
-# Restricciones (cuad)
+###### Restricciones (cuad)
 - X debe ser un numero entero y positivo
 - Y debe ser un numero entero y positivo
 - lado debe ser un numero entero y positivo
 
-#### Rectángulo (rec): 
+### Rectángulo (rec): 
 
 Un rectángulo se define por sus coordenadas (X, Y), su `base`y `altura`.  
 `rect X Y base altura`
 
-# Restricciones (rec)
+###### Restricciones (rec)
 - X debe ser un numero entero y positivo
 - Y debe ser un numero entero y positivo
 - base debe ser un numero entero y positivo
 - altura debe ser un numero entero y positivo
 
-#### Círculo (circ):
+### Círculo (circ):
 
 Un círculo se define por sus coordenadas (X, Y) y su `diámetro`.  
 `circ X Y diametro`
 
-# Restricciones (circ)
+###### Restricciones (circ)
 - X debe ser un numero entero y positivo
 - Y debe ser un numero entero y positivo
 - diametro debe ser un numero entero y positivo
 
-#### Triángulo (tri):
+### Triángulo (tri):
 
 Un triángulo se define por sus coordenadas (X, Y), su `base` y `altura`.  
 `tri X Y base altura`
 
-# Restricciones (tri)
+###### Restricciones (tri)
 - X debe ser un numero entero y positivo
 - Y debe ser un numero entero y positivo
 - base debe ser un numero entero y positivo
@@ -161,25 +161,25 @@ Un triángulo se define por sus coordenadas (X, Y), su `base` y `altura`.
 
 ### Semántica de los Atributos
 
-#### Atributo fill:
+### Atributo fill:
 
 El atributo fill define el color de relleno de una figura. Si está presente, el color se aplica a la figura, de lo contrario, se usa un color por defecto
 
-# Restricciones (fill)
+###### Restricciones (fill)
 - Cuando se utiliza el atributo fill, el color de relleno debe estar ya predefinido por el lenguaje
 
-#### Atributo border:
+### Atributo border:
 
 El atributo border define el color del borde de una figura. Si está presente, el borde se aplica, de lo contrario, se aplica un borde con un color por defecto
 
-# Restricciones (border)
+###### Restricciones (border)
 - Cuando se utiliza el atributo border, el color del borde debe estar ya predefinido por el lenguaje
 
-#### Atributo text:
+### Atributo text:
 
 El atributo text permite agregar texto asociado a una figura. El texto se coloca en las coordenadas de la figura.
 
-# Restricciones (text)
+###### Restricciones (text)
 - En el atributo text, los caracteres utilizados deben estar dentro del conjunto ya predefinido por el lenguaje
 
 
