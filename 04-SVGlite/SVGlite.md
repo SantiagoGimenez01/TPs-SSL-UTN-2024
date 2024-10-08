@@ -187,4 +187,8 @@ cuad 10 10 20 fill = red border = yellow text = 'Cuadrado rojo';
 circ 30 30 15 fill = blue;
 tri 50 50 20 30 text = 'Triángulo';
 rec 70 20 25 15;
-```
+```  
+#### Resultados Esperados
+
+<img src="https://imgur.com/7K58WMG.png" width="400"/>
+<img src="https://imgur.com/ZVEyjNI.png" width="400"/>
