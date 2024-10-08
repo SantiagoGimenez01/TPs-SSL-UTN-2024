@@ -190,5 +190,4 @@ rec 70 20 25 15;
 ```  
 #### Resultados Esperados
 
-<img src="https://imgur.com/7K58WMG.png" width="400"/>
-<img src="https://imgur.com/ZVEyjNI.png" width="400"/>
+<img src="https://imgur.com/7K58WMG.png" width="400"/><img src="https://imgur.com/ZVEyjNI.png" width="400"/>
