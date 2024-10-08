@@ -102,6 +102,7 @@ Debemos tener en cuenta ciertas restricciones semanticas cuando definimos una fi
 - La DIMENSION de una figura se representa con numeros positivos.
 - La DIMENSION varia su estructura segun el tipo de dato, no es lo mismo el orden y la forma en la que se representa un cuadrado que un rectangulo.
 - Cuando definimos el COLOR este debe ir acompañado de fill (fill = COLOR).
+- Cuando definimos el BORDE este debe ir acompañado de fill (border = COLOR).
 - El COLOR se da en forma de caracteres y debe estar ya predefinido en el lenguaje.
 - Cuando definimos un TEXTO en la figura, este debe estar acompañado de text (text = 'TEXTO').
 - El TEXTO no tiene un maximo de caracteres definido.
@@ -121,20 +122,42 @@ Ademas cada figura tiene su propia especificacion para la definicion de sus dime
 El cuadrado se define por sus coordenadas (X, Y), y un `lado`  
 `cuad X Y lado`
 
+# Restricciones (cuad)
+- X debe ser un numero entero y positivo
+- Y debe ser un numero entero y positivo
+- lado debe ser un numero entero y positivo
+
 #### Rectángulo (rec): 
 
 Un rectángulo se define por sus coordenadas (X, Y), su `base`y `altura`.  
 `rect X Y base altura`
+
+# Restricciones (rec)
+- X debe ser un numero entero y positivo
+- Y debe ser un numero entero y positivo
+- base debe ser un numero entero y positivo
+- altura debe ser un numero entero y positivo
 
 #### Círculo (circ):
 
 Un círculo se define por sus coordenadas (X, Y) y su `diámetro`.  
 `circ X Y diametro`
 
+# Restricciones (circ)
+- X debe ser un numero entero y positivo
+- Y debe ser un numero entero y positivo
+- diametro debe ser un numero entero y positivo
+
 #### Triángulo (tri):
 
 Un triángulo se define por sus coordenadas (X, Y), su `base` y `altura`.  
 `tri X Y base altura`
+
+# Restricciones (tri)
+- X debe ser un numero entero y positivo
+- Y debe ser un numero entero y positivo
+- base debe ser un numero entero y positivo
+- altura debe ser un numero entero y positivo
 
 ### Semántica de los Atributos
 
@@ -142,13 +165,23 @@ Un triángulo se define por sus coordenadas (X, Y), su `base` y `altura`.
 
 El atributo fill define el color de relleno de una figura. Si está presente, el color se aplica a la figura, de lo contrario, se usa un color por defecto
 
+# Restricciones (fill)
+- Cuando se utiliza el atributo fill, el color de relleno debe estar ya predefinido por el lenguaje
+
 #### Atributo border:
 
 El atributo border define el color del borde de una figura. Si está presente, el borde se aplica, de lo contrario, se aplica un borde con un color por defecto
 
+# Restricciones (border)
+- Cuando se utiliza el atributo border, el color del borde debe estar ya predefinido por el lenguaje
+
 #### Atributo text:
 
 El atributo text permite agregar texto asociado a una figura. El texto se coloca en las coordenadas de la figura.
+
+# Restricciones (text)
+- En el atributo text, los caracteres utilizados deben estar dentro del conjunto ya predefinido por el lenguaje
+
 
 ### Semantica de comportamiento predefinido
  - Las figuras tienen como valor default los siguientes atributos:
@@ -181,6 +214,8 @@ La siguiente linea de codigo dibujara un rectangulo de coordenadas (45 , 23) de 
  ``` rec 45 23 10 20 fill = blue text = 'Esto es un rectangulo'; ```
 
 ### Ejemplo que abarca todos los aspectos del lenguaje
+
+Mediante este archivo pretendemos hacer visible cada parte del lenguaje SVGlite para que los usuarios entiendan de forma clara el alcance de este lenguaje y como trabajar con él. Nos enfocamos en generar figuras geometricas declarandolas de la manera mas simple y sencilla posible. Como vamos a ver en el ejemplo de mas abajo, usamos strings ya predefinidos por el lenguaje para atributos como el color y el borde, y enteros para indicar posicion y tamaño, cada una se declara de diferente manera y hay casos en los que se pueden omitir atributos e igualmente generar una figura. A continuacion se muestra un ejemplo que permitira conocer cada uno de los aspectos del lenguaje SVGlite.
 
 ```
 cuad 10 10 20 fill = red border = yellow text = 'Cuadrado rojo';
