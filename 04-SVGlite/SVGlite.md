@@ -90,26 +90,6 @@ WHITESPACE           ::= [ \t\n\r]+
 
 ```
 
-
-## Restricciones Semanticas
-
-Debemos tener en cuenta ciertas restricciones semanticas cuando definimos una figura.
-
-    TIPO    COORDENADAS   DIMENSION    COLOR   TEXTO
-
-- El TIPO debe ser algunos de los definidos previamente en el lenguaje (cuad, rec, circ, tri).     
-- Las COORDENADAS asignadas a la figuras se dan como dos numeros separados por un espacio en donde siempre el primero es X y el segundo es Y.
-- La DIMENSION de una figura se representa con numeros positivos.
-- La DIMENSION varia su estructura segun el tipo de dato, no es lo mismo el orden y la forma en la que se representa un cuadrado que un rectangulo.
-- Cuando definimos el COLOR este debe ir acompañado de fill (fill = COLOR).
-- Cuando definimos el BORDE este debe ir acompañado de fill (border = COLOR).
-- El COLOR se da en forma de caracteres y debe estar ya predefinido en el lenguaje.
-- Cuando definimos un TEXTO en la figura, este debe estar acompañado de text (text = 'TEXTO').
-- El TEXTO no tiene un maximo de caracteres definido.
-- Los caracteres del TEXTO deben pertenecer todos a los permitidos por el lenguaje.
-- El COLOR y el TEXTO pueden ser opcionales cuando definimos una figura.
-- Los campos obligatorios son TIPO, COORDENADAS y DIMENSION.
-
 ## Especificacion Semantica
 
 ### Semantica de las figuras 
@@ -122,42 +102,24 @@ Ademas cada figura tiene su propia especificacion para la definicion de sus dime
 El cuadrado se define por sus coordenadas (X, Y), y un `lado`  
 `cuad X Y lado`
 
-###### Restricciones (cuad)
-- X debe ser un numero entero y positivo
-- Y debe ser un numero entero y positivo
-- lado debe ser un numero entero y positivo
 
 ### Rectángulo (rec): 
 
 Un rectángulo se define por sus coordenadas (X, Y), su `base`y `altura`.  
 `rect X Y base altura`
 
-###### Restricciones (rec)
-- X debe ser un numero entero y positivo
-- Y debe ser un numero entero y positivo
-- base debe ser un numero entero y positivo
-- altura debe ser un numero entero y positivo
 
 ### Círculo (circ):
 
 Un círculo se define por sus coordenadas (X, Y) y su `diámetro`.  
 `circ X Y diametro`
 
-###### Restricciones (circ)
-- X debe ser un numero entero y positivo
-- Y debe ser un numero entero y positivo
-- diametro debe ser un numero entero y positivo
 
 ### Triángulo (tri):
 
 Un triángulo se define por sus coordenadas (X, Y), su `base` y `altura`.  
 `tri X Y base altura`
 
-###### Restricciones (tri)
-- X debe ser un numero entero y positivo
-- Y debe ser un numero entero y positivo
-- base debe ser un numero entero y positivo
-- altura debe ser un numero entero y positivo
 
 ### Semántica de los Atributos
 
@@ -166,21 +128,22 @@ Un triángulo se define por sus coordenadas (X, Y), su `base` y `altura`.
 El atributo fill define el color de relleno de una figura. Si está presente, el color se aplica a la figura, de lo contrario, se usa un color por defecto
 
 ###### Restricciones (fill)
-- Cuando se utiliza el atributo fill, el color de relleno debe estar ya predefinido por el lenguaje
+- No puede definirse una figura con mas de un atributo fill
 
 ### Atributo border:
 
 El atributo border define el color del borde de una figura. Si está presente, el borde se aplica, de lo contrario, se aplica un borde con un color por defecto
 
 ###### Restricciones (border)
-- Cuando se utiliza el atributo border, el color del borde debe estar ya predefinido por el lenguaje
+- No puede definirse una figura con mas de un atributo border
+ 
 
 ### Atributo text:
 
 El atributo text permite agregar texto asociado a una figura. El texto se coloca en las coordenadas de la figura.
 
 ###### Restricciones (text)
-- En el atributo text, los caracteres utilizados deben estar dentro del conjunto ya predefinido por el lenguaje
+- No puede definirse una figura con mas de un atributo text
 
 
 ### Semantica de comportamiento predefinido
