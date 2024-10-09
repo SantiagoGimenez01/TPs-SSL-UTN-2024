@@ -26,24 +26,29 @@ NUMBER                ::= [0-9]+
 
 #### Tokens para colores
 ```
-COLOR                 ::= "blue" | "yellow" | "red" | "green"
+COLOR_BLUE             ::= "blue"
+COLOR_YELLOW           ::= "yellow"
+COLOR_RED              ::= "red"
+COLOR_GREEN            ::= "green"
 ```
 
 #### Tokens para atributos
 ```
-ATTRIBUTE_FILL       ::= "fill" "=" COLOR  
-ATTRIBUTE_BORDER     ::= "border" "=" COLOR  
-ATTRIBUTE_TEXT       ::= "text" "="  '\'' ALLOWED_CHARACTERS '\''
+KEYWORD_FILL       ::= "fill"  
+KEYWORD_BORDER     ::= "border"
+KEYWORD_TEXT       ::= "text"
 ```
 
-#### Tokens para caracteres permitidos en el texto
+#### Token para cadena de caracteres
 ```
-ALLOWED_CHARACTERS   ::= [a-zA-Z0-9\s.,!?'"']*
+STRING   ::= [^']*
 ```
 
-#### Token para punto y coma
+#### Tokens para puntuacion
 ```
 SEMICOLON            ::= ";"
+ASSIGN               ::= "="
+STRING_DELIMITER     ::= "'"
 ```
 
 #### Token para espacios (blancos)
@@ -54,11 +59,11 @@ WHITESPACE           ::= [ \t\n\r]+
 ## Especificacion Sintactica
 
 ```
-<unidad-de-trabajo ::= {<figura> <punto-y-coma>}+
+<unidad-de-traduccion> ::= {<figura> <punto-y-coma>}+
 
 <figura> ::= <figura-cuadrado> | <figura-rectangulo> | <figura-circulo> | <figura-triangulo>
 
-<figura-cuadrado> ::= KEYWORD_RECTANGULO <coordenadas> <dimensiones-cuadrado> <atributos>
+<figura-cuadrado> ::= KEYWORD_CUADRADO <coordenadas> <dimensiones-cuadrado> <atributos>
 
 <figura-rectangulo> ::= KEYWORD_RECTANGULO <coordenadas> <dimensiones-rectangulo> <atributos>
 
@@ -84,9 +89,19 @@ WHITESPACE           ::= [ \t\n\r]+
 
 <diametro> ::= NUMBER
 
-<atributos> ::= <atributo> | <atributo> <atributos> | ε
+<atributos> ::= {<atributo>}*
 
-<atributo> ::= ATTRIBUTE_FILL | ATTRIBUTE_BORDER | ATTRIBUTE_TEXT
+<atributo> ::= <atributo-fill> | <atributo-border> | <atributo-text>
+
+<atributo-fill> ::= KEYWORD_FILL ASSIGN <color>
+
+<atributo-border> ::= KEYWORD_BORDER ASSIGN <color>
+
+<atributo-text> ::= KEYWORD_TEXT ASSIGN STRING_DELIMITER STRING STRING_DELIMITER
+
+<color> ::= COLOR_GREEN | COLOR_YELLOW | COLOR_BLUE | COLOR_RED
+
+<punto-y-coma>  ::= SEMICOLON
 
 ```
 
