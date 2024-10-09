@@ -9,7 +9,9 @@ para los usuarios que lo requieran, gracias a su simplicidad la curva de aprendi
 
 ### Definición de tokens
 
-#### Tokens de palabras clave
+SVGlite posee los siguientes tipos de tokens: tokens para figuras, tokens para números, tokens para colores, tokens para atributos, tokens para cadenas de caracteres, tokens de puntuación y tokens para espacios. Todos los anteriormente mencionados estarán detallados a continuación.
+
+#### Tokens para figuras
 
 ```
 KEYWORD_CUADRADO     ::= "cuad"
