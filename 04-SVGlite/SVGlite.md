@@ -114,6 +114,9 @@ WHITESPACE           ::= [ \t\n\r]+
 Cada figura define las coordenas (X,Y) con valor numerico que indica en pixeles la posicion que tomara dentro del lienzo.  
 Ademas cada figura tiene su propia especificacion para la definicion de sus dimensiones la cual esta medida en pixeles
 
+###### Restricciones 
+- Cuando una figura es definida fuera de las coordenadas predefinidas del lienzo el interprete devolverá un error
+
 ### Cuadrado (cuad)
 
 El cuadrado se define por sus coordenadas (X, Y), y un `lado`  
@@ -139,6 +142,8 @@ Un triángulo se define por sus coordenadas (X, Y), su `base` y `altura`.
 
 
 ### Semántica de los Atributos
+  
+- Si un mismo atributo es asignado 2 o más veces a una misma figura,se devolverá un error
 
 ### Atributo fill:
 
@@ -167,25 +172,12 @@ El atributo text permite agregar texto asociado a una figura. El texto se coloca
  - Las figuras tienen como valor default los siguientes atributos:
     - fill= green
     - border= blue
-    - text = 'Ingrese Texto'  
-Ejemplo: Si definimos un cuadrado sin atributos `cuad X Y L` se graficara el cuadrado por defecto 
-<img src="https://i.imgur.com/zbj28q1.png"/>
+Ejemplo: Si definimos un cuadrado sin atributos `cuad X Y L` se graficara el cuadrado por defecto  
+<img src="https://imgur.com/Qh1Qmi8.png"/>
 
  - El tamaño del "lienzo" tendra como valor predefindo los siguientes parametros (definidos en pixeles):
     - ancho=100 
     - alto=100
-    
-### Semántica de la Ejecución
-Durante la ejecución del programa:
-
-- El orden de las figuras es importante: cada figura se dibuja en el lienzo en el orden en que aparece en el código fuente.
-- La interacción de los atributos ocurre de manera secuencial: si dos atributos afectan el mismo aspecto de la figura (como fill y border), ambos se aplican en el orden que aparecen.
-
-### Comportamiento de Errores Semánticos
-- Si una figura tiene una dimensión inválida (como un número negativo), se lanzará un error durante la ejecución del programa.
-- Si se intenta aplicar un atributo no permitido o con un valor no válido, se lanzará un error semántico.
-- Si una figura o un atributo es redundante o no puede interpretarse, el programa devolverá un error.
-- Cuando una figura es definida fuera de las coordenadas predefinidas del lienzo el interprete devolverá un error
 
 ## Programa Ejemplo
 
