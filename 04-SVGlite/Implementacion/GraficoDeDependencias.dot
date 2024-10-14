@@ -24,7 +24,7 @@ digraph Dependencias {
     // Dependencias de GeneradorDeCodigo.c
     "GeneradorDeCodigo.c" -> "GeneradorDeCodigo.h";
     
-    // Relacionar archivos .c con sus .h
+    // Relacion de archivos .c con sus .h
     "Parser.h" -> "Parser.c";
     "ManejadorDeErrores.h" -> "ManejadorDeErrores.c";
     "Scanner.h" -> "Scanner.c";
