@@ -1,7 +1,7 @@
+#include "Parser.h"
+#include "VerificadorSemantico.h"
 
 
-
-
-void parsear(void){
-    
+void parsear(int x,int y){
+    checkInsideCanvas(x,y);
 }
