@@ -186,7 +186,7 @@ La siguiente linea de codigo dibujara un rectangulo de coordenadas (45 , 23) de 
  ``` rec 45 23 10 20 fill = blue text = 'Esto es un rectangulo'; ```
 
 #### Salida Ejemplo
-<img src="https://imgur.com/AyKd6Ri.png"/>
+<img src="https://imgur.com/eQGKsMh.png"/>
 
 ### Ejemplo que abarca todos los aspectos del lenguaje 
 #### (Basado en la postcard de SmallTalk)
