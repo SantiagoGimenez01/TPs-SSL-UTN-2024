@@ -185,7 +185,8 @@ La siguiente linea de codigo dibujara un rectangulo de coordenadas (45 , 23) de 
 
  ``` rec 45 23 10 20 fill = blue text = 'Esto es un rectangulo'; ```
 
-### Ejemplo que abarca todos los aspectos del lenguaje
+### Ejemplo que abarca todos los aspectos del lenguaje 
+#### (Basado en la postcard de SmallTalk)
 
 Mediante este archivo pretendemos hacer visible cada parte del lenguaje SVGlite para que los usuarios entiendan de forma clara el alcance de este lenguaje y como trabajar con él. Nos enfocamos en generar figuras geometricas declarandolas de la manera mas simple y sencilla posible. Como vamos a ver en el ejemplo de mas abajo, usamos strings ya predefinidos por el lenguaje para atributos como el color y el borde, y enteros para indicar posicion y tamaño, cada una se declara de diferente manera y hay casos en los que se pueden omitir atributos e igualmente generar una figura. A continuacion se muestra un ejemplo que permitira conocer cada uno de los aspectos del lenguaje SVGlite.
 
