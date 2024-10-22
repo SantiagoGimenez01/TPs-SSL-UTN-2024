@@ -1,8 +1,9 @@
 #include "Parser.h"
-
+#include <stdio.h>
 
 int main(void){
 
-    parsear(45,23);
+    FILE *in = stdin , *out = stdout;
+    parsear(in,out);
     
 }
