@@ -12,27 +12,26 @@ char buffer[BUFFER_SIZE];
 char temp[256];
 char inicioSVG[256];
 
-
-void emitirSvgParaRec(int x, int y, int base, int altura, char *color){
-    snprintf(temp, sizeof(temp), "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" fill=\"%s\" />\n", x, y, base, altura, color);
+void emitirSvgParaRec(figura){
+    snprintf(temp, sizeof(temp), "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" fill=\"%s\" />\n", figura.x, figura.y, figura.base, figura.altura, figura.color);
     strcat(buffer, temp);
     bufferSalida();
 }
 
-void emitirSvgParaCuad(int x, int y, int lado, char *color) {
+void emitirSvgParaCuad(int x, int y, int lado, char *border, char *color,char *texto) {
     snprintf(temp, sizeof(temp), "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" fill=\"%s\" />\n", x, y, lado, lado, color);
     strcat(buffer, temp);
     bufferSalida();
 }
 
-void emitirSvgParaCirc(int x, int y, int diametro, char *color) {
+void emitirSvgParaCirc(int x, int y, int diametro, char *border, char *color,char *texto) {
     int radio = diametro / 2;
     snprintf(temp, sizeof(temp), "<circle cx=\"%d\" cy=\"%d\" r=\"%d\" fill=\"%s\" />\n", x + radio, y + radio, radio, color);
     strcat(buffer, temp);
     bufferSalida();
 }
 
-void emitirSvgParaTri(int x, int y, int alto, int ancho, char *color) {
+void emitirSvgParaTri(int x, int y, int alto, int ancho, char *border, char *color,char *texto) {
     snprintf(temp, sizeof(temp), "<polygon points=\"%d,%d %d,%d %d,%d\" fill=\"%s\" />\n",
              x, y + alto, x + ancho / 2, y, x + ancho, y + alto, color);
     strcat(buffer, temp);

@@ -49,7 +49,7 @@ void figura_cuadrado(){
     dimensiones_cuadrado();
     atributos();
 
-    emitirSvgParaRect(x , y , alto , ancho , border , fill , text);
+    emitirSvgParaRect(x , y , alto , ancho , border , fill , text);//Esto lo podriamos pasar como figura 
 
     return;
 }
