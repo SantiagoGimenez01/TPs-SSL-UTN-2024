@@ -121,7 +121,7 @@ void match(tokenType tipo_buscado){
 
     // Clasificamos el token actual en uno mas general
 
-    switch(tokenActual.tokenType) 
+    switch(tokenActual.type) 
     {
         case KEYWORD_RECTANGULO:
         case KEYWORD_CUADRADO:
@@ -139,7 +139,7 @@ void match(tokenType tipo_buscado){
         case KEYWORD_FILL:
         case KEYWORD_TEXT:
         case SEMICOLON:
-            tipoDeTokenGeneralActual = ATTRIBUTE_OR_SEMICOLON
+            tipoDeTokenGeneralActual = ATTRIBUTE_OR_SEMICOLON;
             break;
     }
     if((tokenActual.type != tipo_buscado) && (tipoDeTokenGeneralActual != tipo_buscado)){ //Si no machea el tipo de token...
