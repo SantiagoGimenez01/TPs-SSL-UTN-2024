@@ -3,17 +3,7 @@
 
 
 typedef enum {
-    KEYWORD_CUADRADO,
-    KEYWORD_RECTANGULO,
-    KEYWORD_TRIANGULO,
-    KEYWORD_CIRCULO,
-    COLOR_BLUE,
-    COLOR_YELLOW,
-    COLOR_RED,
-    COLOR_GREEN,
-    KEYWORD_FILL,
-    KEYWORD_BORDER,
-    KEYWORD_TEXT,
+    
     NUMBER,
     STRING,
     SEMICOLON,
@@ -26,8 +16,24 @@ typedef enum {
 
 } tokenType;
 
+
+typedef enum {
+    KEYWORD_CUADRADO,
+    KEYWORD_RECTANGULO,
+    KEYWORD_TRIANGULO,
+    KEYWORD_CIRCULO,
+    COLOR_BLUE,
+    COLOR_YELLOW,
+    COLOR_RED,
+    COLOR_GREEN,
+    KEYWORD_FILL,
+    KEYWORD_BORDER,
+    KEYWORD_TEXT,
+} keyword;
+
 union Data{
-    char* keyword; //Figura, Color, Atributo, Cadena literal, Simbolo, EOF
+    char* string; //Cadena literal
+    keyword keyword_value; //Palabra reservada
     int number; //Constante
 };
 

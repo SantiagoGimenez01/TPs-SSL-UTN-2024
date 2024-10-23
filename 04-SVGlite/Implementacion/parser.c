@@ -4,6 +4,7 @@
 
 extern Token tokenActual;
 tokenType *atributos_en_uso[3];
+figura_a_dibujar figura_actual;
 
 
 int contador_atributos = 0;
@@ -26,7 +27,7 @@ void figura(){
 
     match(FIGURA);
     
-    switch(tokenActual.tokenType){
+    switch(tokenActual.value.keyword_value){
         case KEYWORD_CUADRADO:
             figura_cuadrado();
             break;
@@ -49,7 +50,7 @@ void figura_cuadrado(){
     dimensiones_cuadrado();
     atributos();
 
-    emitirSvgParaRect(x , y , alto , ancho , border , fill , text);//Esto lo podriamos pasar como figura 
+    // emitirSvgParaRect(x , y , alto , ancho , border , fill , text);//Esto lo podriamos pasar como figura 
 
     return;
 }
@@ -81,9 +82,9 @@ void figura_circulo(){
 void coordenadas(){
 
     match(NUMBER); //Coordenada X
-    char* x = tokenActual.value;
+    char* x = tokenActual.value.number;
     match(NUMBER); //Coordenada Y
-    char* y = tokenActual.value;
+    char* y = tokenActual.value.number;
 
     checkInsideCanvas(x,y);
 
@@ -138,7 +139,7 @@ void atributo(){
     //macheo que lo que se venga sea un atributo, en la variable atributo_actual estara el tipo de atributo que se encontro
     match(ATTRIBUTE_OR_SEMICOLON);
 
-    switch(tokenActual.tokenType){
+    switch(tokenActual.value.keyword_value){
         case KEYWORD_BORDER:
             contador_atributos++;
             atributos_en_uso[contador_atributos] = KEYWORD_BORDER;
@@ -166,7 +167,7 @@ void color(){
 
     match(COLOR);
 
-    switch(tokenActual.tokenType){
+    switch(tokenActual.value.keyword_value){
         case COLOR_BLUE:
             break;
         case COLOR_YELLOW:
