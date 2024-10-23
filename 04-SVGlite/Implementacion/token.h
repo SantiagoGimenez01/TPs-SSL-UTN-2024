@@ -2,13 +2,6 @@
 #define TOKEN_H_
 
 
-
-
-typedef struct {
-    char* value;
-    tokenType tokenType;
-} Token;	
-
 typedef enum {
     KEYWORD_CUADRADO,
     KEYWORD_RECTANGULO,
@@ -29,6 +22,12 @@ typedef enum {
     COLOR,
     STRING_DELIMITER,
     NONE,
-} tokenType;	
+    FIGURA
+
+} tokenType;
+typedef struct {
+    char* value;
+    tokenType type;
+} Token;	
 
 #endif

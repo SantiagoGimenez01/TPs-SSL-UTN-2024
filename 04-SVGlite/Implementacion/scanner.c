@@ -1,19 +1,13 @@
 #include "scanner.h"
 #include <stdio.h>
 #include <ctype.h>
+#include "token.h"
 
-typedef enum{
-    INICIAL,
-    ESPACIO,
-    KEYWORD, 
-    NUMERO, 
-    SIMBOLO, 
-    CADENA, 
-    ERROR, 
-    FIN
-}State;
 
-int getNextToken(){
+Token tokenActual;
+Token tokenAuxiliar;
+
+void getNextToken(){
     char c;
     char token[100];
     int i = 0;
@@ -42,28 +36,61 @@ int getNextToken(){
                     c = getchar();
                 }
                 token[i] = '\0';
-                if(strcmp(token, "cuad") == 0)
-                    return KEYWORD_CUADRADO;
-                else if(strcmp(token, "rect") == 0)
-                    return KEYWORD_RECTANGULO;
-                else if(strcmp(token, "tri") == 0)
-                    return KEYWORD_TRIANGULO;
-                else if(strcmp(token, "circ") == 0)
-                    return KEYWORD_CIRCULO;
-                else if(strcmp(token, "blue") == 0)
-                    return COLOR_BLUE;
-                else if(strcmp(token, "yellow") == 0)
-                    return COLOR_YELLOW;
-                else if(strcmp(token, "red") == 0)
-                    return COLOR_RED;
-                else if(strcmp(token, "green") == 0)
-                    return COLOR_GREEN;
-                else if(strcmp(token, "fill") == 0)
-                    return KEYWORD_FILL;
-                else if(strcmp(token, "border") == 0)
-                    return KEYWORD_BORDER;
-                else if(strcmp(token, "text") == 0)
-                    return KEYWORD_TEXT;
+                if(strcmp(token, "cuad") == 0){
+                    tokenAuxiliar.value = "cuad";
+                    tokenAuxiliar.type = KEYWORD_CUADRADO;
+                    tokenActual = tokenAuxiliar;
+                }
+                else if(strcmp(token, "rect") == 0){
+                    tokenAuxiliar.value = "rect";
+                    tokenAuxiliar.type = KEYWORD_RECTANGULO;
+                    tokenActual = tokenAuxiliar;                    
+                }
+                else if(strcmp(token, "tri") == 0){
+                    tokenAuxiliar.value = "tri";
+                    tokenAuxiliar.type = KEYWORD_TRIANGULO;
+                    tokenActual = tokenAuxiliar;                   
+                }
+                else if(strcmp(token, "circ") == 0){
+                    tokenAuxiliar.value = "circ";
+                    tokenAuxiliar.type = KEYWORD_CIRCULO;
+                    tokenActual = tokenAuxiliar;   
+                }
+                else if(strcmp(token, "blue") == 0){
+                    tokenAuxiliar.value = "blue";
+                    tokenAuxiliar.type = COLOR_BLUE;
+                    tokenActual = tokenAuxiliar;
+                }
+                else if(strcmp(token, "yellow") == 0){
+                    tokenAuxiliar.value = "yellow";
+                    tokenAuxiliar.type = COLOR_YELLOW;
+                    tokenActual = tokenAuxiliar;                    
+                }
+                else if(strcmp(token, "red") == 0){
+                    tokenAuxiliar.value = "red";
+                    tokenAuxiliar.type = COLOR_RED;
+                    tokenActual = tokenAuxiliar;
+                }
+                else if(strcmp(token, "green") == 0){
+                    tokenAuxiliar.value = "green";
+                    tokenAuxiliar.type = COLOR_GREEN;
+                    tokenActual = tokenAuxiliar;
+                }
+                else if(strcmp(token, "fill") == 0){
+                    tokenAuxiliar.value = "fill";
+                    tokenAuxiliar.type = KEYWORD_FILL;
+                    tokenActual = tokenAuxiliar;
+                }
+                else if(strcmp(token, "border") == 0){
+                    tokenAuxiliar.value = "border";
+                    tokenAuxiliar.type = KEYWORD_BORDER;
+                    tokenActual = tokenAuxiliar;
+                }
+                else if(strcmp(token, "text") == 0){
+                    tokenAuxiliar.value = "text";
+                    tokenAuxiliar.type = KEYWORD_TEXT;
+                    tokenActual = tokenAuxiliar;
+                }
                 else
                     estado = ERROR;
             break;
@@ -82,4 +109,42 @@ int getNextToken(){
         }
     }
 
+}
+
+
+void match(tokenType tipo_buscado){
+
+    getNextToken();
+    
+    tokenType tipoDeTokenGeneralActual;
+
+
+    // Clasificamos el token actual en uno mas general
+
+    switch(tokenActual.tokenType) 
+    {
+        case KEYWORD_RECTANGULO:
+        case KEYWORD_CUADRADO:
+        case KEYWORD_CIRCULO:
+        case KEYWORD_TRIANGULO:
+            tipoDeTokenGeneralActual = FIGURA;
+            break;
+        case COLOR_BLUE:
+        case COLOR_YELLOW:
+        case COLOR_RED:
+        case COLOR_GREEN:
+            tipoDeTokenGeneralActual = COLOR;
+            break;
+        case KEYWORD_BORDER:
+        case KEYWORD_FILL:
+        case KEYWORD_TEXT:
+        case SEMICOLON:
+            tipoDeTokenGeneralActual = ATTRIBUTE_OR_SEMICOLON
+            break;
+    }
+    if((tokenActual.type != tipo_buscado) && (tipoDeTokenGeneralActual != tipo_buscado)){ //Si no machea el tipo de token...
+        emitirErrorSintactico();
+    }
+    
+    
 }

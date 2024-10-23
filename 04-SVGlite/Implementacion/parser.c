@@ -1,8 +1,10 @@
 #include "Parser.h"
 #include "VerificadorSemantico.h"
+#include "token.h"
 
-Token tokenActual;
+extern Token tokenActual;
 tokenType *atributos_en_uso[3];
+
 
 int contador_atributos = 0;
 int control_flag;
@@ -21,28 +23,33 @@ void unidadDeTraduccion(){
 void figura(){
 
     limpiarAtributos();
+
+    match(FIGURA);
     
+    switch(tokenActual.tokenType){
+        case KEYWORD_CUADRADO:
+            figura_cuadrado();
+            break;
+        case KEYWORD_CIRCULO:
+            figura_circulo();
+            break;
+        case KEYWORD_TRIANGULO:
+            figura_triangulo();
+            break;
+        case KEYWORD_RECTANGULO: 
+            figura_rectangulo();
+            break;
+    }
 
-    if (match(KEYWORD_CUADRADO))
-        figura_cuadrado();
-    else if (match(KEYWORD_RECTANGULO))
-        figura_rectangulo();
-    else if (match(KEYWORD_TRIANGULO))
-        figura_triangulo();
-    else if (match(KEYWORD_CIRCULO))
-        figura_circulo();
-}
-
-void puntoycoma(){
-
-    match(SEMICOLON);
-    
+        
 }
 
 void figura_cuadrado(){
     coordenadas();
     dimensiones_cuadrado();
     atributos();
+
+    emitirSvgParaRect(x , y , alto , ancho , border , fill , text);
 
     return;
 }
@@ -190,3 +197,5 @@ void limpiarAtributos(){
     return;
 
 }
+
+
