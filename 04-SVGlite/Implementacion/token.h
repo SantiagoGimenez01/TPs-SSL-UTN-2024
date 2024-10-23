@@ -25,8 +25,14 @@ typedef enum {
     FIGURA
 
 } tokenType;
+
+union Data{
+    char* keyword; //Figura, Color, Atributo, Cadena literal, Simbolo, EOF
+    int number; //Constante
+};
+
 typedef struct {
-    char* value;
+    union Data value;
     tokenType type;
 } Token;	
 

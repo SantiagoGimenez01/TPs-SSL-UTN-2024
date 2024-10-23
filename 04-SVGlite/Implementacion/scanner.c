@@ -37,57 +37,57 @@ void getNextToken(){
                 }
                 token[i] = '\0';
                 if(strcmp(token, "cuad") == 0){
-                    tokenAuxiliar.value = "cuad";
+                    tokenAuxiliar.value.keyword = "cuad";
                     tokenAuxiliar.type = KEYWORD_CUADRADO;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "rect") == 0){
-                    tokenAuxiliar.value = "rect";
+                    tokenAuxiliar.value.keyword = "rect";
                     tokenAuxiliar.type = KEYWORD_RECTANGULO;
                     tokenActual = tokenAuxiliar;                    
                 }
                 else if(strcmp(token, "tri") == 0){
-                    tokenAuxiliar.value = "tri";
+                    tokenAuxiliar.value.keyword = "tri";
                     tokenAuxiliar.type = KEYWORD_TRIANGULO;
                     tokenActual = tokenAuxiliar;                   
                 }
                 else if(strcmp(token, "circ") == 0){
-                    tokenAuxiliar.value = "circ";
+                    tokenAuxiliar.value.keyword = "circ";
                     tokenAuxiliar.type = KEYWORD_CIRCULO;
                     tokenActual = tokenAuxiliar;   
                 }
                 else if(strcmp(token, "blue") == 0){
-                    tokenAuxiliar.value = "blue";
+                    tokenAuxiliar.value.keyword = "blue";
                     tokenAuxiliar.type = COLOR_BLUE;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "yellow") == 0){
-                    tokenAuxiliar.value = "yellow";
+                    tokenAuxiliar.value.keyword = "yellow";
                     tokenAuxiliar.type = COLOR_YELLOW;
                     tokenActual = tokenAuxiliar;                    
                 }
                 else if(strcmp(token, "red") == 0){
-                    tokenAuxiliar.value = "red";
+                    tokenAuxiliar.value.keyword = "red";
                     tokenAuxiliar.type = COLOR_RED;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "green") == 0){
-                    tokenAuxiliar.value = "green";
+                    tokenAuxiliar.value.keyword = "green";
                     tokenAuxiliar.type = COLOR_GREEN;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "fill") == 0){
-                    tokenAuxiliar.value = "fill";
+                    tokenAuxiliar.value.keyword = "fill";
                     tokenAuxiliar.type = KEYWORD_FILL;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "border") == 0){
-                    tokenAuxiliar.value = "border";
+                    tokenAuxiliar.value.keyword = "border";
                     tokenAuxiliar.type = KEYWORD_BORDER;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "text") == 0){
-                    tokenAuxiliar.value = "text";
+                    tokenAuxiliar.value.keyword = "text";
                     tokenAuxiliar.type = KEYWORD_TEXT;
                     tokenActual = tokenAuxiliar;
                 }
