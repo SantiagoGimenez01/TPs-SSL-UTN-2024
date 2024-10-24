@@ -6,6 +6,9 @@
 
 Token tokenActual;
 Token tokenAuxiliar;
+Token proximoToken;
+
+int tokenPeeked = 0;  // Flag para saber si se ha peekeado un token
 
 void getNextToken(){
     char c;
@@ -112,39 +115,49 @@ void getNextToken(){
 }
 
 
-void match(tokenType tipo_buscado){
-
-    getNextToken();
-    
-    tokenType tipoDeTokenGeneralActual;
-
-
-    // Clasificamos el token actual en uno mas general
-
-    switch(tokenActual.type) 
-    {
-        case KEYWORD_RECTANGULO:
-        case KEYWORD_CUADRADO:
-        case KEYWORD_CIRCULO:
-        case KEYWORD_TRIANGULO:
-            tipoDeTokenGeneralActual = FIGURA;
-            break;
-        case COLOR_BLUE:
-        case COLOR_YELLOW:
-        case COLOR_RED:
-        case COLOR_GREEN:
-            tipoDeTokenGeneralActual = COLOR;
-            break;
-        case KEYWORD_BORDER:
-        case KEYWORD_FILL:
-        case KEYWORD_TEXT:
-        case SEMICOLON:
-            tipoDeTokenGeneralActual = ATTRIBUTE_OR_SEMICOLON;
-            break;
+void peekNextToken() {
+    Token token_aux;
+    if (!tokenPeeked) {  // Solo obtiene un token si no se ha peekeado ya
+        token_aux = tokenActual;  // Guarda el token actual
+        getNextToken();  // Obtén el siguiente token
+        proximoToken = tokenActual;  // Guarda el token obtenido
+        tokenActual = token_aux;  // Restaura el token actual
+        tokenPeeked = 1;  // Marca que se ha peekeado
     }
-    if((tokenActual.type != tipo_buscado) && (tipoDeTokenGeneralActual != tipo_buscado)){ //Si no machea el tipo de token...
-        emitirErrorSintactico();
+    return;
+}
+
+// Implementación para consumir el token anticipado
+void consumeToken() {
+    if (tokenPeeked) {  
+        tokenActual = proximoToken;  // Avanzamos usando el token peekeado
+        tokenPeeked = 0;  // Reseteamos el flag
+    } else {
+        getNextToken();  // Si no hay peek, avanzamos normal
     }
+}
+
+int match(tokenType tipo_buscado) {
+
+    peekNextToken();  // Miramos el siguiente token
     
-    
+    // Comparamos si el token coincide con el esperado
+    if (proximoToken.type != tipo_buscado) {
+        return 0;
+    } else {
+        consumeToken();  // Consumimos el token si es el correcto
+        return 1;
+    }
+}
+
+char* obtenerColor(){
+    return tokenActual.value.string;
+}
+
+char* obtenerCadena(){
+    return tokenActual.value.string;
+}
+
+int obtenerNumero(){
+    return tokenActual.value.number;
 }

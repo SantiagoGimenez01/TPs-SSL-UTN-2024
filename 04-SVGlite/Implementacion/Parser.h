@@ -1,54 +1,39 @@
 #ifndef PARSER_H_INCLUDED
 #define PARSER_H_INCLUDED
 #include <stdio.h>
+#include <string.h>
+#include "figura.h"
+#include "scanner.h"
+#include "VerificadorSemantico.h"
 
-#include "token.h"
 
-typedef struct{
-    char* border[10];
-    char* fill[10];
-    char* texto[1024];
-}atributos_figura;
+Figura figura_actual;
+
+
+int atributos_usados[3];
+int contador_atributos = 0;
+int control_flag;
 
 void parsear(FILE *in, FILE *out);
+void unidadDeTraduccion();
+void parsear_figura();
+void cuadrado();
+void rectangulo();
+void triangulo();
+void circulo();
+void puntoycoma();
+void emitir_codigo_figura();
+void reestablecer_atributos();
+int coordenada();
+atributos_figura atributos();
+int dimension();
 
-typedef struct {
-    int x;
-    int y;
-    int diametro;
-    atributos_figura atributos;
-}circ;
 
-typedef struct {
-    int x;
-    int y;
-    int lado;
-    atributos_figura atributos_figura;
-}cuad;
 
-typedef struct {
-    int x;
-    int y;
-    int base;
-    int altura;
-    atributos_figura atributos_figura;
-}rect;
 
-typedef struct {
-    int x;
-    int y;
-    int base;
-    int altura;
-    atributos_figura atributos_figura;
-}tri;
 
-typedef union 
-{
-    circ circulo;
-    cuad cuadrado;
-    tri triangulo;
-    rect rectangulo;
-}figura_a_dibujar;
+
+
 
 
 

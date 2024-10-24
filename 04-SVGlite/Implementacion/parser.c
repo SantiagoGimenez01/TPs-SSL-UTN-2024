@@ -1,202 +1,232 @@
 #include "Parser.h"
-#include "VerificadorSemantico.h"
-#include "token.h"
-
-extern Token tokenActual;
-tokenType *atributos_en_uso[3];
-figura_a_dibujar figura_actual;
 
 
-int contador_atributos = 0;
-int control_flag;
 
 
-void parsear(int x,int y){
+
+void parsear(FILE* in, FILE* out){
 
     unidadDeTraduccion();
     
 }
 
 void unidadDeTraduccion(){
-    figura();
-}
-
-void figura(){
-
-    limpiarAtributos();
-
-    match(FIGURA);
+    while(!match(END_OF_FILE))
+    {
+        parsear_figura();
+        puntoycoma();
+    }
     
-    switch(tokenActual.value.keyword_value){
-        case KEYWORD_CUADRADO:
-            figura_cuadrado();
-            break;
-        case KEYWORD_CIRCULO:
-            figura_circulo();
-            break;
-        case KEYWORD_TRIANGULO:
-            figura_triangulo();
-            break;
-        case KEYWORD_RECTANGULO: 
-            figura_rectangulo();
-            break;
+    return;
+}
+
+void parsear_figura() {
+    
+    if(match(KEYWORD_CUADRADO ) ){
+        figura_actual.tipo = CUADRADO;
+        cuadrado();
+    }else if(match(KEYWORD_RECTANGULO )){
+        figura_actual.tipo = RECTANGULO;
+        rectangulo();
+    }else if(match(KEYWORD_TRIANGULO )){
+        figura_actual.tipo = TRIANGULO;
+        triangulo();
+    }else if(match(KEYWORD_CIRCULO )){
+        figura_actual.tipo = CIRCULO;
+        circulo();
+    } //FALTA TRATAR EL CASO DE LIENZO VACIO
+    else
+        emitirErrorSintactico();
+
+    checkAttributes(atributos_usados); //se ocupa el verificador semantico
+
+    emitir_codigo_figura();
+
+    return;
+    
+}
+
+void cuadrado(){
+    
+    reestablecer_atributos();
+
+    figura_actual.datos.circulo.x = coordenada();
+    figura_actual.datos.circulo.y = coordenada();
+
+    checkInsideCanvas(figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.y); //se ocupa el verificador semantico
+
+    figura_actual.datos.cuadrado.lado = dimension();
+
+    figura_actual.datos.cuadrado.atributos_figura = atributos();
+
+
+
+    
+    return;
+}
+
+
+
+void rectangulo(){
+    
+    reestablecer_atributos();
+
+    figura_actual.datos.circulo.x = coordenada();
+    figura_actual.datos.circulo.y = coordenada();
+
+    checkInsideCanvas(figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.y); //se ocupa el verificador semantico
+
+    figura_actual.datos.rectangulo.base = dimension();
+    figura_actual.datos.rectangulo.altura = dimension();
+
+    figura_actual.datos.rectangulo.atributos_figura = atributos();
+
+    
+    return;
+}
+
+void triangulo(){
+    
+    reestablecer_atributos();
+
+    figura_actual.datos.circulo.x = coordenada();
+    figura_actual.datos.circulo.y = coordenada();
+
+    checkInsideCanvas(figura_actual.datos.triangulo.x, figura_actual.datos.triangulo.y); //se ocupa el verificador semantico
+    figura_actual.datos.triangulo.base = dimension();
+    figura_actual.datos.triangulo.altura = dimension();
+    figura_actual.datos.triangulo.atributos_figura = atributos();
+
+    return;
+}
+
+void circulo(){
+    
+    reestablecer_atributos();
+
+    figura_actual.datos.circulo.x = coordenada();
+    figura_actual.datos.circulo.y = coordenada();
+
+    checkInsideCanvas(figura_actual.datos.circulo.x, figura_actual.datos.circulo.y); //se ocupa el verificador semantico
+    figura_actual.datos.circulo.diametro = dimension();
+    figura_actual.datos.triangulo.atributos_figura = atributos();
+
+    return;
+}
+
+int coordenada(){
+    
+    if (match(NUMBER)){
+        return obtenerNumero();
     }
+    else
+        emitirErrorSintactico();
 
-        
 }
 
-void figura_cuadrado(){
-    coordenadas();
-    dimensiones_cuadrado();
-    atributos();
-
-    // emitirSvgParaRect(x , y , alto , ancho , border , fill , text);//Esto lo podriamos pasar como figura 
-
-    return;
+int dimension(){
+    
+    if (match(NUMBER)){
+        return obtenerNumero();
+    }
+    else
+        emitirErrorSintactico();
 }
 
-void figura_rectangulo(){
-    coordenadas();
-    dimensiones_rectangulo();
-    atributos();
+atributos_figura atributos(){
 
-    return;
-}
+    atributos_figura atributos_a_llenar;
 
-void figura_triangulo(){
-    coordenadas();
-    dimensiones_triangulo();
-    atributos();
-
-    return;
-}
-
-void figura_circulo(){
-    coordenadas();
-    dimensiones_circulo();
-    atributos();
-
-    return;
-}
-
-void coordenadas(){
-
-    match(NUMBER); //Coordenada X
-    char* x = tokenActual.value.number;
-    match(NUMBER); //Coordenada Y
-    char* y = tokenActual.value.number;
-
-    checkInsideCanvas(x,y);
-
-    return;
-}
-
-void dimensiones_cuadrado(){
-    match(NUMBER); //Lado
-
-    return;
-}
-
-void dimensiones_rectangulo(){
-    match(NUMBER); //Base
-    match(NUMBER); //Altura
-
-    return;
-}
-
-void dimensiones_triangulo(){
-    match(NUMBER); //Base
-    match(NUMBER); //Altura
-
-    return;
-}
-
-void dimensiones_circulo(){
-    match(NUMBER); //Diametro
-
-    return;
-}
-
-void atributos(){
-
-    control_flag = 1;
-
-    while(control_flag){
-        atributo();
-        if(contador_atributos > 3){
-            emitirErrorSemantico(); //Error semantico, solo podemos hasta 3 atributos
-            break;
+    if(contador_atributos < 4){
+        if (match(KEYWORD_FILL)){
+            
+            strcpy(atributos_a_llenar.fill , obtenerColor());
+            atributos_usados[contador_atributos] = KEYWORD_FILL;
+            contador_atributos++;
+            atributos();
         }
-    }
+        else if (match(KEYWORD_BORDER)){
 
-    verificarNoRepeticionDeAtributos(atributos_en_uso);
-
-    return;
-}
-
-void atributo(){
-
-    //macheo que lo que se venga sea un atributo, en la variable atributo_actual estara el tipo de atributo que se encontro
-    match(ATTRIBUTE_OR_SEMICOLON);
-
-    switch(tokenActual.value.keyword_value){
-        case KEYWORD_BORDER:
+            strcpy(atributos_a_llenar.border ,obtenerColor());
+            atributos_usados[contador_atributos] = KEYWORD_BORDER;
             contador_atributos++;
-            atributos_en_uso[contador_atributos] = KEYWORD_BORDER;
-            color();
-            break;
-        case KEYWORD_FILL:
+            atributos();
+
+            
+        }
+        else if (match(KEYWORD_TEXT)){
+
+            strcpy(atributos_a_llenar.texto ,obtenerCadena());
+            atributos_usados[contador_atributos] = KEYWORD_TEXT;
             contador_atributos++;
-            atributos_en_uso[contador_atributos] = KEYWORD_FILL;
-            color();
-            break;
-        case KEYWORD_TEXT:
-            contador_atributos++;
-            atributos_en_uso[contador_atributos] = KEYWORD_TEXT;
-            text();
-            break;
-        case SEMICOLON: //No hay atributo, ya termino la figura
-            control_flag = 0;
-            return;
+            atributos();
+            
+        }
+        else
+            return atributos_a_llenar;
+    } else 
+        return;
+    
+  
+}
+
+void puntoycoma(){
+    
+    if (match(SEMICOLON))
+        return;
+    else
+        emitirErrorSintactico();
+}
+
+void emitir_codigo_figura(){
+   switch (figura_actual.tipo)
+   {
+   case CUADRADO:
+        emitirSvgParaCuad(figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.lado, figura_actual.datos.cuadrado.atributos.border, figura_actual.datos.cuadrado.atributos.fill,figura_actual.datos.cuadrado.atributos.texto);
+    break;
+    case RECTANGULO:
+        emitirSvgParaRect(figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.base,figura_actual.datos.rectangulo.altura, figura_actual.datos.rectangulo.atributos.border, figura_actual.datos.rectangulo.atributos.fill,figura_actual.datos.rectangulo.atributos.texto);
+    break;
+
+    case TRIANGULO:
+        emitirSvgParaTri(figura_actual.datos.triangulo.x, figura_actual.datos.triangulo.x, figura_actual.datos.rectangulo.base,figura_actual.datos.triangulo.altura, figura_actual.datos.triangulo.atributos.border, figura_actual.datos.triangulo.atributos.fill,figura_actual.datos.triangulo.atributos.texto);
+    break;
+
+    case CIRCULO:
+        emitirSvgParaCirc(figura_actual.datos.circulo.x, figura_actual.datos.circulo.x, figura_actual.datos.circulo.lado, figura_actual.datos.circulo.atributos.border, figura_actual.datos.circulo.atributos.fill,figura_actual.datos.circulo.atributos.texto);
+    break;
+   }
+
+   return;
+}
+
+void reestablecer_atributos(){
+
+    switch (figura_actual.tipo)
+    {
+    case CUADRADO:
+        strcpy(figura_actual.datos.cuadrado.atributos.fill,"");
+        strcpy(figura_actual.datos.cuadrado.atributos.border, "");
+        strcpy(figura_actual.datos.cuadrado.atributos.texto, "");
+        break;
+    case RECTANGULO:
+        strcpy(figura_actual.datos.rectangulo.atributos.fill,"");
+        strcpy(figura_actual.datos.rectangulo.atributos.border, "");
+        strcpy(figura_actual.datos.rectangulo.atributos.texto, "");
+        break;
+    case CIRCULO:
+        strcpy(figura_actual.datos.circulo.atributos.fill, "");
+        strcpy(figura_actual.datos.circulo.atributos.border, "");
+        strcpy(figura_actual.datos.circulo.atributos.texto, "");
+        break;
+    case TRIANGULO:
+        strcpy(figura_actual.datos.triangulo.atributos.fill, "");
+        strcpy(figura_actual.datos.triangulo.atributos.border, "");
+        strcpy(figura_actual.datos.triangulo.atributos.texto, "");
+        break;
+    
+    default:
+        break;
     }
-
-    return;
+    
 }
-
-void color(){
-
-    match(COLOR);
-
-    switch(tokenActual.value.keyword_value){
-        case COLOR_BLUE:
-            break;
-        case COLOR_YELLOW:
-            break;
-        case COLOR_RED:
-            break;
-        case COLOR_GREEN:
-            break;
-    }
-
-    return;
-}
-
-void text(){
-    match(STRING);
-
-    return;
-}
-
-
-void limpiarAtributos(){
-
-    contador_atributos = 0;
-    for(int i = 0; i < 3; i++){
-        atributos_en_uso[i] = NONE;
-    }
-
-    return;
-
-}
-
-
