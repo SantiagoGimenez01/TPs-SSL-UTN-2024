@@ -1,6 +1,7 @@
 #include "scanner.h"
 #include <stdio.h>
 #include <ctype.h>
+#include <stdlib.h>
 
 Token tokenActual;
 Token tokenAuxiliar;
@@ -40,62 +41,60 @@ void getNextToken(){
                 if(strcmp(token, "cuad") == 0){
                     tokenAuxiliar.value.string = "cuad";
                     tokenAuxiliar.type = KEYWORD_CUADRADO;
-                    tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "rect") == 0){
                     tokenAuxiliar.value.string = "rect";
                     tokenAuxiliar.type = KEYWORD_RECTANGULO;
-                    tokenActual = tokenAuxiliar;                    
                 }
                 else if(strcmp(token, "tri") == 0){
                     tokenAuxiliar.value.string = "tri";
                     tokenAuxiliar.type = KEYWORD_TRIANGULO;
-                    tokenActual = tokenAuxiliar;                   
                 }
                 else if(strcmp(token, "circ") == 0){
                     tokenAuxiliar.value.string = "circ";
                     tokenAuxiliar.type = KEYWORD_CIRCULO;
-                    tokenActual = tokenAuxiliar;   
                 }
                 else if(strcmp(token, "blue") == 0){
                     tokenAuxiliar.value.string = "blue";
                     tokenAuxiliar.type = COLOR_BLUE;
-                    tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "yellow") == 0){
                     tokenAuxiliar.value.string = "yellow";
                     tokenAuxiliar.type = COLOR_YELLOW;
-                    tokenActual = tokenAuxiliar;                    
                 }
                 else if(strcmp(token, "red") == 0){
                     tokenAuxiliar.value.string = "red";
                     tokenAuxiliar.type = COLOR_RED;
-                    tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "green") == 0){
                     tokenAuxiliar.value.string = "green";
                     tokenAuxiliar.type = COLOR_GREEN;
-                    tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "fill") == 0){
                     tokenAuxiliar.value.string = "fill";
                     tokenAuxiliar.type = KEYWORD_FILL;
-                    tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "border") == 0){
                     tokenAuxiliar.value.string = "border";
                     tokenAuxiliar.type = KEYWORD_BORDER;
-                    tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "text") == 0){
                     tokenAuxiliar.value.string = "text";
                     tokenAuxiliar.type = KEYWORD_TEXT;
-                    tokenActual = tokenAuxiliar;
                 }
                 else
                     estado = ERROR;
+
+                if(estado != ERROR)
+                    tokenActual = tokenAuxiliar;
             break;
             case ESPACIO:
+            //Ignora todos los espacios en blanco que encuentre
+                while (isspace(c)){
+                    c = getchar();
+                }
+            //Una vez que encuentre un caracter distinto a un espacio en blanco vuelve al estado inicial para evaluarlo
+                estado = INICIAL;
             break;
             case NUMERO:
                 i = 0;
@@ -120,6 +119,23 @@ void getNextToken(){
             tokenActual = tokenAuxiliar;
             break;
             case CADENA:
+                i = 0;
+            //Uso malloc y realloc para poder almacenar caracteres sin limites y que el atributo text pueda contener infinitos caracteres
+                char* cadena = malloc(1); 
+                while((c = getchar()) != '\'' && c != EOF){
+                    cadena[i++] = c;
+                    char* temp = realloc(cadena, i + 1);
+                    cadena = temp;
+                }
+                if(c == '\''){
+                    cadena[i] = '\0';
+                    tokenAuxiliar.value.string = cadena;
+                    tokenAuxiliar.type = STRING;
+                    tokenActual = tokenAuxiliar;
+                }else{
+                    free(cadena);
+                    estado = ERROR;
+                }
             break;
             case ERROR:
             break;
