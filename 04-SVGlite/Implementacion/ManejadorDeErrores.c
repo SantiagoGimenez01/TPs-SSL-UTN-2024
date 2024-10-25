@@ -33,6 +33,8 @@ void emitirError(const char* type, const char* mensaje){
 
     //printf("Error %s en la linea %s, %s",typeError,error.linea,error.mensaje);
     printf("Error %s , %s",error.tipoError,error.mensaje);
+
+    exit(1);
 }
 
 void emitirErrorSemantico(const char* mensaje){
