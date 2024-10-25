@@ -1,8 +1,6 @@
 #include "scanner.h"
 #include <stdio.h>
 #include <ctype.h>
-#include "token.h"
-
 
 Token tokenActual;
 Token tokenAuxiliar;
@@ -40,57 +38,57 @@ void getNextToken(){
                 }
                 token[i] = '\0';
                 if(strcmp(token, "cuad") == 0){
-                    tokenAuxiliar.value.keyword = "cuad";
+                    tokenAuxiliar.value.string = "cuad";
                     tokenAuxiliar.type = KEYWORD_CUADRADO;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "rect") == 0){
-                    tokenAuxiliar.value.keyword = "rect";
+                    tokenAuxiliar.value.string = "rect";
                     tokenAuxiliar.type = KEYWORD_RECTANGULO;
                     tokenActual = tokenAuxiliar;                    
                 }
                 else if(strcmp(token, "tri") == 0){
-                    tokenAuxiliar.value.keyword = "tri";
+                    tokenAuxiliar.value.string = "tri";
                     tokenAuxiliar.type = KEYWORD_TRIANGULO;
                     tokenActual = tokenAuxiliar;                   
                 }
                 else if(strcmp(token, "circ") == 0){
-                    tokenAuxiliar.value.keyword = "circ";
+                    tokenAuxiliar.value.string = "circ";
                     tokenAuxiliar.type = KEYWORD_CIRCULO;
                     tokenActual = tokenAuxiliar;   
                 }
                 else if(strcmp(token, "blue") == 0){
-                    tokenAuxiliar.value.keyword = "blue";
+                    tokenAuxiliar.value.string = "blue";
                     tokenAuxiliar.type = COLOR_BLUE;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "yellow") == 0){
-                    tokenAuxiliar.value.keyword = "yellow";
+                    tokenAuxiliar.value.string = "yellow";
                     tokenAuxiliar.type = COLOR_YELLOW;
                     tokenActual = tokenAuxiliar;                    
                 }
                 else if(strcmp(token, "red") == 0){
-                    tokenAuxiliar.value.keyword = "red";
+                    tokenAuxiliar.value.string = "red";
                     tokenAuxiliar.type = COLOR_RED;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "green") == 0){
-                    tokenAuxiliar.value.keyword = "green";
+                    tokenAuxiliar.value.string = "green";
                     tokenAuxiliar.type = COLOR_GREEN;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "fill") == 0){
-                    tokenAuxiliar.value.keyword = "fill";
+                    tokenAuxiliar.value.string = "fill";
                     tokenAuxiliar.type = KEYWORD_FILL;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "border") == 0){
-                    tokenAuxiliar.value.keyword = "border";
+                    tokenAuxiliar.value.string = "border";
                     tokenAuxiliar.type = KEYWORD_BORDER;
                     tokenActual = tokenAuxiliar;
                 }
                 else if(strcmp(token, "text") == 0){
-                    tokenAuxiliar.value.keyword = "text";
+                    tokenAuxiliar.value.string = "text";
                     tokenAuxiliar.type = KEYWORD_TEXT;
                     tokenActual = tokenAuxiliar;
                 }
@@ -100,8 +98,26 @@ void getNextToken(){
             case ESPACIO:
             break;
             case NUMERO:
+                i = 0;
+                while(isdigit(c)){
+                    token[i++] = c;
+                    c = getchar();
+                }
+                token[i] = '\0';
+                tokenAuxiliar.value.number = atoi(token);
+                tokenAuxiliar.type = NUMBER;
+                tokenActual = tokenAuxiliar;
+                ungetc(c, stdin);
             break;
             case SIMBOLO:
+                if(c == '='){
+                    tokenAuxiliar.value.string = "=";
+                    tokenAuxiliar.type = ASSIGN;
+                }else if(c == ';'){
+                    tokenAuxiliar.value.string = ";";
+                    tokenAuxiliar.type = SEMICOLON;                   
+                }
+            tokenActual = tokenAuxiliar;
             break;
             case CADENA:
             break;
