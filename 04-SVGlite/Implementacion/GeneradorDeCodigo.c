@@ -4,9 +4,9 @@
 
 #define BUFFER_SIZE 1024
 // Atributos Standard
-char colorDef[] = "green";
-char borderDef[] = "blue";
-int ancho = 100, alto = 100;
+const char colorDef[] = "green";
+const char borderDef[] = "blue";
+const int ancho = 100, alto = 100;
 
 void atributosStandard(char *border, char *color) {
     if (border == NULL || strcmp(border, "") == 0) {
