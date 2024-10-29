@@ -15,7 +15,9 @@ void getNextToken(){
     int i = 0;
     State estado = INICIAL;
 
-    while((c = getchar()) != EOF){
+//Lee cada caracter y determina que estado le corresponda segun su tipo
+    while((c = getchar()) != EOF){ 
+    estado = INICIAL; //Cada vez que se leo un caracter quiero empezar desde el estado inicial para poder clasificar el token
         switch(estado){
             case INICIAL:
                 if(isspace(c))
@@ -33,11 +35,13 @@ void getNextToken(){
             break;
             case KEYWORD:
                 i = 0;
-                while(isalpha(c)){
-                    token[i++] = c;
-                    c = getchar();
+                while(isalpha(c)){ //Mientras siga leyendo letras
+                    token[i++] = c; //Las va almacenando en el vector token
+                    c = getchar(); //Lee
                 }
-                token[i] = '\0';
+                token[i] = '\0'; //Aca se termina la lectura y se agrega el caracter de fin a la posible palabra leida
+            //Se evalua a que keyword corresponde lo que se leyo y en caso de no ser ninguna de las definidas en la espacificacion, 
+            //cambia de estado al estado ERROR
                 if(strcmp(token, "cuad") == 0){
                     tokenAuxiliar.value.string = "cuad";
                     tokenAuxiliar.type = KEYWORD_CUADRADO;
@@ -98,15 +102,16 @@ void getNextToken(){
             break;
             case NUMERO:
                 i = 0;
+            //Mientras siga leyendo numeros voy almacenandolos en el vector token como caracteres
                 while(isdigit(c)){
                     token[i++] = c;
                     c = getchar();
                 }
-                token[i] = '\0';
-                tokenAuxiliar.value.number = atoi(token);
+                token[i] = '\0'; //Termino de leer numeros y finalizo la cadena con \0
+                tokenAuxiliar.value.number = atoi(token); //Convierto el numero leido a entero
                 tokenAuxiliar.type = NUMBER;
                 tokenActual = tokenAuxiliar;
-                ungetc(c, stdin);
+                ungetc(c, stdin); //Devuelvo el ultimo caracter leido al buffer para que no se pierda y poder clasificar a que estado va
             break;
             case SIMBOLO:
                 if(c == '='){
@@ -121,26 +126,28 @@ void getNextToken(){
             case CADENA:
                 i = 0;
             //Uso malloc y realloc para poder almacenar caracteres sin limites y que el atributo text pueda contener infinitos caracteres
-                char* cadena = malloc(1); 
-                while((c = getchar()) != '\'' && c != EOF){
+                char* cadena = malloc(1); //Para almacenar los caracteres que voy leyendo
+                while((c = getchar()) != '\'' && c != EOF){ //Funciona hasta que se encuentre con la comilla de cierre o EOF
                     cadena[i++] = c;
-                    char* temp = realloc(cadena, i + 1);
+                    char* temp = realloc(cadena, i + 1); //Para aumentar el tamaño de cadena
                     cadena = temp;
                 }
                 if(c == '\''){
-                    cadena[i] = '\0';
+                    cadena[i] = '\0'; //Se indica el final de la cadena
                     tokenAuxiliar.value.string = cadena;
                     tokenAuxiliar.type = STRING;
                     tokenActual = tokenAuxiliar;
-                }else{
-                    free(cadena);
+                }else{ //Si el ultimo caracter leido por c no es la comilla de cierre cambia al estado ERROR
+                    free(cadena); //Libera el espacio reservado para la cadena literal
                     estado = ERROR;
                 }
             break;
             case ERROR:
             break;
+            /*
             case FIN:
             break;
+            */
         }
     }
 
