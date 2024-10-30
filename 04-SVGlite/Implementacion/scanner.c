@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <stdlib.h>
+#include "ManejadorDeErrores.h"
 
 Token tokenActual;
 Token tokenAuxiliar;
@@ -30,6 +31,8 @@ void getNextToken(){
                     estado = CADENA;
                 else if(c == ';' || c == '=')
                     estado = SIMBOLO;
+                else if(c == EOF)
+                    estado = FIN;
                 else 
                     estado = ERROR;
             break;
@@ -143,11 +146,16 @@ void getNextToken(){
                 }
             break;
             case ERROR:
+                emitirErrorLexico("El lexema no pertenece al lenguaje SVG");
             break;
-            /*
+            
             case FIN:
+                tokenAuxiliar.type = END_OF_FILE;
+                tokenAuxiliar.value.string = EOF;
+                tokenActual = tokenAuxiliar;
             break;
-            */
+            default:
+                emitirErrorLexico("Error lexico indefinido");
         }
     }
 
