@@ -40,7 +40,7 @@ typedef enum {
 
 
 union Data{
-    char* string; //Cadena literal, color
+    char* string; //Cadena literal
     int number; //Constante
 };
 

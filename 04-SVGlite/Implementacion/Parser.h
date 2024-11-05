@@ -4,10 +4,12 @@
 #include <string.h>
 #include "figura.h"
 #include "scanner.h"
-#include "VerificadorSemantico.h"
+#include "verificadorSemantico.h"
+#include "ManejadorDeErrores.h"
 
 
 Figura figura_actual;
+atributos_figura atributos_a_llenar;
 
 
 int atributos_usados[3];

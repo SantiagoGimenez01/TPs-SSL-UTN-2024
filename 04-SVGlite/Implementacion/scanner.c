@@ -9,6 +9,7 @@ Token tokenAuxiliar;
 Token proximoToken;
 
 int tokenPeeked = 0;  // Flag para saber si se ha peekeado un token
+const int maxString = 1024;
 
 void getNextToken(){
     char c;
@@ -46,47 +47,36 @@ void getNextToken(){
             //Se evalua a que keyword corresponde lo que se leyo y en caso de no ser ninguna de las definidas en la espacificacion, 
             //cambia de estado al estado ERROR
                 if(strcmp(token, "cuad") == 0){
-                    tokenAuxiliar.value.string = "cuad";
                     tokenAuxiliar.type = KEYWORD_CUADRADO;
                 }
                 else if(strcmp(token, "rect") == 0){
-                    tokenAuxiliar.value.string = "rect";
                     tokenAuxiliar.type = KEYWORD_RECTANGULO;
                 }
                 else if(strcmp(token, "tri") == 0){
-                    tokenAuxiliar.value.string = "tri";
                     tokenAuxiliar.type = KEYWORD_TRIANGULO;
                 }
                 else if(strcmp(token, "circ") == 0){
-                    tokenAuxiliar.value.string = "circ";
                     tokenAuxiliar.type = KEYWORD_CIRCULO;
                 }
                 else if(strcmp(token, "blue") == 0){
-                    tokenAuxiliar.value.string = "blue";
                     tokenAuxiliar.type = COLOR_BLUE;
                 }
                 else if(strcmp(token, "yellow") == 0){
-                    tokenAuxiliar.value.string = "yellow";
                     tokenAuxiliar.type = COLOR_YELLOW;
                 }
                 else if(strcmp(token, "red") == 0){
-                    tokenAuxiliar.value.string = "red";
                     tokenAuxiliar.type = COLOR_RED;
                 }
                 else if(strcmp(token, "green") == 0){
-                    tokenAuxiliar.value.string = "green";
                     tokenAuxiliar.type = COLOR_GREEN;
                 }
                 else if(strcmp(token, "fill") == 0){
-                    tokenAuxiliar.value.string = "fill";
                     tokenAuxiliar.type = KEYWORD_FILL;
                 }
                 else if(strcmp(token, "border") == 0){
-                    tokenAuxiliar.value.string = "border";
                     tokenAuxiliar.type = KEYWORD_BORDER;
                 }
                 else if(strcmp(token, "text") == 0){
-                    tokenAuxiliar.value.string = "text";
                     tokenAuxiliar.type = KEYWORD_TEXT;
                 }
                 else
@@ -118,40 +108,33 @@ void getNextToken(){
             break;
             case SIMBOLO:
                 if(c == '='){
-                    tokenAuxiliar.value.string = "=";
                     tokenAuxiliar.type = ASSIGN;
                 }else if(c == ';'){
-                    tokenAuxiliar.value.string = ";";
                     tokenAuxiliar.type = SEMICOLON;                   
                 }
             tokenActual = tokenAuxiliar;
             break;
             case CADENA:
                 i = 0;
-            //Uso malloc y realloc para poder almacenar caracteres sin limites y que el atributo text pueda contener infinitos caracteres
-                char* cadena = malloc(1); //Para almacenar los caracteres que voy leyendo
-                while((c = getchar()) != '\'' && c != EOF){ //Funciona hasta que se encuentre con la comilla de cierre o EOF
+                char cadena[maxString];
+            //Funciona mientras c no sea la comilla de cierre o EOF, y mientras el largo de la cadena sea menor  a maxString - 1
+                while((c = getchar()) != '\'' && c != EOF && i < (maxString - 1))
                     cadena[i++] = c;
-                    char* temp = realloc(cadena, i + 1); //Para aumentar el tamaño de cadena
-                    cadena = temp;
-                }
                 if(c == '\''){
                     cadena[i] = '\0'; //Se indica el final de la cadena
+                //Se genera el token de STRING
                     tokenAuxiliar.value.string = cadena;
                     tokenAuxiliar.type = STRING;
                     tokenActual = tokenAuxiliar;
-                }else{ //Si el ultimo caracter leido por c no es la comilla de cierre cambia al estado ERROR
-                    free(cadena); //Libera el espacio reservado para la cadena literal
+                }else //Si la cadena no termina con \' se origina un error
                     estado = ERROR;
-                }
             break;
             case ERROR:
-                emitirErrorLexico("El lexema no pertenece al lenguaje SVG");
+                emitirErrorLexico("El lexema no pertenece al lenguaje SVGLite");
             break;
             
             case FIN:
                 tokenAuxiliar.type = END_OF_FILE;
-                tokenAuxiliar.value.string = EOF;
                 tokenActual = tokenAuxiliar;
             break;
             default:
@@ -197,9 +180,7 @@ int match(tokenType tipo_buscado) {
     }
 }
 
-char* obtenerColor(){
-    return tokenActual.value.string;
-}
+
 
 char* obtenerCadena(){
     return tokenActual.value.string;

@@ -63,3 +63,7 @@ void limpiarBuffer() {
     snprintf(inicioSVG, sizeof(inicioSVG), "<svg width=\"%d\" height=\"%d\" xmlns=\"http://www.w3.org/2000/svg\">\n", ancho, alto);
     strcat(buffer, inicioSVG);
 }
+
+void emitirSVGParaFin(){
+    limpiarBuffer();
+}

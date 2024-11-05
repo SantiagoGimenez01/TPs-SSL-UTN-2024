@@ -43,7 +43,7 @@ KEYWORD_TEXT       ::= "text"
 
 #### Token para cadena de caracteres
 ```
-STRING   ::= [^']*
+STRING   ::= [^'] {0,1024}
 ```
 
 #### Tokens para puntuacion
@@ -61,7 +61,7 @@ WHITESPACE           ::= [ \t\n\r]+
 ## Especificacion Sintactica
 
 ```
-<unidad-de-traduccion> ::= {<figura> <punto-y-coma>}+
+<unidad-de-traduccion> ::= {<figura> <punto-y-coma>}*
 
 <figura> ::= <figura-cuadrado> | <figura-rectangulo> | <figura-circulo> | <figura-triangulo>
 

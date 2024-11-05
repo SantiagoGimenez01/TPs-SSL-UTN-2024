@@ -3,6 +3,8 @@
 
 void checkInsideCanvas(int x, int y);
 
-void checkAttributes(int* atributos_usados);
+void checkAttributes(int* atributos_usados,int contador_atributos);
+
+void cantidadDeAtributosValida(int contador_atributos);
 
 #endif

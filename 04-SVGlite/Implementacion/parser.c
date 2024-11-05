@@ -16,6 +16,8 @@ void unidadDeTraduccion(){
         parsear_figura();
         puntoycoma();
     }
+
+    emitirSVGParaFin();
     
     return;
 }
@@ -34,11 +36,11 @@ void parsear_figura() {
     }else if(match(KEYWORD_CIRCULO )){
         figura_actual.tipo = CIRCULO;
         circulo();
-    } //FALTA TRATAR EL CASO DE LIENZO VACIO
+    } 
     else
-        emitirErrorSintactico();
+        emitirErrorSintactico("No se reconoce la figura");
 
-    checkAttributes(atributos_usados); //se ocupa el verificador semantico
+    checkAttributes(atributos_usados , contador_atributos); //se ocupa el verificador semantico
 
     emitir_codigo_figura();
 
@@ -109,7 +111,7 @@ void circulo(){
 
     checkInsideCanvas(figura_actual.datos.circulo.x, figura_actual.datos.circulo.y); //se ocupa el verificador semantico
     figura_actual.datos.circulo.diametro = dimension();
-    figura_actual.datos.triangulo.atributos_figura = atributos();
+    figura_actual.datos.circulo.atributos_figura = atributos();
 
     return;
 }
@@ -120,7 +122,7 @@ int coordenada(){
         return obtenerNumero();
     }
     else
-        emitirErrorSintactico();
+        emitirErrorSintactico("La coordenada deberia ser un numero");
 
 }
 
@@ -130,42 +132,42 @@ int dimension(){
         return obtenerNumero();
     }
     else
-        emitirErrorSintactico();
+        emitirErrorSintactico("Las dimensiones deberian ser un numero");
 }
 
 atributos_figura atributos(){
 
-    atributos_figura atributos_a_llenar;
+    cantidadDeAtributosValida(contador_atributos);
 
-    if(contador_atributos < 4){
-        if (match(KEYWORD_FILL)){
+    if (match(KEYWORD_FILL)){
             
-            strcpy(atributos_a_llenar.fill , obtenerColor());
-            atributos_usados[contador_atributos] = KEYWORD_FILL;
-            contador_atributos++;
-            atributos();
-        }
-        else if (match(KEYWORD_BORDER)){
+        match(ASSIGN);
+        color();
+        atributos_usados[contador_atributos] = KEYWORD_FILL;
+        contador_atributos++;
+        atributos();
+    }
+    else if (match(KEYWORD_BORDER)){
 
-            strcpy(atributos_a_llenar.border ,obtenerColor());
-            atributos_usados[contador_atributos] = KEYWORD_BORDER;
-            contador_atributos++;
-            atributos();
+        match(ASSIGN);
+        color();
+        atributos_usados[contador_atributos] = KEYWORD_BORDER;
+        contador_atributos++;
+        atributos();
 
             
-        }
-        else if (match(KEYWORD_TEXT)){
+    }
+    else if (match(KEYWORD_TEXT)){
 
-            strcpy(atributos_a_llenar.texto ,obtenerCadena());
-            atributos_usados[contador_atributos] = KEYWORD_TEXT;
-            contador_atributos++;
-            atributos();
+        match(ASSIGN);
+        text();
+        atributos_usados[contador_atributos] = KEYWORD_TEXT;
+        contador_atributos++;
+        atributos();
             
-        }
-        else
-            return atributos_a_llenar;
-    } else 
-        return;
+    }else return;
+    
+    return;
     
   
 }
@@ -175,25 +177,50 @@ void puntoycoma(){
     if (match(SEMICOLON))
         return;
     else
-        emitirErrorSintactico();
+        emitirErrorSintactico("Deberia finalizar con un ;");
 }
 
+void color(){
+    if(match(COLOR_BLUE))
+    {
+        strcpy(atributos_a_llenar.border, "blue");
+
+    }else if(match(COLOR_RED))
+    {
+        strcpy(atributos_a_llenar.border, "red");
+
+    }else if(match(COLOR_YELLOW))
+    {
+        strcpy(atributos_a_llenar.border, "yellow");
+
+    }else if(match(COLOR_GREEN))
+    {
+        strcpy(atributos_a_llenar.border, "green");
+    }else emitirErrorSintactico("Debería haber un color");
+}
+
+void text() {
+    if (match(STRING))
+    {
+        strcpy(atributos_a_llenar.texto , obtenerCadena());
+    }
+}
 void emitir_codigo_figura(){
    switch (figura_actual.tipo)
    {
    case CUADRADO:
-        emitirSvgParaCuad(figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.lado, figura_actual.datos.cuadrado.atributos.border, figura_actual.datos.cuadrado.atributos.fill,figura_actual.datos.cuadrado.atributos.texto);
+        emitirSvgParaCuad(figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.y, figura_actual.datos.cuadrado.lado, figura_actual.datos.cuadrado.atributos.border, figura_actual.datos.cuadrado.atributos.fill,figura_actual.datos.cuadrado.atributos.texto);
     break;
     case RECTANGULO:
-        emitirSvgParaRect(figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.base,figura_actual.datos.rectangulo.altura, figura_actual.datos.rectangulo.atributos.border, figura_actual.datos.rectangulo.atributos.fill,figura_actual.datos.rectangulo.atributos.texto);
+        emitirSvgParaRec(figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.y, figura_actual.datos.rectangulo.base,figura_actual.datos.rectangulo.altura, figura_actual.datos.rectangulo.atributos.border, figura_actual.datos.rectangulo.atributos.fill,figura_actual.datos.rectangulo.atributos.texto);
     break;
 
     case TRIANGULO:
-        emitirSvgParaTri(figura_actual.datos.triangulo.x, figura_actual.datos.triangulo.x, figura_actual.datos.rectangulo.base,figura_actual.datos.triangulo.altura, figura_actual.datos.triangulo.atributos.border, figura_actual.datos.triangulo.atributos.fill,figura_actual.datos.triangulo.atributos.texto);
+        emitirSvgParaTri(figura_actual.datos.triangulo.x, figura_actual.datos.triangulo.y, figura_actual.datos.rectangulo.base,figura_actual.datos.triangulo.altura, figura_actual.datos.triangulo.atributos.border, figura_actual.datos.triangulo.atributos.fill,figura_actual.datos.triangulo.atributos.texto);
     break;
 
     case CIRCULO:
-        emitirSvgParaCirc(figura_actual.datos.circulo.x, figura_actual.datos.circulo.x, figura_actual.datos.circulo.lado, figura_actual.datos.circulo.atributos.border, figura_actual.datos.circulo.atributos.fill,figura_actual.datos.circulo.atributos.texto);
+        emitirSvgParaCirc(figura_actual.datos.circulo.x, figura_actual.datos.circulo.y, figura_actual.datos.circulo.lado, figura_actual.datos.circulo.atributos.border, figura_actual.datos.circulo.atributos.fill,figura_actual.datos.circulo.atributos.texto);
     break;
    }
 
@@ -202,31 +229,42 @@ void emitir_codigo_figura(){
 
 void reestablecer_atributos(){
 
-    switch (figura_actual.tipo)
-    {
-    case CUADRADO:
-        strcpy(figura_actual.datos.cuadrado.atributos.fill,"");
-        strcpy(figura_actual.datos.cuadrado.atributos.border, "");
-        strcpy(figura_actual.datos.cuadrado.atributos.texto, "");
-        break;
-    case RECTANGULO:
-        strcpy(figura_actual.datos.rectangulo.atributos.fill,"");
-        strcpy(figura_actual.datos.rectangulo.atributos.border, "");
-        strcpy(figura_actual.datos.rectangulo.atributos.texto, "");
-        break;
-    case CIRCULO:
-        strcpy(figura_actual.datos.circulo.atributos.fill, "");
-        strcpy(figura_actual.datos.circulo.atributos.border, "");
-        strcpy(figura_actual.datos.circulo.atributos.texto, "");
-        break;
-    case TRIANGULO:
-        strcpy(figura_actual.datos.triangulo.atributos.fill, "");
-        strcpy(figura_actual.datos.triangulo.atributos.border, "");
-        strcpy(figura_actual.datos.triangulo.atributos.texto, "");
-        break;
+    // switch (figura_actual.tipo)
+    // {
+    // case CUADRADO:
+    //     strcpy(figura_actual.datos.cuadrado.atributos.fill,"");
+    //     strcpy(figura_actual.datos.cuadrado.atributos.border, "");
+    //     strcpy(figura_actual.datos.cuadrado.atributos.texto, "");
+    //     break;
+    // case RECTANGULO:
+    //     strcpy(figura_actual.datos.rectangulo.atributos.fill,"");
+    //     strcpy(figura_actual.datos.rectangulo.atributos.border, "");
+    //     strcpy(figura_actual.datos.rectangulo.atributos.texto, "");
+    //     break;
+    // case CIRCULO:
+    //     strcpy(figura_actual.datos.circulo.atributos.fill, "");
+    //     strcpy(figura_actual.datos.circulo.atributos.border, "");
+    //     strcpy(figura_actual.datos.circulo.atributos.texto, "");
+    //     break;
+    // case TRIANGULO:
+    //     strcpy(figura_actual.datos.triangulo.atributos.fill, "");
+    //     strcpy(figura_actual.datos.triangulo.atributos.border, "");
+    //     strcpy(figura_actual.datos.triangulo.atributos.texto, "");
+    //     break;
     
-    default:
-        break;
+    // default:
+    //     break;
+    // }
+
+    strcpy(atributos_a_llenar.fill, "");
+    strcpy(atributos_a_llenar.border, "");
+    strcpy(atributos_a_llenar.texto, "");
+
+    contador_atributos = 0;
+
+    for(int i = 0; i < 4 ; i++)
+    {
+        atributos_usados[i] = -1;
     }
     
 }
