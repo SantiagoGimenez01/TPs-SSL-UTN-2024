@@ -16,7 +16,6 @@ typedef enum{
     SIMBOLO, 
     CADENA, 
     ERROR, 
-    FIN
 }State;
 
 typedef enum {

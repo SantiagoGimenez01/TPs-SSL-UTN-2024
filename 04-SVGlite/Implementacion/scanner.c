@@ -6,61 +6,76 @@ Token proximoToken;
 
 int tokenPeeked = 0;  // Flag para saber si se ha peekeado un token
 const int maxString = 1024;
+const int maxToken = 100;
 
 void getNextToken(){
-    char c;
-    char token[100];
-    char cadena[maxString];
+    char c; //Para leer caracter por caracter
+    char token[maxToken]; //Para almacenar los tokens
+    char cadena[maxString]; //Para guardar string de atributo TEXT
     int i = 0;
-    State estado = INICIAL;
-
-    
+    State estado = INICIAL; //Comienza en estadio inicial
 
 //Lee cada caracter y determina que estado le corresponda segun su tipo
     while((c = getchar()) != EOF){   
           
         switch(estado){
             case INICIAL:
-            printf("Esta en el estado inicial %c\n", c);
-                if(isspace(c))
+            printf("Estado = INICIAL:\n");
+                if(isspace(c)){
+                    printf("Espacio detectado\n");
                     estado = ESPACIO;
+                }
                 else if(isalpha(c))
                 {
-                    //strcpy(token, "");
+                    strcpy(token, "");
                     i = 0;
                     token[i] = c;
+                    printf("1er caracter leido: %c\n",c);
                     estado = KEYWORD;
                 }
                 else if(isdigit(c)){
                     strcpy(token, "");
-                    estado = NUMBER;
+                    i = 0;
+                    token[i] = c;
+                    printf("1er numero leido: %c\n",c);
+                    estado = NUMERO;
                 }
                 else if(c == '\'')
                     estado = CADENA;
-                else if(c == ';' || c == '=')
-                    estado = SIMBOLO;
-                else if(c == EOF)
-                    estado = FIN;
+                else if(c == ';' || c == '='){
+            
+                    printf("Estado = SIMBOLO\n");
+                    if(c == '='){
+                        printf("Simbolo leido: =\n");
+                        tokenAuxiliar.type = ASSIGN;
+                    }else if(c == ';'){
+                        printf("Simbolo leido: ;\n");
+                        tokenAuxiliar.type = SEMICOLON;                   
+                    }
+                    tokenActual = tokenAuxiliar;
+                    printf("Token generado: %d\n", tokenActual.type);
+
+                }
                 else 
                     estado = ERROR;
             break;
             case KEYWORD:
-            printf("Esta en el estado keyword %c\n", c);
-
+            printf("Estado = KEYWORD:\n");
                 while(isalpha(c)){ //Mientras siga leyendo letras
-                    printf("Estamos en while %c\n", c);
+                    printf("Otro caracter leido %c\n", c);
                     i++;
                     token[i] = c; //Las va almacenando en el vector token
                     c = getchar(); //Lee
                 }
+                ungetc(c, stdin); //Devuelvo el ultimo caracter leido al buffer para que no se pierda y poder clasificar a que estado va
                 token[++i] = '\0'; //Aca se termina la lectura y se agrega el caracter de fin a la posible palabra leida
-                printf("La palabra leida es %s \n", token);
+                printf("Palabra leida: %s \n", token);
                 
             //Se evalua a que keyword corresponde lo que se leyo y en caso de no ser ninguna de las definidas en la espacificacion, 
             //cambia de estado al estado ERROR
                 if(strcmp(token, "cuad") == 0){
                     tokenAuxiliar.type = KEYWORD_CUADRADO;
-                    printf("reconocio cuad\n");
+                    printf("Keyword cuad reconocida\n");
                 }
                 else if(strcmp(token, "rec") == 0){
                     tokenAuxiliar.type = KEYWORD_RECTANGULO;
@@ -97,42 +112,55 @@ void getNextToken(){
 
                 if(estado != ERROR){
                     tokenActual = tokenAuxiliar;
+                    printf("Token generado: %d\n", tokenActual.type);
                     estado = INICIAL;
                 }
             break;
             case ESPACIO:
-            printf("Esta en el estado espacio %c\n", c);
+                printf("Estado = ESPACIO\n");
             //Ignora todos los espacios en blanco que encuentre
                 while (isspace(c)){
+                    printf("Otro espacio detectado\n");
                     c = getchar();
                 }
-            //Una vez que encuentre un caracter distinto a un espacio en blanco vuelve al estado inicial para evaluarlo
+                ungetc(c, stdin);
                 estado = INICIAL;
             break;
             case NUMERO:
-            printf("Esta en el estado numero %c\n", c);
+            printf("Estado = NUMERO\n");
             //Mientras siga leyendo numeros voy almacenandolos en el vector token como caracteres
                 while(isdigit(c)){
-                    token[i++] = c;
-                    c = getchar();
+                    printf("Otro numero leido %c\n", c);
+                    i++;
+                    token[i] = c; //Las va almacenando en el vector token
+                    c = getchar(); //Lee
                 }
-                token[i] = '\0'; //Termino de leer numeros y finalizo la cadena con \0
-                printf("Numero leido %s", token);
+                ungetc(c, stdin); //Devuelvo el ultimo caracter leido al buffer para que no se pierda y poder clasificar a que estado va
+                token[++i] = '\0'; //Termino de leer numeros y finalizo la cadena con \0
+                printf("Numero total leido %s\n", token);
+            //Creacion del token 
                 tokenAuxiliar.value.number = atoi(token); //Convierto el numero leido a entero
                 tokenAuxiliar.type = NUMBER;
                 tokenActual = tokenAuxiliar;
-                ungetc(c, stdin); //Devuelvo el ultimo caracter leido al buffer para que no se pierda y poder clasificar a que estado va
+                printf("Token generado: %d\n", tokenActual.type);
+                printf("Valor del token: %d\n", tokenAuxiliar.value.number);
+                estado = INICIAL;
             break;
+            /*
             case SIMBOLO:
-            printf("Esta en el estado simbolo %c\n", c);
-
+                printf("Estado = SIMBOLO\n");
                 if(c == '='){
+                    printf("Simbolo leido: =\n");
                     tokenAuxiliar.type = ASSIGN;
                 }else if(c == ';'){
+                    printf("Simbolo leido: ;\n");
                     tokenAuxiliar.type = SEMICOLON;                   
                 }
-            tokenActual = tokenAuxiliar;
+                tokenActual = tokenAuxiliar;
+                printf("Token generado: %d\n", tokenActual.type);
+            
             break;
+            */
             case CADENA:
             printf("Esta en el estado cadena %c\n", c);
                 i = 0;
@@ -154,19 +182,18 @@ void getNextToken(){
 
                 emitirErrorLexico("El lexema no pertenece al lenguaje SVGLite");
             break;
-            
-            case FIN:
-            printf("Esta en el estado fin %c\n", c);
-
-                tokenAuxiliar.type = END_OF_FILE;
-                tokenActual = tokenAuxiliar;
-            break;
             default:
             printf("Esta en el estado default %c\n", c);
 
                 emitirErrorLexico("Error lexico indefinido");
         }
     }
+//Se encuentra caracter de fin
+    printf("FIN\n");
+    tokenAuxiliar.type = END_OF_FILE;
+    tokenActual = tokenAuxiliar;
+    printf("Token generado: %d", tokenActual.type);
+    
 
 }
 
@@ -199,7 +226,7 @@ int match(tokenType tipo_buscado) {
     
     // Comparamos si el token coincide con el esperado
     if (proximoToken.type != tipo_buscado) {
-        printf("este es el tokenType: %d" , proximoToken.type);
+        printf("este es el tokenType: %d\n" , proximoToken.type);
         return 0;
     } else {
         consumeToken();  // Consumimos el token si es el correcto
