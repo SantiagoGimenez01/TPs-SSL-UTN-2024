@@ -1,4 +1,4 @@
-#include "GeneradorDeCodigo.h"
+#include "generadorDeCodigo.h"
 #include <string.h>
 #include <stdio.h>
 

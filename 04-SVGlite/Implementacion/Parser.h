@@ -5,16 +5,13 @@
 #include "figura.h"
 #include "scanner.h"
 #include "verificadorSemantico.h"
-#include "ManejadorDeErrores.h"
+#include "manejadorDeErrores.h"
+#include "generadorDeCodigo.h"
 
 
-Figura figura_actual;
-atributos_figura atributos_a_llenar;
 
 
-int atributos_usados[3];
-int contador_atributos = 0;
-int control_flag;
+
 
 void parsear(FILE *in, FILE *out);
 void unidadDeTraduccion();
@@ -29,6 +26,8 @@ void reestablecer_atributos();
 int coordenada();
 atributos_figura atributos();
 int dimension();
+void color();
+void text();
 
 
 

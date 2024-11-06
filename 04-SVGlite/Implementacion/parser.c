@@ -1,7 +1,12 @@
-#include "Parser.h"
+#include "parser.h"
+
+int atributos_usados[3];
+int contador_atributos = 0;
+int control_flag;
 
 
-
+Figura figura_actual;
+atributos_figura atributos_a_llenar;
 
 
 void parsear(FILE* in, FILE* out){
@@ -209,18 +214,18 @@ void emitir_codigo_figura(){
    switch (figura_actual.tipo)
    {
    case CUADRADO:
-        emitirSvgParaCuad(figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.y, figura_actual.datos.cuadrado.lado, figura_actual.datos.cuadrado.atributos.border, figura_actual.datos.cuadrado.atributos.fill,figura_actual.datos.cuadrado.atributos.texto);
+        emitirSvgParaCuad(figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.y, figura_actual.datos.cuadrado.lado, figura_actual.datos.cuadrado.atributos_figura.border, figura_actual.datos.cuadrado.atributos_figura.fill,figura_actual.datos.cuadrado.atributos_figura.texto);
     break;
     case RECTANGULO:
-        emitirSvgParaRec(figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.y, figura_actual.datos.rectangulo.base,figura_actual.datos.rectangulo.altura, figura_actual.datos.rectangulo.atributos.border, figura_actual.datos.rectangulo.atributos.fill,figura_actual.datos.rectangulo.atributos.texto);
+        emitirSvgParaRec(figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.y, figura_actual.datos.rectangulo.base,figura_actual.datos.rectangulo.altura, figura_actual.datos.rectangulo.atributos_figura.border, figura_actual.datos.rectangulo.atributos_figura.fill,figura_actual.datos.rectangulo.atributos_figura.texto);
     break;
 
     case TRIANGULO:
-        emitirSvgParaTri(figura_actual.datos.triangulo.x, figura_actual.datos.triangulo.y, figura_actual.datos.rectangulo.base,figura_actual.datos.triangulo.altura, figura_actual.datos.triangulo.atributos.border, figura_actual.datos.triangulo.atributos.fill,figura_actual.datos.triangulo.atributos.texto);
+        emitirSvgParaTri(figura_actual.datos.triangulo.x, figura_actual.datos.triangulo.y, figura_actual.datos.rectangulo.base,figura_actual.datos.triangulo.altura, figura_actual.datos.triangulo.atributos_figura.border, figura_actual.datos.triangulo.atributos_figura.fill,figura_actual.datos.triangulo.atributos_figura.texto);
     break;
 
     case CIRCULO:
-        emitirSvgParaCirc(figura_actual.datos.circulo.x, figura_actual.datos.circulo.y, figura_actual.datos.circulo.lado, figura_actual.datos.circulo.atributos.border, figura_actual.datos.circulo.atributos.fill,figura_actual.datos.circulo.atributos.texto);
+        emitirSvgParaCirc(figura_actual.datos.circulo.x, figura_actual.datos.circulo.y, figura_actual.datos.circulo.diametro, figura_actual.datos.circulo.atributos_figura.border, figura_actual.datos.circulo.atributos_figura.fill,figura_actual.datos.circulo.atributos_figura.texto);
     break;
    }
 

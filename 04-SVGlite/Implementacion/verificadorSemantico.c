@@ -1,5 +1,4 @@
 #include "verificadorSemantico.h"
-#include "ManejadorDeErrores.h"
 
 const int coordenada_x_max = 100;
 const int coordenada_y_max = 100;

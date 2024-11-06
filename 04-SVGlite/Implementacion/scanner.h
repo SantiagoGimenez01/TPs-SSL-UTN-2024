@@ -1,6 +1,13 @@
 #ifndef SCANNER_H_INCLUDED
 #define SCANNER_H_INCLUDED
 
+#include <stdio.h>
+#include <ctype.h>
+#include <stdlib.h>
+#include <string.h>
+#include "manejadorDeErrores.h"
+
+
 typedef enum{
     INICIAL,
     ESPACIO,
@@ -14,6 +21,7 @@ typedef enum{
 
 typedef enum {
     
+    PRUEBA,
     NUMBER,
     STRING,
     SEMICOLON,
@@ -50,5 +58,10 @@ typedef struct {
 } Token;	
 
 void getNextToken(); //Obtener siguiente token
+void peekNextToken();
+void consumeToken();
+int match(tokenType tipo_buscado);
+char* obtenerCadena();
+int obtenerNumero();
 
 #endif
