@@ -40,8 +40,10 @@ void getNextToken(){
                     printf("1er numero leido: %c\n",c);
                     estado = NUMERO;
                 }
-                else if(c == '\'')
+                else if(c == '\''){
+                    strcpy(cadena , "");
                     estado = CADENA;
+                }
                 else if(c == ';' || c == '='){
             
                     printf("Estado = SIMBOLO\n");
@@ -63,8 +65,7 @@ void getNextToken(){
             printf("Estado = KEYWORD:\n");
                 while(isalpha(c)){ //Mientras siga leyendo letras
                     printf("Otro caracter leido %c\n", c);
-                    i++;
-                    token[i] = c; //Las va almacenando en el vector token
+                    token[++i] = c; //Las va almacenando en el vector token
                     c = getchar(); //Lee
                 }
                 ungetc(c, stdin); //Devuelvo el ultimo caracter leido al buffer para que no se pierda y poder clasificar a que estado va
@@ -131,8 +132,7 @@ void getNextToken(){
             //Mientras siga leyendo numeros voy almacenandolos en el vector token como caracteres
                 while(isdigit(c)){
                     printf("Otro numero leido %c\n", c);
-                    i++;
-                    token[i] = c; //Las va almacenando en el vector token
+                    token[++i] = c; //Las va almacenando en el vector token
                     c = getchar(); //Lee
                 }
                 ungetc(c, stdin); //Devuelvo el ultimo caracter leido al buffer para que no se pierda y poder clasificar a que estado va
@@ -162,18 +162,24 @@ void getNextToken(){
             break;
             */
             case CADENA:
-            printf("Esta en el estado cadena %c\n", c);
-                i = 0;
-                strcpy(cadena , "");
+            printf("Estado = CADENA\n", c);
+            i = 0;
+            cadena[i] = c;
+            printf("1er caracter leido: %c\n", c);
             //Funciona mientras c no sea la comilla de cierre o EOF, y mientras el largo de la cadena sea menor  a maxString - 1
-                while((c = getchar()) != '\'' && c != EOF && i < (maxString - 1))
-                    cadena[i++] = c;
+                while((c = getchar()) != '\'' && c != EOF && i < (maxString - 1)){
+                    cadena[++i] = c;
+                    printf("Otro caracter: %c\n", c);
+                }
                 if(c == '\''){
-                    cadena[i] = '\0'; //Se indica el final de la cadena
+                    cadena[++i] = '\0'; //Se indica el final de la cadena
                 //Se genera el token de STRING
                     tokenAuxiliar.value.string = cadena;
                     tokenAuxiliar.type = STRING;
                     tokenActual = tokenAuxiliar;
+                    printf("Token generado: %d\n", tokenActual.type);
+                    printf("Valor del token: %s\n", tokenActual.value.string);
+                    estado = INICIAL;
                 }else //Si la cadena no termina con \' se origina un error
                     estado = ERROR;
             break;
