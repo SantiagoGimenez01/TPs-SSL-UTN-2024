@@ -7,10 +7,12 @@
 #define BUFFER_SIZE 1024
 
 // Atributos estándar predeterminados
-extern const char colorDef[];
-extern const char borderDef[];
-extern const int ancho;
-extern const int alto;
+/*
+const char colorDef[];
+const char borderDef[];
+const int ancho;
+const int alto;
+*/
 
 // Declaraciones de funciones
 void atributosStandard(char *border, char *color);
