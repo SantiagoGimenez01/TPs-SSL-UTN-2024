@@ -9,20 +9,29 @@ Figura figura_actual;
 atributos_figura atributos_a_llenar;
 
 
+
 void parsear(FILE* in, FILE* out){
 
+    reestablecer_atributos();
+    emitirSVGParaInicio();
     unidadDeTraduccion();
+    emitirSVGParaFin();
     
 }
 
+
 void unidadDeTraduccion(){
+
     while(!match(END_OF_FILE))
     {
+        //printf("\nESTOY EN EL WHILE DE TRADUCCION\n");
         parsear_figura();
         puntoycoma();
     }
 
-    emitirSVGParaFin();
+    //printf("\nESTOY FUERA DE LA UNIDAD DE TRADUCCION\n");
+
+    
     
     return;
 }
@@ -42,9 +51,11 @@ void parsear_figura() {
         figura_actual.tipo = CIRCULO;
         circulo();
     } 
-    else
+    else{
         emitirErrorSintactico("No se reconoce la figura");
-
+    }
+        
+   
     checkAttributes(atributos_usados , contador_atributos); //se ocupa el verificador semantico
 
     emitir_codigo_figura();
@@ -64,8 +75,11 @@ void cuadrado(){
 
     figura_actual.datos.cuadrado.lado = dimension();
 
-    figura_actual.datos.cuadrado.atributos_figura = atributos();
+    //figura_actual.datos.cuadrado.atributos_figura = atributos();
+    atributos();
+    figura_actual.datos.cuadrado.atributos_figura = atributos_a_llenar;
 
+    //printf()
 
 
     
@@ -86,7 +100,9 @@ void rectangulo(){
     figura_actual.datos.rectangulo.base = dimension();
     figura_actual.datos.rectangulo.altura = dimension();
 
-    figura_actual.datos.rectangulo.atributos_figura = atributos();
+    atributos();
+
+    figura_actual.datos.rectangulo.atributos_figura = atributos_a_llenar;
 
     
     return;
@@ -102,7 +118,8 @@ void triangulo(){
     checkInsideCanvas(figura_actual.datos.triangulo.x, figura_actual.datos.triangulo.y); //se ocupa el verificador semantico
     figura_actual.datos.triangulo.base = dimension();
     figura_actual.datos.triangulo.altura = dimension();
-    figura_actual.datos.triangulo.atributos_figura = atributos();
+    atributos();
+    figura_actual.datos.triangulo.atributos_figura = atributos_a_llenar ;
 
     return;
 }
@@ -116,7 +133,11 @@ void circulo(){
 
     checkInsideCanvas(figura_actual.datos.circulo.x, figura_actual.datos.circulo.y); //se ocupa el verificador semantico
     figura_actual.datos.circulo.diametro = dimension();
-    figura_actual.datos.circulo.atributos_figura = atributos();
+    
+    //figura_actual.datos.circulo.atributos_figura = atributos();
+    atributos();
+
+    figura_actual.datos.circulo.atributos_figura = atributos_a_llenar;
 
     return;
 }
@@ -140,67 +161,83 @@ int dimension(){
         emitirErrorSintactico("Las dimensiones deberian ser un numero");
 }
 
-atributos_figura atributos(){
+void atributos(){
 
     cantidadDeAtributosValida(contador_atributos);
 
     if (match(KEYWORD_FILL)){
             
-        match(ASSIGN);
-        color();
-        atributos_usados[contador_atributos] = KEYWORD_FILL;
+        asign();
+        strcpy(atributos_a_llenar.fill , color());
         contador_atributos++;
+        atributos_usados[contador_atributos] = KEYWORD_FILL;
+        
         atributos();
+
+        
     }
     else if (match(KEYWORD_BORDER)){
 
-        match(ASSIGN);
-        color();
-        atributos_usados[contador_atributos] = KEYWORD_BORDER;
+        asign();
+        strcpy(atributos_a_llenar.border , color());
         contador_atributos++;
+        atributos_usados[contador_atributos] = KEYWORD_BORDER;
+        
         atributos();
+
+        
 
             
     }
     else if (match(KEYWORD_TEXT)){
 
-        match(ASSIGN);
+        asign();
         text();
-        atributos_usados[contador_atributos] = KEYWORD_TEXT;
         contador_atributos++;
+        atributos_usados[contador_atributos] = KEYWORD_TEXT;
+        
         atributos();
+
+        
             
-    }else return;
+    }else {
+        return;
+    }
     
-    return;
+    
     
   
 }
-
+void asign(){
+    if (match(ASSIGN))
+        return;
+    else
+        emitirErrorSintactico("Se esperaba un =");
+}
 void puntoycoma(){
     
     if (match(SEMICOLON))
         return;
     else
-        emitirErrorSintactico("Deberia finalizar con un ;");
+        emitirErrorSintactico("Se esperaba un atributo o un ;");
 }
 
-void color(){
+char* color(){
     if(match(COLOR_BLUE))
     {
-        strcpy(atributos_a_llenar.border, "blue");
+        return "blue";
 
     }else if(match(COLOR_RED))
     {
-        strcpy(atributos_a_llenar.border, "red");
+        return "red";
 
     }else if(match(COLOR_YELLOW))
     {
-        strcpy(atributos_a_llenar.border, "yellow");
+        return "yellow";
 
     }else if(match(COLOR_GREEN))
     {
-        strcpy(atributos_a_llenar.border, "green");
+        return "green";
     }else emitirErrorSintactico("Debería haber un color");
 }
 
@@ -211,10 +248,15 @@ void text() {
     }
 }
 void emitir_codigo_figura(){
+
+    //printf("Color del cuadrado %s\n ",figura_actual.datos.cuadrado.atributos_figura.fill);
+    //printf("Color del borde cuadrado %s\n ",figura_actual.datos.cuadrado.atributos_figura.border);
+    
    switch (figura_actual.tipo)
    {
    case CUADRADO:
         emitirSvgParaCuad(figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.y, figura_actual.datos.cuadrado.lado, figura_actual.datos.cuadrado.atributos_figura.border, figura_actual.datos.cuadrado.atributos_figura.fill,figura_actual.datos.cuadrado.atributos_figura.texto);
+        
     break;
     case RECTANGULO:
         emitirSvgParaRec(figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.y, figura_actual.datos.rectangulo.base,figura_actual.datos.rectangulo.altura, figura_actual.datos.rectangulo.atributos_figura.border, figura_actual.datos.rectangulo.atributos_figura.fill,figura_actual.datos.rectangulo.atributos_figura.texto);
@@ -234,36 +276,13 @@ void emitir_codigo_figura(){
 
 void reestablecer_atributos(){
 
-    // switch (figura_actual.tipo)
-    // {
-    // case CUADRADO:
-    //     strcpy(figura_actual.datos.cuadrado.atributos.fill,"");
-    //     strcpy(figura_actual.datos.cuadrado.atributos.border, "");
-    //     strcpy(figura_actual.datos.cuadrado.atributos.texto, "");
-    //     break;
-    // case RECTANGULO:
-    //     strcpy(figura_actual.datos.rectangulo.atributos.fill,"");
-    //     strcpy(figura_actual.datos.rectangulo.atributos.border, "");
-    //     strcpy(figura_actual.datos.rectangulo.atributos.texto, "");
-    //     break;
-    // case CIRCULO:
-    //     strcpy(figura_actual.datos.circulo.atributos.fill, "");
-    //     strcpy(figura_actual.datos.circulo.atributos.border, "");
-    //     strcpy(figura_actual.datos.circulo.atributos.texto, "");
-    //     break;
-    // case TRIANGULO:
-    //     strcpy(figura_actual.datos.triangulo.atributos.fill, "");
-    //     strcpy(figura_actual.datos.triangulo.atributos.border, "");
-    //     strcpy(figura_actual.datos.triangulo.atributos.texto, "");
-    //     break;
-    
-    // default:
-    //     break;
-    // }
+    //printf("Color al restablecer el atributo %s",atributos_a_llenar.fill);
 
-    strcpy(atributos_a_llenar.fill, "");
+    strcpy(atributos_a_llenar.fill,"");
     strcpy(atributos_a_llenar.border, "");
-    strcpy(atributos_a_llenar.texto, "");
+    strcpy(atributos_a_llenar.texto,"");
+
+    //printf("Color al restablecer el atributo %s",atributos_a_llenar.fill);
 
     contador_atributos = 0;
 

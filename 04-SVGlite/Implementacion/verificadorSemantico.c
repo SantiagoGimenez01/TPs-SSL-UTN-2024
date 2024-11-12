@@ -11,10 +11,10 @@ void checkInsideCanvas(int x, int y){
 }
 
 void checkAttributes(int* atributos_usados, int contador_atributos){
-     for (int i = 0; i < contador_atributos; i++) {
-        for (int j = i + 1; j < contador_atributos; j++) {
+     for (int i = 0; i < contador_atributos + 1; i++) {
+        for (int j = i + 1; j < contador_atributos + 1; j++) {
             if (atributos_usados[i] == atributos_usados[j]) {
-                emitirErrorSemantico("El atributo esta repetido");
+                emitirErrorSemantico("El atributo esta repetido\n");
             }
         }
     }
@@ -22,6 +22,6 @@ void checkAttributes(int* atributos_usados, int contador_atributos){
 
 void cantidadDeAtributosValida(int contador_atributos){
     if (contador_atributos > atributos_max ){
-        emitirErrorSemantico("Limite de atributos alcanzado");
+        emitirErrorSemantico("Limite de atributos alcanzado\n");
     }
 }

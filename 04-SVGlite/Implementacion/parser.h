@@ -24,10 +24,11 @@ void puntoycoma();
 void emitir_codigo_figura();
 void reestablecer_atributos();
 int coordenada();
-atributos_figura atributos();
+void atributos();
 int dimension();
-void color();
+char* color();
 void text();
+void asign();
 
 
 

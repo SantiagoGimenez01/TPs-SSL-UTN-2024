@@ -23,10 +23,14 @@ void emitirSvgParaCirc(int x, int y, int diametro, char *border, char *color, ch
 
 void emitirSvgParaTri(int x, int y, int alto, int ancho, char *border, char *color, char *texto);
 
+void emitirTexto(int x, int y, char *texto, int fontSize);
+
 void bufferSalida();
 
 void limpiarBuffer();
 
 void emitirSVGParaFin();
+
+void emitirSVGParaInicio();
 
 #endif 

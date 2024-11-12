@@ -30,7 +30,7 @@ void emitirError(const char* type, const char* mensaje){
     //const char* typeError = (type==ERROR_LEXICO ? "lexico" : "sintactico") ? : "semantico";
 
     //printf("Error %s en la linea %s, %s",typeError,error.linea,error.mensaje);
-    printf("\nError %s , %s",error.tipoError,error.mensaje); // Imprimo en consola el tipo de error y el mensaje
+    printf("\nError %s , %s\n",error.tipoError,error.mensaje); // Imprimo en consola el tipo de error y el mensaje
 
     exit(1);
 }
