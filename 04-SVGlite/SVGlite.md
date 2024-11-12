@@ -178,6 +178,8 @@ Ejemplo: Si definimos un cuadrado sin atributos `cuad X Y L` se graficara el cua
  - El tamaño del "lienzo" tendra como valor predefindo los siguientes parametros (definidos en pixeles):
     - ancho=100 
     - alto=100
+    
+- El color del texto introducido en la figura será negro
 
 ## Programa Ejemplo
 
@@ -197,7 +199,7 @@ Mediante este archivo pretendemos hacer visible cada parte del lenguaje SVGlite 
 cuad 10 10 20 fill = red border = yellow text = 'Cuadrado rojo';
 circ 30 30 15 fill = blue;
 tri 50 50 20 30 text = 'Triángulo';
-rec 70 20 25 15;
+rec 70 20 25 15 border = red;
 ```  
 #### Resultados Esperados
 
