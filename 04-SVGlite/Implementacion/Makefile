@@ -28,4 +28,4 @@ SVGLite: main.o manejadorDeErrores.o parser.o scanner.o verificadorSemantico.o g
 
 .PHONY: clean
 clean:
-	rm -f $(clean_files)
+	@rm -f $(clean_files)
