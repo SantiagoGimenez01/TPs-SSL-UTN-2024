@@ -2,7 +2,7 @@
 
 int atributos_usados[3];
 int contador_atributos = 0;
-int control_flag;
+//int control_flag;
 
 
 Figura figura_actual;
@@ -68,8 +68,8 @@ void cuadrado(){
     
     reestablecer_atributos();
 
-    figura_actual.datos.circulo.x = coordenada();
-    figura_actual.datos.circulo.y = coordenada();
+    figura_actual.datos.cuadrado.x = coordenada();
+    figura_actual.datos.cuadrado.y = coordenada();
 
     checkInsideCanvas(figura_actual.datos.cuadrado.x, figura_actual.datos.cuadrado.y); //se ocupa el verificador semantico
 
@@ -92,8 +92,8 @@ void rectangulo(){
     
     reestablecer_atributos();
 
-    figura_actual.datos.circulo.x = coordenada();
-    figura_actual.datos.circulo.y = coordenada();
+    figura_actual.datos.rectangulo.x = coordenada();
+    figura_actual.datos.rectangulo.y = coordenada();
 
     checkInsideCanvas(figura_actual.datos.rectangulo.x, figura_actual.datos.rectangulo.y); //se ocupa el verificador semantico
 
@@ -112,8 +112,8 @@ void triangulo(){
     
     reestablecer_atributos();
 
-    figura_actual.datos.circulo.x = coordenada();
-    figura_actual.datos.circulo.y = coordenada();
+    figura_actual.datos.triangulo.x = coordenada();
+    figura_actual.datos.triangulo.y = coordenada();
 
     checkInsideCanvas(figura_actual.datos.triangulo.x, figura_actual.datos.triangulo.y); //se ocupa el verificador semantico
     figura_actual.datos.triangulo.base = dimension();
